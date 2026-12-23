@@ -1,0 +1,694 @@
+\apstart{A}{Solid angles at vertices and edges}{Solid angles at vertices and edges}
+
+We prove \eqref{eq:2}. In this appendix $D=\covol(L)=1/\rho$, $M=L/\sqrt2$,
+$p=23/2$, and $P$ denotes a simplex. The argument combines a logarithmic
+bound at the vertices with a weighted angle bound at the edges.
+For an edge corresponding to $v\in L$ the parameter is
+$x=q(v)/4-1$. The function $F(x)$ and its conversion to the weight $W$
+used in \S\ref{s:6} are given in \S\ref{s:A.4} and \S\ref{s:A.5}.
+
+\appsection{A.1}{Reference integrals for the regular simplex}
+
+Each full-dimensional Delaunay cell of $M$ has its vertices on a sphere
+of radius at most $1$. Triangulate nonsimplicial cells by pulling in
+lexicographic order. In each cell cone from its first vertex to the
+recursively triangulated facets that omit it. The order is translation
+invariant and agrees on common faces. Induction on the dimension gives
+a compatible triangulation even at equality in the covering bound.
+Only finite vertex sets need a first element.
+
+Let $w_1,\ldots,w_{25}$ be the vertices of a resulting simplex $P$.
+Set
+\[
+x_{ij}=\tfrac12 q(w_i-w_j)-1,\qquad \delta_{ij}=x_{ij}-1/24\quad(i\ne j).
+\]
+The nonnegative symmetric matrix $X=(x_{ij})$, with zero diagonal,
+has operator norm at most $1$. In fact, for every probability vector
+$u$ the weighted variance of the vertices is $1-u^\top(I-X)u\le1$.
+Apply this to a normalized nonnegative eigenvector for the spectral
+radius. Put
+\[
+r_i=\sum_{j\ne i}x_{ij}=1+h_i,\qquad
+ d=-\overline{h_i},\quad H_2=\overline{h_i^2},\quad Z=\overline{\delta_{ij}^2}.
+\]
+A bar denotes the mean over $25$ vertices or $300$ unoriented edges.
+For an expression asymmetric in the endpoints it denotes the mean over
+all $600$ oriented edges. From $\|X\one\|^2\le25$ and the row sums,
+\[
+0\le d\le1,\qquad H_2\le2d,\qquad
+ \overline{\delta_{ij}}=-d/24,\qquad
+ \overline{\delta_{ij}(h_i+h_j)}=H_2/12.
+\tag{A1}\label{eq:A1}
+\]
+Moreover, $\sum_{j\ne i}x_{ij}^2\le1$ since $\|Xe_i\|\le1$.
+
+\step{Two cone integrals}
+Let $\kappa_n$ denote the volume of the unit ball in $\rr^n$.
+Let $\Omega_i$ be the fraction of the unit sphere subtended by
+the interior cone at vertex $i$. Define $\Omega_{ij}$ in the
+$23$-dimensional orthogonal complement of the edge by projecting
+the interior cone along the edge. Write $\ell_{ij}=\|w_i-w_j\|$.
+Let $u$ be uniform on the standard probability simplex with $24$
+or $23$ coordinates, respectively. Then
+\[
+\begin{aligned}
+ z_i&=\left\|w_i-\sum_{j\ne i}u_j w_j\right\|^2,&
+ \frac{\kappa_{24}\Omega_i}{\operatorname{vol} P}&=\mathbb E z_i^{-12},\\
+ z_{ij}&=\operatorname{dist}\left(\sum_{k\ne i,j}u_kw_k,\operatorname{aff}\{w_i,w_j\}\right)^2,&
+ \frac{\ell_{ij}\kappa_{23}\Omega_{ij}}{24\operatorname{vol}P}
+ &=\mathbb E z_{ij}^{-p}.
+\end{aligned}
+\tag{A2}\label{eq:A2}
+\]
+
+For the vertex formula, use barycentric coordinates on the opposite
+face and integrate along the rays from the vertex. Replacing the
+radial endpoint $1$ by $z_i^{-1/2}$ gives a volume ratio equal to the
+mean of its $24$th power. Apply the same argument to the projected
+simplex for the edge formula. With origin $w_i$ and first coordinate
+direction along $w_j-w_i$, the first column of the edge matrix is
+$\ell_{ij}e_1$. The other columns, with first coordinate removed,
+generate the projected cone. Expanding the determinant gives
+$24!\operatorname{vol}P=\ell_{ij}\,23!\,v$, where $v$ is the projected
+volume. This proves full dimension in the projected space and strict
+positivity of both squared distances in \eqref{eq:A2}.
+
+Write
+\[
+A(P)=\overline{\mathbb E z_i^{-12}},\qquad B(P)=\overline{F(x_{ij})\,\mathbb E z_{ij}^{-p}}.
+\]
+For the regular reference simplex let
+\[
+\begin{aligned}
+ S&=\sum_{j=1}^{24}u_j^2,& z_0&=\tfrac{25}{24}(1+S),&
+ A_0&=\E z_0^{-12},\\
+ T&=\sum_{j=1}^{23}u_j^2,& z_*&=\tfrac{25}{24}(\tfrac12+T),&
+ B_0&=\E z_*^{-p}.
+\end{aligned}
+\]
+The routines \code{constants}, \code{scalars} and \code{angles}
+in \program{verify_analytic} check the integral bounds and polynomial
+signs below.
+
+\appsection{A.2}{A logarithmic bound at the vertices}
+
+\appsub{A.2.1}{Rescaling the rays of a fixed cone}
+
+Put
+\[
+c=24/25,\quad b_{ij}=c\delta_{ij},\quad k=17/20,\quad
+ \lambda=1/k,\quad y_{ij}=\frac{k b_{ij}}{1+k b_{ij}}.
+\]
+Fix vertex $i$ and abbreviate $b_j=b_{ij}$, $y_j=y_{ij}$.
+Multiply the $j$th of the $24$ outgoing edge vectors by
+$D_j=(1+kb_j)^{-1}=1-y_j>0$. This preserves the cone and multiplies
+the volume by $\prod_j D_j$. The logarithm of this volume factor
+accounts for the first term in \eqref{eq:A3}.
+
+Let $G$ be $c$ times the rescaled Gram matrix. The pairwise squared
+distances give
+\[
+\begin{aligned}
+ G_{jj}&=2\big[1+(\lambda-2)y_j+(1-\lambda)y_j^2\big],\\
+ G_{j l}&=1+(\lambda-1)(y_j+y_l)+(1-2\lambda)y_jy_l
+              -b_{jl}(1-y_j)(1-y_l)\quad(j\ne l).
+\end{aligned}
+\]
+For the regular simplex $G=I+\one\one^\top$. Let $\mu$ have density
+proportional to $(1+S)^{-12}$ relative to the uniform probability
+measure. The first integral in \eqref{eq:A2} becomes
+\[
+\frac{\kappa_{24}\Omega_i}{\operatorname{vol}(P) A_0}
+ =\left(\prod_jD_j\right)
+    \mathbb E_\mu\!\left[\left(\frac{u^\top G u}{1+S}\right)^{-12}\right].
+\]
+Set
+\[
+m=\mathbb E_\mu\frac{S}{1+S},\qquad \xi=(1-2m)/23.
+\]
+By symmetry, the means of $u_j^2/(1+S)$ and $u_ju_l/(1+S)$ for $j\ne l$
+are $m/24$ and $\xi/24$, respectively. For $Z'=u^\top Gu/(1+S)$,
+\[
+ \log\E_\mu[(Z')^{-12}]\ge-12\E_\mu\log Z'\ge12(1-\E_\mu Z').
+\]
+Substitution gives the following lower bound on the logarithm of the
+ratio in the preceding integral.
+\[
+\begin{aligned}
+ &\sum_j\left[-\log(1+k b_j)+(1-(1-m)\lambda)y_j
+                      +m(\lambda-1)y_j^2\right]\\
+ &\quad+\xi\sum_{j<l}
+ \big[(2\lambda-1)y_jy_l+b_{jl}(1-y_j)(1-y_l)\big].
+\end{aligned}
+\tag{A3}\label{eq:A3}
+\]
+
+\appsub{A.2.2}{Averaging the mixed terms}
+
+Extend $y=(y_j)_{j\ne i}$ by zero at $i$, and let
+$s_i=\sum_{j\ne i}y_j$. Since $X\succeq-I$ and
+$2\sum_{j<l}b_{jl}y_jy_l=c\,y^\top Xy-(s_i^2-\sum_j y_j^2)/25$,
+\[
+\sum_{j<l} b_{jl}y_jy_l
+ \ge-\frac{23}{50}\sum_jy_j^2-\frac1{50}s_i^2.
+\]
+Also,
+\[
+-\sum_{j<l}b_{jl}(y_j+y_l)
+ =-\sum_j y_{ij}(c h_j-b_{ij}).
+\]
+Average over vertices and use $y_{ij}=y_{ji}$. The last expression
+becomes $\overline{\sum_j b_{ij}y_{ij}}-c\overline{h_i s_i}$.
+This exchange of sums is valid after averaging. At a single vertex
+one must retain $h_j$ in the mixed term. Further,
+\[
+\overline{\sum_{j<l;\ j,l\ne i} b_{jl}}=-\frac{23c}{2}d,\qquad
+ \left(\lambda-\frac{13}{25}\right)s_i^2-c h_i s_i
+ \ge-\frac{c^2 h_i^2}{4(\lambda-13/25)}.
+\]
+Using $y_j=kb_j-kb_jy_j$, the linear term in the first line of
+\eqref{eq:A3} is $-(1-m)b_j$. Combined with $-23c\xi d/2$, its mean gives
+$c(1-m-23\xi/2)d=.48d$.
+
+The logarithm of the mean dominates the mean logarithm. Hence
+\[
+\log\frac{A(P)}{A_0}\ge
+ 0.48d-\frac{\xi c^2}{4(\lambda-13/25)}H_2+24\,\overline{\Phi(b_{ij})},
+\]
+where $y=kb/(1+kb)$ and
+\[
+\Phi(b)=k b-\log(1+k b)
+ +(1-m-k+\xi)b y+
+ [m(\lambda-1)-\xi(\lambda-1/25)]y^2.
+\]
+
+\appsub{A.2.3}{A one-variable inequality}
+
+The moment calculation in \S\ref{s:A.6} gives
+\[
+m=1-\frac{\mathbb E[(1+S)^{-13}]}{\mathbb E[(1+S)^{-12}]}
+ \in(0.07216096,0.07216097).
+\]
+It follows that $\xi c^2/[4(\lambda-13/25)]<.0131$.
+For $-1/25\le b\le23/25$, split the integral below at $1/2$.
+The mean values of $t$ under the weight $t\,dt$ on the two intervals
+are $1/3$ and $7/9$. Convexity thus gives
+\[
+\frac{k b-\log(1+k b)}{b^2}
+ =k^2\int_0^1\frac{t}{1+k b t}\,dt
+ \ge\frac{k^2}{8}\left(\frac1{1+k b/3}+\frac3{1+7k b/9}\right).
+\]
+Use the continuous value at zero. We claim that
+\[
+24c^2\frac{\Phi(b)}{b^2}
+ \left(1+.56\left(\tfrac1{24}+\tfrac b c\right)\right)\ge9.9.
+\]
+Substitute the rational lower bound for the logarithmic term,
+subtract $9.9$ and multiply by $(1+kb)^2(1+kb/3)(1+7kb/9)$.
+The result is a quartic in $u=b+1/25\ge0$. Its coefficients in
+ascending order are strictly greater than
+\[
+.008,\quad -.031,\quad 0,\quad .21,\quad 0.
+\]
+Each coefficient is affine in $m$, so the two endpoints suffice.
+The polynomial $.008-.031u+.21u^3$ is positive on $[0,1/4]$ by its
+first two terms and strictly increasing for $u\ge1/4$. This proves
+the claim. The program \program{crosscheck_geometry} checks the
+five coefficients. A separate check in \program{verify_analytic}
+uses the finite geometric expansion
+$k^2\sum_{j=0}^{39}(-kb)^j/(j+2)$, whose remainder is nonnegative.
+
+\appsub{A.2.4}{Nonuniform weights at the vertices}
+
+Let
+\[
+E(x)=9.9\frac{(x-1/24)^2}{1+0.56x},\qquad \theta=0.18.
+\]
+We will use both estimates
+\[
+\log(A/A_0)\ge0.4538d+\overline{E(x_{ij})},
+\tag{A4a}\label{eq:A4a}
+\]
+\[
+\log(A/A_0)\ge0.48d+0.1000 H_2-0.1401d^2+
+ \overline{(1-\theta(h_i+d))E(x_{ij})}.
+\tag{A4b}\label{eq:A4b}
+\]
+The first follows from \S\ref{s:A.2.3} with $b=c\delta$ and $H_2\le2d$.
+For the second retain the notation of \S\ref{s:A.2.1} and \S\ref{s:A.2.2}, set
+$y_{ii}=0$ and write $A_i=\kappa_{24}\Omega_i/\operatorname{vol}P$.
+Insert the first two relations of \S\ref{s:A.2.2} in \eqref{eq:A3}, keeping the
+mixed sum in its original order, and use the one-variable bound.
+This gives
+\[
+\begin{aligned}
+ \log(A_i/A_0)\ge{}&-c(1-m+\xi)h_i-\tfrac{25}2 c\xi d
+       +\tfrac1{24}\sum_{j\ne i}E(x_{ij})\\
+ &+\xi\left[(\lambda-13/25)s_i^2-c\sum_j y_{ij}h_j\right].
+\end{aligned}
+\tag{A5}\label{eq:A5}
+\]
+Here $\sum_{j<l,\,j,l\ne i} b_{jl}=-(25/2)cd-ch_i$, which accounts
+for the extra term $-\xi c h_i$.
+
+Choose $w_i=1-\theta(h_i+d)$. The row bound
+$\sum_jx_{ij}^2\le1$ and $0\le d\le1$ give $|h_i+d|\le4.9$,
+so $w_i>0$ and $\overline{w_i}=1$. Concavity implies
+\[
+\log(A/A_0)\ge\overline{w_i\log(A_i/A_0)}-\overline{w_i\log w_i}.
+\]
+On $|z|\le.882$, the series of $(1-z)\log(1-z)+z$ starts at
+degree two with coefficients $1/(j(j-1))$. Bounding by the series
+at $|z|$ gives an upper bound of $.82z^2$. Weighting the first line
+of \eqref{eq:A5} and subtracting this entropy cost leaves, apart from the $E$ term,
+\[
+0.48d+\theta(c(1-m+\xi)-0.82\theta)(H_2-d^2)
+ \ge0.48d+0.1401(H_2-d^2).
+\]
+
+For the second line put $Y=(y_{ij})$. Since
+$|y_{ij}|\le kc(x_{ij}+1/24)/(1-kc/24)$, bound each summand of
+$v^\top Yv$ in absolute value and use $|v|$ in the quadratic forms
+of $X$ and $(\one\one^\top-I)/24$. Both have operator norm at most
+one. Thus
+\[
+\|Y\|_{\rm op}\le 2kc/(1-kc/24)<1.69.
+\]
+By symmetry $\overline{\sum_j y_{ij}h_j}=\overline{s_i h_i}$.
+The extra term due to the weights is
+$\xi c\theta(h+d\one)^\top Yh/25$. Since
+$\|h+d\one\|^2=25(H_2-d^2)$, the loss is at most $1.69\xi c\theta H_2$.
+For $h_i\ge0$ use $s_i\le kc h_i$, by
+$y_{ij}=kb_{ij}-(kb_{ij})^2/(1+kb_{ij})$.
+For $h_i<0$ complete the square using $w_i\ge1-\theta$.
+The total loss is at most
+\[
+\xi\left[1.69c\theta+
+ \max\left(kc^2,\frac{c^2}{4(\lambda-13/25)(1-\theta)}\right)\right]H_2<0.0401H_2.
+\]
+Use a weak inequality when $H_2=0$. At the two endpoints for $m$ the
+gain coefficient exceeds $.14019133$ and the loss coefficient is below
+$.04000824$. Both are affine in $m$. This proves \eqref{eq:A4b}.
+
+\appsection{A.3}{Rescaling the twenty-three rays at an edge}
+
+With $p=23/2$, assign to an edge parameters $U>0$, $V\le1.06U$
+depending only on $x=x_{ij}$. Put
+\[
+F=(V_+)^{p+1}/U^p,\qquad B=\overline{F\,\mathbb E z_{ij}^{-p}}.
+\]
+For $k\ne i,j$ set $s_k'=x_{ik}+x_{jk}$ and
+$l_k=s_k'-\operatorname{avg}_k s_k'$. Write $l=(l_k)$.
+Let $\widetilde z$ be the squared distance from the barycentric
+combination of these $23$ vertices to the \emph{midpoint} of the edge.
+Let $\mu_*$ have density proportional to $z_*^{-p}$. We claim that
+\[
+\frac{F\,\mathbb E z_{ij}^{-p}}{B_0}
+ \ge (p+1)V-p U\mathbb E_{\mu_*}(\widetilde z/z_*)
+ +U\left(0.17\sum_k l_k^2-0.005\sum_k h_k^2\right).
+\tag{A6}\label{eq:A6}
+\]
+
+Scale the $k$th generator in the orthogonal complement of the edge by
+$D_k=1-\gamma l_k$, where $\gamma=.36$. The row bound on $X$ gives
+$0\le s_k'\le\sqrt{2(x_{ik}^2+x_{jk}^2)}\le\sqrt2$, whence
+$|l_k|\le\sqrt2$. All factors are positive, so the cone stays fixed
+and its integral acquires a factor $\prod D_k$. Before projection,
+the vectors from the midpoint have Gram matrix
+\[
+G=I-X'+(1-x)\mathbf1\mathbf1^\top/2+
+ (s'\mathbf1^\top+\mathbf1(s')^\top)/2,
+\]
+where $X'$ is the principal submatrix with $i,j$ deleted.
+Projection can only decrease the squared length of a linear combination.
+
+For $s>0$ the tangent inequality is
+\[
+(V_+)^{p+1}U^{-p}s^{-p}\ge(p+1)V-pUs.
+\]
+For $V>0$ equality holds at $s=V/U$, and for $V\le0$ the inequality
+is immediate. Use for $s$ the rescaled projected squared length divided
+by $z_*$. Replace $V$ by $V(\prod D_k)^{1/(p+1)}$ so that the left
+side absorbs the volume factor. The coefficient of $s$ on the right
+is negative. We may therefore use the larger, unprojected squared
+length to obtain the lower bound
+\[
+(p+1)V(\prod D_k)^{1/(p+1)}-\tfrac12 U D^\top T D,
+\]
+where here $D$ denotes the column of scaling factors and
+\[
+\begin{aligned}
+ a_0&=\mathbb E_{\mu_*}\frac{\sum u_k^2}{z_*},\qquad
+ b_0=\frac1{22}\mathbb E_{\mu_*}\frac{1-\sum u_k^2}{z_*},\\
+ T&=(a_0-b_0)\operatorname{diag}(G)+b_0 G.
+\end{aligned}
+\]
+The symbol $\operatorname{diag}(G)$ denotes a diagonal matrix.
+These formulas use $23\E_{\mu_*}(u_k^2/z_*)=a_0$ and the analogous
+off-diagonal identity. At $D=\one$ the quadratic term equals
+$pU\E_{\mu_*}(\widetilde z/z_*)$.
+
+As $\sum l_k=0$, we have
+\[
+\begin{aligned}
+ l^\top T\one
+  &=(a_0+23b_0/2)\sum l_k^2-b_0\sum l_k h_k,\\
+ \tfrac12l^\top T l
+  &\le\big((a_0-b_0)(1.5+\sqrt2)/2+b_0\big)\sum l_k^2 .
+\end{aligned}
+\]
+The first identity uses $(X'\one)_k=1+h_k-s_k'$, the second
+$X'\succeq-I$. The integral bounds give $a_0=.13137665\ldots$ and
+$b_0=.06935772\ldots$. Thus the two coefficients of $\sum l_k^2$
+are respectively greater than $.9289$ and less than $.161$, and
+$b_0<.0694$.
+
+For $|z|\le.36\cdot1.415$ use $\log(1-z)\ge-z-.783z^2$.
+Apply this to the product and use $e^u\ge1+u$.
+If $V<0$, the product is at most one by the arithmetic-geometric
+mean inequality, so there is no loss. For $V\ge0$ use $V\le1.06U$.
+Complete the square in the mixed term at a cost of $.005\sum h_k^2$.
+After factoring out $U$, the coefficient retained on $\sum l_k^2$
+is at least
+\[
+0.9289\gamma-(0.161+1.06\cdot0.783)\gamma^2
+ -\frac{(0.0694\gamma)^2}{4\cdot0.005}>0.1747.
+\]
+Rounding down to $.17$ proves \eqref{eq:A6}.
+
+Both logarithmic estimates used above admit short rational checks.
+For the entropy bound at $r=.882$, sum the first $80$ terms of
+$\sum_{i\ge0}r^i/((i+1)(i+2))$ and add
+$r^{80}/(81\cdot82(1-r))$. The result is below $.82$.
+For the product bound at $r=.36\cdot1.415$, sum the first $40$
+terms of $\sum_{i\ge0}r^i/(i+2)$ and add $r^{40}/(42(1-r))$.
+This is below $.783$.
+
+\step{The midpoint integral}
+Return to $T=\sum u_k^2$. Fix the $23$ barycentric coordinates and
+average over their permutations. Then
+\[
+\mathbb E_{\rm perm}\widetilde z
+ = \tfrac12-\tfrac12x_{ij}+T+\frac{r_i+r_j-2x_{ij}}{23}
+ -\frac{1-T}{253}\left(\tfrac{25}2(1-d)-r_i-r_j+x_{ij}\right).
+\]
+Equivalently this is
+\[
+z_*-\left(\tfrac{27}{46}+\tfrac{1-T}{253}\right)\delta_{ij}
+ +\left(\tfrac1{23}+\tfrac{1-T}{253}\right)(h_i+h_j)
+ +\tfrac{25}{506}(1-T)d.
+\]
+Multiply the three coefficients, taking the first with positive sign,
+by $z_*^{-p-1}/B_0$ and take expectations. Denote the results by
+$k,c,j_0$, respectively. We obtain
+\[
+k>0.9787,\quad 0<c<0.0781,\quad j_0>0.0753,\quad
+ k-48c+24j_0=-24/25.
+\]
+The identity holds before integration, since the corresponding
+linear combination of the coefficients is $-1/2-T$.
+
+\appsection{A.4}{Choosing the edge weight and combining the angles}
+
+Write $x=x_{ij}$, $\delta=x-1/24$. We now use $m$ for a parameter
+of the edge weight. Set
+\[
+\begin{aligned}
+ &p=23/2,\quad m=0.7435,\quad a=16.5,\quad b=16.218,\quad\tau=4.8561,\\
+ &\theta=0.18,\qquad \zeta=0.17,\qquad \lambda=0.07.
+\end{aligned}
+\]
+Define
+\[
+\begin{aligned}
+ U&=m+a\delta=u_0+ax,\qquad E=\frac{9.9\delta^2}{1+.56x},\\
+ L_1&=(x-1/12)_+^2,\qquad w=1/96+3x^2/4,\\
+ J&=-\tau\theta E+\zeta a(2L_1+8\delta^2/23),\\
+ G&=\tau E+2\zeta(23m-a\delta)L_1-4\zeta U\delta^2/23
+       -J^2/(96\lambda w),\\
+ V&=\frac{1+pm+(p+1)b\delta-pa\cdot.9787\delta^2-G}{p+1},
+ \qquad F=\frac{(V_+)^{p+1}}{U^p}.
+\end{aligned}
+\]
+We have $u_0=m-a/24>0$. The inequality $V\le1.06U$ is verified
+separately on $[0,1/12]$ and $[1/12,1]$, so \eqref{eq:A6} applies.
+The choice of $G$ will cancel all local terms after averaging.
+
+\begin{proposition}\label{prop:angle}
+For every simplex under consideration,
+\[
+B/B_0+\tau\log(A/A_0)\ge1.
+\tag{A7}\label{eq:A7}
+\]
+\end{proposition}
+
+\appsub{A.4.1}{The gain from rescaling the edge cones}
+
+For the edge $ij$ sum over $k\ne i,j$. Then
+\[
+\begin{aligned}
+ \sum_k l_k^2
+ &=\sum_k(s_k'-1/12)^2-\frac{(h_i+h_j-2\delta)^2}{23}\\
+ &\ge\sum_k\{L_1(x_{ik})+L_1(x_{jk})\}
+                 -\frac{(h_i+h_j-2\delta)^2}{23}.
+\end{aligned}
+\]
+This uses $(u+v-c)^2\ge(u-c)_+^2+(v-c)_+^2$ for $u,v,c\ge0$.
+Multiply by $U$ and average over oriented edges. The sum of the first
+terms on the right becomes
+\[
+2\overline{(23m+a h_i-a\delta)L_1(x_{ij})}.
+\]
+Indeed, interchange $j,k$ and use $\sum_{j\ne i}U_{ij}=24m+ah_i$.
+
+For the subtracted term, $h_i\le3.9$ and $X\preceq I$ give
+\[
+\begin{aligned}
+ \overline{U(h_i+h_j)^2}
+ &\le (2m+2a\cdot4.9/24)H_2+(25u_0/12)d^2,\\
+ \overline{U(h_i+h_j-2\delta)^2}
+ &\le (5m/3+2a\cdot4.9/24)H_2+(25u_0/12)d^2+
+       \overline{4U\delta^2-8a h_i\delta^2}.
+\end{aligned}
+\]
+In the first line the squares contribute
+$2m H_2+2a\overline{h_i^3}/24$, and the cross term contributes
+$2u_0(25d^2-H_2)/24+2a h^\top Xh/(25\cdot24)$.
+The next line uses $\overline{\delta h_i}=H_2/24$. Also,
+\[
+0.005\,\overline{U\sum_{k\ne i,j}h_k^2}\le mH_2/8,
+\]
+since $\overline U\le m$.
+
+\appsub{A.4.2}{Combining the estimates}
+
+\begin{proof}[Proof of Proposition~\ref{prop:angle}]
+If $\tau\log(A/A_0)\ge1$, the claim follows from $B\ge0$.
+Otherwise \eqref{eq:A4a} gives $\overline E<1/\tau-.4538d$. Use this in
+the term $-\theta d\overline E$ of \eqref{eq:A4b} to obtain
+\[
+\tau\log(A/A_0)\ge
+ (0.48\tau-\theta)d+0.1000\tau H_2
+ -\tau(0.1401-0.4538\theta)d^2+\tau\overline{(1-\theta h_i)E}.
+\]
+
+For the tangent part of \eqref{eq:A6}, multiply by $U=m+a\delta$ before
+averaging the midpoint integral. Since
+$\overline\delta=-d/24$ and $\overline{\delta(h_i+h_j)}=H_2/12$,
+the three linear terms involving $m$ contribute
+\[
+pm(-k/24+2c-j_0)d=0.96pm\,d/24.
+\]
+This step requires the exact relation between $k,c,j_0$. Separate
+one-sided bounds would lose the signed cancellation. We can discard
+$pa(k-.9787)\overline{\delta^2}\ge0$. Substituting $V$ leaves the
+following lower bound for the mean tangent contribution.
+\[
+1+\frac{p(a+0.96m)-(p+1)b}{24}d-
+ \frac{pa\cdot0.0781}{12}H_2+
+ \frac{pa\cdot0.0753}{24}d^2-\overline G.
+\]
+
+Add this expression to the vertex bound and the gain from \S\ref{s:A.4.1}.
+The mixed terms linear in $h_i$ combine to $h_iJ$. As
+$\sum_{j\ne i}w(x_{ij})\le24/96+3/4=1$, completing the square gives
+\[
+\overline{h_iJ}\ge -\lambda H_2-\overline{J^2/(96\lambda w)}.
+\]
+Indeed, on each oriented edge
+\[
+h_iJ\ \ge\ -24\lambda w h_i^2-J^2/(96\lambda w).
+\]
+For fixed $i$ there are $24$ choices of the other endpoint, so the
+first term averages to at least $-\lambda H_2$. This accounts for the
+last coefficient in $G$. The edge terms cancel and give
+\[
+B/B_0+\tau\log(A/A_0)\ge1+C_d d+C_h H_2+C_2d^2,
+\]
+where
+\[
+\begin{aligned}
+ C_d&=0.48\tau-\theta+[p(a+0.96m)-(p+1)b]/24,\\
+ C_h&=0.1000\tau-\lambda-pa\cdot0.0781/12-m/8
+                     -(\zeta/23)(5m/3+2a\cdot4.9/24),\\
+ C_2&=pa\cdot0.0753/24-\tau(0.1401-0.4538\theta)-25u_0\zeta/276.
+\end{aligned}
+\]
+Direct substitution yields
+\[
+\begin{gathered}
+ C_d=1.952313,\qquad C_h=-\frac{53612543}{55200000},\\
+ C_d+2C_h=\frac{1356479}{138000000}>.00982,\qquad C_2>.31.
+\end{gathered}
+\]
+Now use $H_2\le2d$.
+\end{proof}
+
+Since $H_2\ge d^2$, the coefficients $.099,-.14$ give a weaker
+bound in \eqref{eq:A4b}. The primary certificate uses this pair, for which $C_d+2C_h=80977/690000000>0$.
+The program \program{review_angles} checks both coefficient choices.
+A derivation that keeps the remainders appears in \S\ref{s:H.2}.
+
+\appsection{A.5}{Summing over a fundamental domain}
+
+Define $\omega(q)=1$ for $4\le q<8$, $\omega(8)=1/24$ and
+$\omega(q)=0$ elsewhere. The radial edge weight is
+\[
+W(q)=\frac{.650353\sqrt{q/2}}{600\cdot321.1342}
+                  \omega(q) F(q/4-1) \qquad (4\le q\le8),
+\]
+extended by zero off the indicated interval.
+
+Translations in $M$ act freely on bounded simplices and edges. The
+volumes of representatives of the simplex orbits sum to $D/4096$.
+Denote the average with weights $\operatorname{vol}(P)/(D/4096)$
+by $\langle\,\cdot\,\rangle$. Interior solid angles around a vertex
+sum to $1$, as do normal angles around an edge, by taking a normal
+section at an interior point of the edge. In exchanging sums we count
+orbits of simplices with a marked vertex or edge. Even translation-equivalent
+faces of the same simplex must be counted with multiplicity.
+
+There is one vertex orbit. Each edge orbit is determined by an
+unoriented vector $\{\pm v\}$ after scaling the edge of $M$ by
+$\sqrt2$. Its endpoints lie on a sphere of radius at most $1$ in $M$,
+so $q(v)\le8$. Equation \eqref{eq:A2} gives
+\[
+\begin{aligned}
+ \langle A\rangle&=\frac{4096\kappa_{24}}{25D},\\
+ \langle B\rangle&\le\frac{4096\kappa_{23}}{24\cdot600D}
+ \sum_{\substack{v\in L\\4\le q(v)\le8}}
+ \sqrt{q(v)/2}\,\omega(q(v))F\left(\tfrac{q(v)}4-1\right).
+\end{aligned}
+\]
+For $q(v)<8$ we can include nonedges since $F\ge0$.
+At $q(v)=8$ precisely one of the $24$ diameters occurs by \S\ref{s:1.1}.
+For an upper bound it would suffice that at most one occurs. Indeed,
+translate two distinct edges of the same class to a common midpoint.
+Their relative interiors would meet, violating compatibility of the
+triangulation. Distribute the contribution over the $24$ equal lines.
+The factor $600=2\binom{25}{2}$ accounts both for the edges of a
+simplex and for the two orientations.
+
+Average \eqref{eq:A7} using $\langle\log A\rangle\le\log\langle A\rangle$ and
+\[
+\frac{4096\kappa_{24}}{25A_0}<1.282678,\qquad
+ \frac{4096\kappa_{23}}{24}<.650353,\qquad B_0>321.1342.
+\]
+It follows that
+\[
+D(1-\tau\log(1.282678/D))<\sum_{v\in L\setminus\{0\}}W(q(v)).
+\]
+
+\step{A lower bound for $\rho$}
+Let $P(t)=\sum_{j=0}^{71}a_j L_j^{11}(2t)$ and obtain $H$ by changing
+the signs of the odd-index coefficients. Write $\pi_0=p_0$. The
+certificate gives
+\[
+H(t)>0\ (t\ge0),\qquad
+ P(\pi_0 q)e^{-\pi_0 q}\le-W(q)\ (q\ge4).
+\]
+At $q=8$ it checks even the left extension with unit weight.
+Clear denominators using $Z=96\lambda w(1+.56x)^2$, so that $ZV$
+is piecewise polynomial. Having first established $P(\pi_0 q)<0$,
+it suffices for $V\ge0$ to check
+\[
+P(\pi_0 q)^2 U^{23}Z^{25}>
+ \left(\frac{0.650353}{600\cdot321.1342}\right)^2
+ (q/2)(ZV)^{25}e^{2\pi_0 q}.
+\]
+Use the degree-$155$ Taylor polynomial plus twice the term of degree
+$156$ as an upper bound on the exponential. The check covers both
+closed intervals. When $V<0$ the modified right side remains negative.
+The routine is \code{angles} in \program{verify_analytic}.
+
+We obtain $P(0)=2.38569298767\ldots$ and $H(0)=2.00662328534\ldots$.
+By \eqref{eq:9} with $b=1$, $\sum_{v\ne0}W(q(v))\le P(0)-H(0)/D$. Thus
+\[
+D(1-\tau\log(1.282678/D))-P(0)+H(0)/D<0.
+\]
+At $D=1.17582$ the left side and its derivative are positive, and
+its second derivative is positive for $D>0$. Hence $D<1.17582$,
+so $\rho>.85045$. Together with \S\ref{s:2.4} this proves \eqref{eq:2}.
+
+\appsection{A.6}{Rational enclosures of the integrals}
+
+The primary calculation uses the Dirichlet moment formula
+\[
+\mathbb E\prod_{i=1}^{n}u_i^{a_i}=
+ \frac{(n-1)!\prod a_i!}{(n-1+\sum a_i)!}.
+\]
+Expand $\E[(\prod u_i^{a_i})(\sum u_i^2)^k]$ and use finite differences
+to replace $\sum u_i^2$ by $1-\sum u_i^2$. The expansions are
+\[
+z_0^{-s}=(12/25)^s(1-(1-S)/2)^{-s},\qquad
+ z_*^{-s}=(4/5)^{2s}(1-2(1-T)/3)^{-s}.
+\]
+Use moments through orders $110$ and $150$, respectively. The first
+omitted coefficient, the last available moment and decreasing ratios
+of successive coefficients give a geometric upper bound for each
+positive tail. Enclose the positive terms separately before subtracting.
+The resulting values include
+\[
+A_0=0.2464700111\ldots,\quad B_0=321.13427155\ldots.
+\]
+All one-sided comparisons are rational. For the ball volumes use
+$\kappa_{24}=\pi^{12}/12!$ and $\kappa_{23}=4^{12}12!\pi^{11}/24!$
+with $\pi<p_1$.
+
+\step{Positive recursion}
+For uniform barycentric coordinates let $U_n=1-\sum_{i=1}^n u_i^2$.
+Given the last coordinate $t$, the remaining coordinates divided by
+$1-t$ are uniform on the lower-dimensional simplex. Thus
+$U_n=2t(1-t)+(1-t)^2U_{n-1}$ with density $(n-1)(1-t)^{n-2}$ for $t$.
+Expansion and integration give
+\[
+\begin{aligned}
+ R_{n,k}&=\mathbb E U_n^k\frac{(n+2k-1)!}{(n-1)!\,k!},\qquad
+ R_{1,k}=\mathbf1_{k=0},\\
+ R_{n,k}&=\sum_{j=0}^k 2^{k-j}\frac{(n+k+j-2)!}{(n+2j-2)!}R_{n-1,j}.
+\end{aligned}
+\]
+The program \program{crosscheck_geometry} uses this integer recurrence
+through $k=180$ and the tail bound $U_n\le1-1/n$.
+
+\step{Expansion at an interior point}
+Let $T=\sum_{i=1}^n u_i^2$ and introduce the formal series
+$F(t)=\sum_{k\ge0}(2k)!\,t^k/k!$. Multiply $F=1+2tF+4t^2F'$
+by $F^{n-1}$ and compare coefficients $g_{n,k}=[t^k]F^n$ to get
+\[
+g_{n,k}=g_{n-1,k}+\left(2+\frac{4(k-1)}n\right)g_{n,k-1},\qquad
+ \mathbb E T^k=\frac{(n-1)!\,k!}{(n+2k-1)!}g_{n,k}.
+\]
+The recurrence holds for $n,k\ge1$, with $g_{n,0}=1$ and
+$g_{0,k}=0$ for $k>0$. Expand $z^{-s}$ at $z_c=3/2$ for $z_0$ and
+at $z_c=1$ for $z_*$. Since $1/n\le T\le1$, take $r=\max|z/z_c-1|<1$.
+After degree $184$, put $m=185$. The absolute error is at most
+\[
+z_c^{-s}\frac{s(s+1)\cdots(s+m-1)}{m!}
+          \frac{r^m}{1-r(s+m)/(1+m)}.
+\]
+For all four integrals this is below $10^{-20}$. The intervals for
+$A_0,B_0$ have width $10^{-12}$ and left endpoints $.246470011100$
+and $321.134271554518$, respectively. With $R=\E z_*^{-p-1}/B_0$,
+we get $a_0=24/25-R/2$ and $b_0=(R-a_0)/22$ directly.
+See \program{review_angles}.

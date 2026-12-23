@@ -1,0 +1,537 @@
+\apstart{G}{Global stability and reconstruction}{Global stability and reconstruction}
+
+Appendix~\ref{s:F} starts with a deformation of bounded trace.
+Here we obtain such a deformation from the packing-covering ratio
+alone. The argument for optimality and uniqueness in \S\ref{s:7} is independent
+of this appendix.
+
+Normalize an arbitrary full-rank lattice $L\subset\rr^{24}$ to have
+minimum distance $2$ and put
+\[
+\Delta(L)=\min_{P\Lambda=L}\|P^\top P-I\|_F.
+\]
+Maps from $\Lambda$ onto $L$ exist by choosing bases. A bound on
+the norm in this minimum leaves only finitely many possible images
+of a fixed basis of $\Lambda$. Thus the minimum is attained, and it
+vanishes precisely when $L$ is isometric to $\Lambda$. We shall prove
+\[
+\boxed{\quad R(L)^2\ge2+\min\{10^{-6},\ \Delta(L)/12\}.\quad}
+\tag{G1}\label{eq:G1}
+\]
+The inequality is strict except in the isometric case.
+The two constants are chosen to simplify the estimates. We make no
+claim that they are optimal. Here $R(L)=\gamma(L)$.
+
+It suffices to consider the range
+\[
+\eta=10^{-6},\qquad c=\eta/2,\qquad \delta=10^{-5},\qquad
+  f=1+25c,\qquad R(L)^2\le2+\eta.
+\]
+Write $M=L/\sqrt2$, so $R(M)^2\le1+c$. In this appendix $f$ is the
+rescaling factor for the angles, independent of the frequency in
+the complex Gaussian sums.
+
+\appsection{G.1}{Selecting one line per nonzero parity class}
+
+Identify a nonzero parity class $C$ with a coset in
+$(\tfrac12 M)/M$ by mapping $v\in L$ to $v/\sqrt8$. Put
+\[
+1-s_C=\min_{u\in C}q(u),\qquad s=\min_{C\ne0}s_C,\qquad s_+=\max(s,0).
+\]
+Covering gives $s\ge-c$. The shortest representatives in $L$ have
+$q(v)\le8+4\eta$. The lines at squared length $8$ need no longer
+form an orthogonal frame, so we replace $I$ by a selection $I'$.
+
+Scale the edges of the translation-invariant triangulation of Appendix~\ref{s:A}
+back by $\sqrt2$. If $0,v$ form an edge, then $v$ minimizes squared
+length in its class. Indeed, for $a\equiv v\bmod 2L$, the lattice
+points $(v\pm a)/2$ have sum of squared distances from the center of
+the empty sphere through $0,v$ at least that of $0,v$. Thus
+$q(a)\ge q(v)$. Taking $a=0$ rules out the zero class.
+
+At most one line in each class occurs as an edge. The midpoints of
+two such edges would differ by a lattice vector. Translating one
+onto the other at the midpoint would give intersecting relative
+interiors, forcing the edges to coincide. Choose a shortest pair in
+each nonzero class, giving priority to that edge whenever present.
+Let $I'(v)=1$ on the selected pairs and zero elsewhere. In particular,
+\[
+q(v)<8\ \Longrightarrow\ I'(v)=1,\qquad
+ I'(v)=1\ \Longrightarrow\ q(v)\le8+4\eta \qquad(v\ne0).
+\]
+The first implication uses the lower bound $16$ on the sum of squared
+lengths of distinct lines in a class. Equations \eqref{eq:1} and \eqref{eq:23} remain
+exact since every $2L\subseteq E\subseteq L$ is a union of whole
+classes.
+
+In $W_i$ of \S\ref{s:2.1} use the same $I'$. In a given class every nonempty
+window $|q(v)-8|\le u$ contains the selected pair. If the minimum
+is below $8$, use the lower bound $16$ for two lines. Otherwise use
+minimality directly. The rank bound $\sum h(\tau_i)\le24$ therefore
+applies in each window as before, giving $\sum_{v\ne0}W_i(v)\le0$.
+When $s>0$, every selected representative has $q(v)<8$, and
+\S\S\ref{s:2.2}--\ref{s:2.3} are unchanged. When $s\le0$ we use
+only $g=0$ and do not switch bounds.
+
+\appsection{G.2}{Nearly extremal classes and the dual minimum}
+
+\appsub{G.2.1}{Extracting a frame directly}
+
+If $s_C\le\delta$, the vectors of $C$ with squared length at most
+$1+.0068$ span the space. Otherwise move the origin by $d=.00325$
+in a common perpendicular direction. Their squared distances are
+then at least $1-\delta+d^2>1+c$, and the other distances exceed
+$\sqrt{1+.0068}-d>\sqrt{1+c}$, impossible for a translate of $M$.
+
+Take $24$ independent such vectors as columns $f_i$ of $P$, starting
+with a shortest representative $f_0$. Write $Q=P^\top P=I+H$,
+$t_i=H_{ii}$ and $T=\tr H$. Sums and differences of distinct
+columns are nonzero vectors of $M$, so
+\[
+t_0=-s_C,\quad |t_i|\le.0068,\quad 2|H_{ij}|\le t_i+t_j\quad(i\ne j),
+ \qquad \|H\|_F\le.1632,\quad 0\le T\le.1632.
+\tag{G2}\label{eq:G2}
+\]
+In particular $T\ge0$ follows by summing the pairwise bounds.
+
+Suppose $y\in L^*$ is primitive and $r_0=q(y)\le2.56$.
+Write $h(x)=\langle y,x\rangle$. Every odd-height class must have
+$s_C>\delta$, since otherwise \eqref{eq:G2} gives
+\[
+3=24/8\le\sum_i\langle y,f_i\rangle^2\le1.1632\,r_0<3.
+\]
+Thus every odd-height class has a representative of squared length
+less than $8(1-\delta)$.
+
+\appsub{G.2.2}{Sections with a relaxed covering bound}
+
+Suppose $m$ distinct lattice points $x_i$ have squared distances
+at most $2+u$ from $p$, with $u\ge0$. Distinct vectors $x_i-p$ have
+inner products at most $u$. As in \S\ref{s:1.2}, put
+$b_i=|h(x_i)-h(p)|$. If one side has $m_1$ points and the squared
+distances are all bounded by $D_p$, use
+$(\sum b_i)^2\le m_1\sum b_i^2$ on that side to obtain
+\[
+\sum_{\text{one side}} b_i^2\le (D_p+m_1u)r_0,\qquad
+         \sum_{\text{both sides}} b_i^2\le (2D_p+mu)r_0.
+\tag{G3}\label{eq:G3}
+\]
+Points at equal height have no effect. For nearest points use
+$u=\eta$ and the actual squared distance $D_p$.
+
+Every Voronoi facet vector $w$ has $q(w)\le8+4\eta$ and all vectors
+with $0<q(w)<8$ still define facets. Suppose all odd-height vectors
+with squared length below $8$ have height $\pm1$. The same holds for
+odd-height facets, since their vectors are shortest representatives.
+For an even-height facet with $h(w)=2k\ge4$, take a shortest odd-height
+vector $v$ and a shortest representative $z$ of the class of $w+v$,
+oriented to have height one. Since
+$q(w)+q(z)<8+4\eta+8(1-\delta)<16$, the argument with
+$(w\pm v\pm z)/2$ in \S\ref{s:1.2} again gives a contradiction.
+
+Thus $y$ lies in the Voronoi cell at the origin and $r_0\le2+\eta$.
+At a vertex of a section at height $1/2$ take $24$ nearest points.
+Then $(4+26\eta)r_0\ge6$, so $r_0>1.49$.
+If $r_0<1.5$, cut the origin cell at height $r_0$. At a vertex take
+$24$ nearest points including the origin. Their sum of squared
+height differences is at least
+\[
+1.49^2+23(.49)^2>1.5(4+26\eta),
+\]
+contradicting \eqref{eq:G3}. The cell therefore meets height $3/2$. Even if
+the section has empty interior in that hyperplane, the active
+constraints at a vertex must have rank $23$ on the horizontal space.
+
+At a vertex $p$ of that section take $24$ nearest points including
+the origin. By \eqref{eq:G3},
+\[
+8\le(2D_p+24\eta)r_0,\qquad D_p>2-13\eta.
+\]
+If these are the only nearest points, move $.0038$ along a normal
+to their affine span in a direction away from the span.
+Their squared distances increase by at least $(.0038)^2>14\eta$.
+Covering supplies another point with squared distance from the
+original $p$ at most $(\sqrt{2+\eta}+.0038)^2<2+.011$.
+If there are already $25$ nearest points, no displacement is needed.
+
+Relax the bound only for the twenty-fifth point and put $u=.011$.
+On its side the weighted sum of \S\ref{s:1.2} satisfies
+\[
+q\left(\sum b_i(x_i-p)\right)
+ \le 2\sum b_i^2+\eta\left(\sum b_i\right)^2
+         +(u-\eta)b_{25}\sum b_i
+ \le (2+25\eta+5u)\sum b_i^2.
+\]
+Indeed off-diagonal inner products involving the new point are at
+most $(u+\eta)/2$ and the others at most $\eta$.
+On the opposite side $2+25\eta$ suffices. Consequently
+\[
+8.25\le(4+50\eta+5\cdot.011)(2+\eta)<8.25,
+\]
+which is impossible.
+
+There must therefore be an odd-height vector of squared length below
+$8$ with absolute height at least three. Cauchy's inequality excludes
+absolute heights of five or more. At height three, exchange bases on
+the common facet as in \S\ref{s:1.2}. With $t=16-\sqrt{210}$, one side requires
+\[
+t^2+11(t-1)^2\le(2+14\eta)\,2.56,
+\]
+again impossible. We conclude that $q(y)>2.56$ for all nonzero
+dual vectors.
+
+\appsection{G.3}{Angle weights and density}
+
+Use the vertices $w_i$, the matrix $X=(x_{ij})$ and the function
+$F$ of Appendix~\ref{s:A} for a simplex $P$. Weighted variance gives
+$u^\top(X-I)u\le c$ for every probability vector $u$.
+Normalize a nonnegative top eigenvector to have coordinate sum one.
+Since $q(u)\ge1/25$, this gives $\|X\|_{\rm op}\le f$.
+
+Replace $x_{ij}$ by $x_{ij}/f$ to obtain a simplex $P'$.
+Indeed, with one vertex fixed at the origin, its Gram matrix is the
+convex combination of the original Gram matrix and that of a regular
+simplex of edge length $\sqrt2$, with weights $1/f,1-1/f$.
+For any real coefficients summing to zero, the squared length of the
+corresponding combination of the original vertices is therefore at
+most $f$ times the new one. Sections~\ref{s:A.2}--\ref{s:A.4} use
+only the nonnegativity of the entries, the operator norm bound one
+and the metric relations of the simplex. Hence \eqref{eq:A7} holds for $P'$.
+
+Use $A(P)$ from \eqref{eq:A2} and define $B^\#(P)$ with the original $z_{ij}$
+and the weights $F(x_{ij}/f)$. In the second formula of \eqref{eq:A2} the
+pointwise distance comparison is preserved by minimization along an
+affine line. Thus
+\[
+A(P)\ge f^{-12}A(P'),\qquad
+ B^\#(P)\ge f^{-23/2}B(P'),\qquad
+ f^{12}\frac{B^\#(P)}{B_0}+\tau\log\frac{A(P)}{A_0}
+                  \ge1-12\tau\log f,
+\]
+with $\tau=4.8561$. Weight by the volumes of the original simplices.
+Every edge is selected, and additional selected lines may be included
+in the upper bound. Divide the edge weights by $1+1000\eta$ to
+retain the radial polynomials. By \S\ref{s:A.5},
+\[
+\begin{aligned}
+ W_\eta(v)&=\frac{.650353 f^{12}\sqrt{q(v)/2}}{600\cdot321.1342(1+1000\eta)}
+                  F\left(\frac{q(v)/4-1}{f}\right)\quad (I'(v)=1),\\
+ W_\eta(v)&=0\quad (I'(v)=0),\\
+ \sum_{v\ne0}W_\eta(v)&\ge\frac{w(\rho)-12\tau\log f}{\rho(1+1000\eta)},
+ \qquad w(\rho)=1-\tau\log(1.282678\,\rho).
+\end{aligned}
+\tag{G4}\label{eq:G4}
+\]
+For $4\le q(v)\le8+4\eta$ the argument of $F$ still lies in $[0,1]$.
+
+The routine \code{angle_density} in \program{crosscheck_radial} uses
+the polynomial of Appendix~\ref{s:A}, splitting at $q=4+f/3$ and continuing to
+$8+4\eta$. In the squared comparison multiply the right-hand
+coefficient by $f^{24}/(1+1000\eta)^2$ and use $(q/4-1)/f$ as
+argument of $U,V,Z$. For unselected vectors the original polynomial
+need only be negative. Since $12\tau\log f\le12\tau(f-1)<.85\cdot1000\eta$,
+the covolume test of Appendix~\ref{s:A} with $D=1/\rho$ gives
+\[
+D(w(1/D)-1000\eta)-(1+1000\eta)(P(0)-H(0)/D)\le0.
+\]
+At $D=20/17$ the left side and its derivative are strictly positive.
+Its second derivative is positive throughout $D>0$. Together with
+\S\ref{s:G.2} and the rough upper bound of \S\ref{s:2.4}, this yields
+\[
+.85<\rho<1.01.
+\]
+For $s>0$ the seven certificates in \eqref{eq:10} use no edge weights.
+Applying the appropriate rows at the actual $8s$ still gives $s<.01$.
+Thus $-c\le s<.01$.
+
+\appsection{G.4}{Constructing the frame from a single class}
+
+Fix a class with $s_C=s$. If $s\le\delta$, use \eqref{eq:G2}.
+If $\delta<s<.01$, choose columns on the facet as in \S\ref{s:3.1}.
+Put $S=s+c$, so $q(p)\le S$ on the facet. Again let $H=P^\top P-I$.
+
+\appsub{G.4.1}{The margin excluding an additional direction}
+
+Write $e=s-q(p)$ as in \S\ref{s:3.1}, now with $e\ge-c$. Set
+$x_i=t_i-s\ge0$, use the same orientation on the $23$ independent
+tight constraints, and put $y_i=f_i-p$. Expansion gives
+\[
+0\le q\left(\sum x_i y_i-2p\right)
+ \le4s-\sum x_i^2-e(2+\sum x_i)^2.
+\]
+Since $(2+\sum x_i)^2\le8+46\sum x_i^2$, we obtain
+\[
+\sum x_i^2\le\frac{4s+8c}{1-46c}\le4s+11c.
+\tag{G5}\label{eq:G5}
+\]
+Thus the largest deviation satisfies $z\le.210014$.
+Choose a basis containing a direction with this deviation.
+If there is an additional direction, set $d=.74$ and $Z_0=Z$
+as in \S\ref{s:3.2}. We still have $0<Y<2$ and $2Y\ge Z$.
+For the upper bound on $Y$ use
+$\sum_{i>0}x_i\le\sqrt{23(4s+11c)}<.96$.
+The lower bound still follows by comparing $22$ positive deviations
+of at least $s$ with $-s$.
+
+The Rayleigh lower bound becomes $U/(4S)$. In the completion of
+the square in \eqref{eq:14} only two expressions change. We make the replacements
+\[
+\begin{aligned}
+ 4sA(1+sA)&\ \longmapsto\ 4SA(1+SA),\\
+ U/(4s)-1-2sA&\ \longmapsto\ U/(4S)-1-2SA.
+\end{aligned}
+\]
+All other occurrences of $s$ stay fixed at this step. Hold $X,Y,Z,z$ fixed
+and increase $s$ together with $S=s+c$. The derivative of the first
+line in \eqref{eq:14} increases by $8cA^2$, remaining positive.
+The derivative of the argument of the positive part is
+\[
+-\frac{Z-2cY+c^2X}{4S^2}+X/4-2A<0,
+\]
+since the numerator is $\sum_i(t_i-c)^2/(1+2t_i)$ with the original
+$t_i$ held fixed. It therefore suffices to compare at $s=.01$.
+
+Write $s_0=.01$. At this endpoint,
+\[
+U_0=Z+2s_0Y+s_0^2X
+ \le 2(4s_0+11c)+8\cdot23s_0^2+s_0^2/(1-2s_0)<11s_0.
+\]
+For $i>0$ we used $(t_i+s_0)^2\le2x_i^2+8s_0^2$ and handled the
+zeroth term separately. Relative to \eqref{eq:14} at the same endpoint, the
+first change costs at most $66c$ since $A<13$. The argument of the
+positive part decreases by at most $4c/s_0$ and its original positive
+part is below three. Thus the loss in subtracting its square is at
+most $24c/s_0$. The total increase is less than $.002$.
+
+Extending the endpoint of $z$ in \S\ref{s:3.2} to $.210014$ leaves
+$0\le w<.0365$ and the same pair of polynomials $G,P$.
+The discriminant at $w=0,.0365$ is less than
+$-4(1.765^2-.521)\cdot.018$ at both endpoints.
+Thus $P^2-G>.018$. On the part with $P\le0$, the two endpoints
+$Y=0$ and $P=0$ give $G<-.018$. Consequently the right side in
+\eqref{eq:14} is less than $-.018$, remaining negative after the increase
+of $.002$. This rules out a twenty-fifth direction and proves \eqref{eq:15}
+with $q(p)\le S$.
+
+\step{A direct check without estimating the change}
+At $s=.01$, $S=s+c$, put $a=12+D_z$, so that $A=a-Y$.
+The first line of the necessary condition becomes
+\[
+\begin{aligned}
+ &(\tfrac12+2s-2s^2+4S^2)Y^2\\
+ &+\big(-(2s-2s^2+8S^2)a+24s^2-4S+2D_z z(1-z)\big)Y\\
+ &+(4S-24s^2)a+4S^2 a^2+d(d-2)+8.88w.
+\end{aligned}
+\]
+For $0\le z\le.210014$ the three coefficients are still bounded
+strictly above by $.521,-.189,-.406+8.88w$, respectively.
+Using the bound on $Z$ in \S\ref{s:3.2}, the argument of the positive part
+is at least
+\[
+\begin{gathered}
+ \frac{(1/20+2s-2s^2)Y-.148/20-23/1600+24s^2+
+           ((1+z)/(1+2z))w}{4S}-1-2S(a-Y)\\
+ \ge 1.7649Y-1.732+21.3w .
+\end{gathered}
+\]
+With $1.7649$ in place of $1.765$, both endpoint discriminants
+are less than $-4(1.7649^2-.521)\cdot.018$.
+This also excludes an additional direction. See \code{frame} in
+\program{review_fourier}.
+
+\appsub{G.4.2}{Spectrum, trace and index}
+
+For $\|z\|=1$ use $u,v$ of \S\ref{s:3.3}. The full set of sign choices
+and the entrywise estimates give
+\[
+Q[z]\ge\frac{u^2}{4S},\qquad
+ Q[z]\ge\sum_i(1+2t_i)z_i^2-uv+sv^2
+       \ge\sum_i(1+2t_i)z_i^2-\frac{u^2}{4S}-cv^2.
+\]
+Averaging yields $Q[z]\ge.5-s-12c$. For $z_0^2\le1/2$ we have
+$\sum t_i z_i^2\ge0$, giving $.5-12c$. For $z_0^2>1/2$ the vector
+of off-diagonal entries of row zero has length at most $.101$
+by \eqref{eq:G5}. Apply the preceding rough bound to the remaining coordinates
+to obtain
+\[
+Q[z]\ge(.99+.49-12c)/2-.101>.49.
+\]
+
+Averaging over signs replaces the right side of \eqref{eq:16} by $4S$ and
+still gives $w=\max_i t_i<.185$. By Cauchy's inequality,
+\[
+\begin{aligned}
+  (T+24s)^2&\le4S(23+T+s),\\
+  22s\le T&\le2\sqrt{(s+c)(23-22s+c)}-22s+2c,\\
+  \sum t_i^2&\le 4S(1+w)-2sT-24s^2<\min(5s,.048).
+\end{aligned}
+\tag{G6}\label{eq:G6}
+\]
+The bound $B\le12\sum t_i^2+T^2/2$ in \eqref{eq:17} is unchanged.
+For $T\le.3$ use $w\le T-21s$ to obtain
+\[
+\sum t_i^2\le4s+2sT-108s^2+5c.
+\]
+For $T\ge.3$ the second-order remainder estimate of \S\ref{s:3.3} requires
+only the replacement of $4s$ by $4S$ inside the parentheses.
+Both bounds still increase with $s$. Substitution at the same
+right endpoints verifies $T_*,B_*$ and the bound $.546$.
+
+For the upper bound on the index we need only evaluate the increasing
+trace bound in \eqref{eq:G6} at $s=.02/8,.03/8,\ldots,.08/8$.
+Its increase over \eqref{eq:17} there is less than $.0001$, by rationalizing
+the difference and using $2\sqrt{s(23-22s)}>.4$.
+Combining the density bounds interval by interval still gives
+$n<10240$. For the lower bound use $B\le2.532T+60c$ when $T\le.22$,
+which still gives $\log\det Q>-.23$. Thus \eqref{eq:18} and \eqref{eq:19} hold.
+
+If $s\le\delta$, we need only Table~\ref{tab:M2}, \eqref{eq:18}, \eqref{eq:19} and $\sum t_i^2<.048$.
+These follow directly from \eqref{eq:G2}, using $8s_+$ as the parameter in
+the table. Here $\det Q\le(1+.1632/24)^{24}$ and the logarithmic
+lower bound is again $T-.8B>-.23$. In both cases the sums and
+differences in one class give $D_{24}\subseteq N=P^{-1}M$, and
+the diagonal bound $Q_{ii}<2$ gives $N\cap\zz^{24}=D_{24}$.
+
+\appsection{G.5}{Complex Gaussian sums and identification of the lattice}
+
+The inputs to \S\ref{s:4} are all in place. In \eqref{eq:23} the sum on $E$ uses $I'$.
+Equation \eqref{eq:27} uses only squared lengths strictly below $16/3$ and
+is unchanged. For the continuous certificates of
+\S\S\ref{s:5}--\ref{s:6}, only comparisons at lattice points require
+$I'$. The radial functions being Fourier transformed are unchanged.
+
+\step{Selection at the endpoint}
+When no gap is imposed, take $I'=1$ on $4\le q<8$, test $I'=0$
+on $q\ge8$ and additionally test $I'=1$ on $[8,8+4\eta]$.
+On $E$ use $q=bx$ and make the same additional test in the
+comparison preceding \eqref{eq:29}. By \eqref{eq:23} its right side is unchanged.
+In passing from $\tau_0$ to $\tau$ the difference function is
+nonpositive for $q\ge8$, so $C_j$ still bounds the count for $q<8$.
+
+\step{The angle term}
+Use \eqref{eq:G4} in \eqref{eq:30}. For $\rho>.85$, $w(\rho)<.7$ by
+$\log t\ge1-1/t$ at the left endpoint. Since
+$12\tau(f-1)+700\eta<2000\eta\cdot.85^2$, we have
+\[
+\frac{w(\rho)-12\tau\log f}{\rho(1+1000\eta)}
+      \ge\frac{w(\rho)}{\rho}-2000\eta\,\rho.
+\]
+The tangent keeps its intercept and $B'$ increases by $2000\eta$.
+Use $8s_+$ in the subdivision. For $g>0$ test only $|q-8|\ge g$,
+since in this case all selected representatives lie below $8$.
+
+\step{The pointwise and tail comparisons}
+In \eqref{eq:31} use $W_\eta$ with the change to the squared comparison
+described in \S\ref{s:G.3}. On the additional interval use $q/8-1$ as
+argument of $h$ in $W_i$, use $|q-8|=q-8$ for the piecewise
+linear window and take $I'=1$. The absolute tail \eqref{eq:33} is unchanged.
+
+The program \program{verify_stability} first checks the geometric
+constants and then calls \code{audit} in \program{crosscheck_radial}
+with the exact fraction $\eta$. Its routines \code{angle_density},
+\code{density_comparisons}, \code{e_bounds} and \code{bound_below}
+check respectively the lower density bound, upper density bounds
+and index, sublattice sums and \eqref{eq:30}--\eqref{eq:33}. The tangents use rational
+enclosures of logarithms without rounding to seven decimal places.
+All fifteen upper bounds in Table~\ref{tab:M6} remain valid, and each lower bound
+can be reduced by the same $.002$. The least gap is therefore at
+least $.00363$, proving $j\ge20$.
+
+In Appendix~\ref{s:B} we must allow $s<0$, replacing $\sum t_i^+=T+s$ by
+$\sum t_i^+=T+s_+<.745$. From \eqref{eq:G2} or \eqref{eq:G6} we have
+$-.01\le t_i<.185$, $Q\succeq.49 I$, the entrywise off-diagonal
+bound and \eqref{eq:18}. Thus \eqref{eq:B0} applies, giving both the $23$-term estimate
+for $Q^{-1}[e_i]<5/4$ and the estimate with at most $22$ terms for
+an element of order four with one exterior half-integral coordinate.
+There is no need to split the inverse diagonal estimate by the size
+of $s$. The earlier subdivision is retained in \program{verify_stability},
+and \program{review_groups} checks the uniform estimate.
+
+The other finite group arguments use only the bounds retained above.
+As in \S\ref{s:7}, Appendix~\ref{s:B} and Appendix~\ref{s:D} now give $\sqrt2 N=U\Lambda$ with $U$ orthogonal.
+We have proved
+\[
+L=PU\Lambda,\qquad \operatorname{tr}H=T<.735.
+\]
+
+\appsection{G.6}{Applying the deformation bounds in succession}
+
+Apply Appendix~\ref{s:F} to $PU$. Its deformation matrix $U^\top H U$ has the
+same trace and Frobenius norm as $H$. If $T>0$, the first line of
+\eqref{eq:F1} gives
+\[
+\|H\|_F<3600(R(L)^2-2)\le3600\eta<1/175.
+\]
+Since $\lambda=1+T/24\ge1$ and removing the scalar part only decreases
+the Frobenius norm, the simplex estimate in Appendix~\ref{s:F} applies. By \eqref{eq:F6},
+\[
+\Delta(L)\le\|H\|_F<12(R(L)^2-2).
+\]
+Using just the two lines of \eqref{eq:F1} in succession would give the weaker
+constant $720$, since $T<2400\eta<24/101$ permits the second line.
+If $T=0$, the map $PU$ is orthogonal and the standard covering radius
+gives $R(L)^2=2$. This proves \eqref{eq:G1} and its equality assertion.
+\hfill$\square$
+
+\appsection{G.7}{Reconstruction from short vectors}
+
+Suppose again that $R(L)^2\le2+10^{-6}$. Without choosing a map
+from $\Lambda$ to $L$, form
+\[
+\mathcal S=\{x\in L:0<q(x)<5\},\qquad
+                 M_L=\frac1{32760}\sum_{x\in\mathcal S}xx^\top.
+\]
+Let $b=12(R(L)^2-2)\le.000012$. Then
+\[
+\begin{gathered}
+ |\mathcal S|=196560,\qquad
+ 4\le q(x)\le4+4b\quad(x\in\mathcal S),\\
+ q(x)\ge6-6b\quad(0\ne x\in L\setminus\mathcal S).
+\end{gathered}
+\tag{G7}\label{eq:G7}
+\]
+Moreover,
+\[
+\boxed{\quad M_L^{-1/2}L\ \text{is isometric to}\ \Lambda,\qquad
+             \Delta(L)=\|M_L-I\|_F\le b .\quad}
+\tag{G8}\label{eq:G8}
+\]
+
+Indeed, choose any $P$ attaining $\Delta(L)$. The relative change of
+every squared length is at most $b$. The standard minimal shell has
+squared length $4$ and every other nonzero vector has squared length
+at least $6$. Hence $\mathcal S=P\Lambda_4$, proving \eqref{eq:G7}.
+The second moment gives
+\[
+\sum_{v\in\Lambda_4} vv^\top=196560\cdot(4/24)I=32760I.
+\]
+Thus $M_L=PP^\top$ and $M_L^{-1/2}P$ is orthogonal.
+Since $PP^\top$ and $P^\top P$ are orthogonally similar, we obtain
+\eqref{eq:G8}. Any two minimizing maps differ by right multiplication by an
+orthogonal automorphism of $\Lambda$.
+
+If $x=Pv$ and $y=Pw$ both belong to $\mathcal S$, then
+\[
+|\langle x,y\rangle-\langle v,w\rangle|\le4b<1/2.
+\]
+Rounding each inner product to the nearest integer recovers the full
+Gram matrix of the standard minimal shell. That shell generates
+$\Lambda$. In \eqref{eq:D2} the numerators $4(e_i\pm e_j)$, twice the twelve
+generating octads, and $\one-4e_1$ all give minimal vectors upon
+division by $\sqrt8$, and together they generate the lattice.
+Thus both the length gap in \eqref{eq:G7} and the inner product constraints
+follow from near optimality.
+
+Finally, every normalized lattice satisfies $R(L)^2-2\le2\Delta(L)$.
+Apply a minimizing map to the standard covering balls. Their images
+are ellipsoids contained in balls of squared radius $2(1+\Delta(L))$.
+To see the linear order in \eqref{eq:G1}, take a unit vector $v$ perpendicular
+to a minimal vector and let $P^\top P=I+t vv^\top$ with
+$0<t\le5\cdot10^{-7}$. The minimum distance stays $2$ and
+$R(P\Lambda)^2\le2+2t$. Since $\mathcal S=P\Lambda_4$, \eqref{eq:G8} gives
+$\Delta(P\Lambda)=t$. Thus
+\[
+t/12<R(P\Lambda)^2-2\le2t.
+\]
+Consequently no uniform bound of the form
+$\Delta\le C(R^2-2)^\alpha$ in this neighborhood can have $\alpha>1$.

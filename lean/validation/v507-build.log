@@ -1,0 +1,13 @@
+✔ [3527/3540] Built Leech24.ComplexInteger (3.3s)
+✔ [3529/3540] Built Leech24.RoundBall (3.2s)
+✔ [3530/3540] Built Leech24.BallOperations (3.4s)
+✔ [3531/3540] Built Leech24.TaylorJet (3.8s)
+✔ [3532/3540] Built Leech24.JetNorm (3.4s)
+✔ [3533/3540] Built Leech24.TaylorRemainder (3.0s)
+✔ [3534/3540] Built Leech24.JetEnclosure (2.4s)
+✔ [3535/3540] Built Leech24.RationalInput (2.8s)
+✔ [3536/3540] Built Leech24.ExponentialPoint (2.8s)
+✔ [3537/3540] Built Leech24.ExponentialJet (2.8s)
+✔ [3538/3540] Built Leech24.JetBounds (2.8s)
+✔ [3539/3540] Built Leech24 (2.3s)
+Build completed successfully (3540 jobs).

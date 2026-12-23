@@ -1,0 +1,116 @@
+\section{An upper bound for the Gaussian sum}\label{s:5}
+
+The comparison in the next two sections is made one parameter range
+at a time. For each range the array \code{G} supplies rows
+$(a_\nu,f_\nu,\varphi_\nu,w_\nu)$, with phases in radians. Define
+\[
+g_*(q)=\sum_\nu w_\nu (a_\nu/(2p_0))^{12}
+           e^{-a_\nu q/2}\cos(f_\nu q/2+\varphi_\nu),\quad w_\nu>0.
+\]
+Since $L=\sqrt2 PN$, the quantity we must bound on both sides is
+\[
+S_L:=\sum_{v\in L}g_*(q(v))
+       =\Re\sum_\nu w_\nu e^{i\varphi_\nu}\Omega_\nu
+       \le\sum_\nu w_\nu|\Omega_\nu|.
+\tag{28}\label{eq:28}
+\]
+We first estimate the theta sums in \eqref{eq:25} and \eqref{eq:26}, then bound the
+product over eigenvalues. The signs of the coefficients determine
+which way each estimate can be rounded.
+
+\subsection{Auxiliary theta sums}\label{s:5.1}
+
+Let $b=2$ for $j\le16$ and $b=5/2$ for $j=18$. Write $\Psi(x)$
+for a convex combination of exponentials $e^{-b\tau x}$ with
+$b\tau>p_0$. For the Laguerre pair in \eqref{eq:9} the certificates give
+\[
+\begin{aligned}
+ P_c(x)e^{-p_0x}+z I(bx)+v\mathbf1_{bx<16/3}&\le-\Psi(x)\quad(x\ge4/b),\\
+ H_c(x')&>0\quad(x'\ge.64 b).
+\end{aligned}
+\]
+Here $v\le0$ and $H_c(0)<0$. Let $\Theta_\Psi$ be the same convex
+combination of the $\theta_E(\tau)$. Sum over nonzero vectors of $E$
+with $x=q(v_{\!E})/b$ and use \eqref{eq:23}, \eqref{eq:27} and \eqref{eq:9}. We obtain
+\[
+\Theta_\Psi\le 1+P_c(0)-zC_j-vL_j-
+    \frac{\rho}{2^j}(b\pi/p_0)^{12}H_c(0).
+\]
+The sign $-v\ge0$ permits the upper bound on the number of short vectors.
+Since $H_c(0)<0$, replacing $\pi$ by $p_1$ weakens the bound.
+The verified positivity of $1+P_c(0)-zC_j-vL_j$ and $\rho>.85$ give
+\[
+\frac{\Theta_\Psi}{\rho}\le
+ \frac{1+P_c(0)-zC_j-vL_j}{.85}
+ -\frac{b^{12}}{2^j}(p_1/p_0)^{12}H_c(0).
+\tag{29}\label{eq:29}
+\]
+At $bx=8$ we check both one-sided extensions. Their convex combinations
+include the prescribed value $I(8)=1/24$.
+
+For $j\le8$, use \eqref{eq:25}. The weight $w_\nu$ times the factor other
+than $\theta_E$ and $2^{j/2}$ is rounded up to
+$1.16\,\mathrm{BI}_\nu/10^8$. Take
+$\tau_\nu=(a_\nu^2+f_\nu^2)/(8a_\nu)$ and mix the exponentials
+in proportion to $\mathrm{BI}_\nu$. The certificates \code{E0}
+and \code{E8} use $v=0$ and give $S_L/\rho<.1360$.
+
+For $j\ge10$, use \eqref{eq:26}. Put
+$U_j(\tau)=2^{j/2}\theta_E(\tau)/(2048\rho)$. Applying \eqref{eq:29} to
+single exponentials gives Table~\ref{tab:M3} and Table~\ref{tab:M4}.
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{6pt}
+\caption{Upper bounds for the auxiliary theta sums.}\label{tab:M3}
+\begin{tabular}{@{}crr@{}}
+\toprule
+$j$ & $\tau_0$ & Bound on $U_j(\tau_0)$ \\
+\midrule
+10 & 1.83 & .158 \\
+10 & 2.11 & .062 \\
+12 & 1.60 & .434 \\
+14 & 1.60 & .275 \\
+16 & 1.60 & .254 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{3.6pt}
+\caption{Upper bounds for the auxiliary sum at $j=18$.}\label{tab:M4}
+\begin{tabular}{@{}l*{8}{r}@{}}
+\toprule
+$\tau_0$ & 1.27 & 1.33 & 1.38 & 1.42 & 1.46 & 1.50 & 1.54 & 1.58 \\
+\midrule
+Bound & .6379 & .5327 & .4722 & .4362 & .4081 & .3862 & .3688 & .3551 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For $\tau\ge\tau_0$ let $\Delta=\tau-\tau_0$ and
+$k=2^{j/2}/(2048\cdot.85)$. Denote the tabulated bound at $\tau_0$
+by $U$. For $j=10$ use $k+(U-k)e^{-4\Delta}$, by the minimum
+squared length of $E$. For $j\ge12$ put
+\[
+b_j(t)=k(1+L_j e^{-4t}+(C_j-L_j)e^{-16t/3}).
+\]
+Then an upper bound is $b_j(\tau)+(U-b_j(\tau_0))e^{-8\Delta}$.
+Indeed $e^{-\tau x}-e^{-8\Delta-\tau_0x}$ is nonnegative and decreasing
+on $[4,8]$, vanishes at $8$ and is nonpositive for $x\ge8$. Use
+\eqref{eq:23} and \eqref{eq:27} to sum the difference, splitting at $16/3$. When several
+rows apply, take the smallest of the resulting upper bounds.
+
+\subsection{A quadratic majorant for the spectral product}\label{s:5.2}
+
+For \eqref{eq:26} take $u(x)=b+cx+dx^2$ with $c,d\ge0$. The array \code{fits}
+gives the rows $(\tau,b,c,d)$. We check on $-.51\le x\le.75$ that
+\[
+F(1+x)e^{4u(x)}\ge1,\qquad e^{4u(x)}\ge F(1+x)(2a\tau/\pi^2)^2.
+\]
+These inequalities bound the product in \eqref{eq:26} by
+$\exp(24b+cT_*+dB_*)$ in view of \eqref{eq:17} and \eqref{eq:18}.
+For the check we replace $e^{4u}$ by its Taylor polynomial of degree
+$29$, a lower bound on the entire real line. Replacing $\pi$ by
+$p_0$ in $F$ incurs absolute error less than $10^{-12}$.
+The comparison allows this error in both directions. The resulting
+upper bounds appear in the last column of Table~\ref{tab:M6}.

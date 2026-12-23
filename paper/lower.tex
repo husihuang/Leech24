@@ -1,0 +1,151 @@
+\section{The lower bound and the contradiction}\label{s:6}
+
+\subsection{From the edge contribution to a linear bound}\label{s:6.1}
+
+Put $t=4.8561$ and $w(\rho)=1-t\log(1.282678\,\rho)$.
+The right side of \eqref{eq:2} is $w(\rho)/\rho$. Its second derivative is
+$(2w+3t)/\rho^3>0$ on $[.85,1.01]$. The tangent at $\rho_0$ therefore gives
+\[
+\sum_{v\ne0}W(q(v))\ge A-B'\rho,\qquad
+ A\le(2w(\rho_0)+t)/\rho_0,\quad B'\ge(w(\rho_0)+t)/\rho_0^2.
+\tag{30}\label{eq:30}
+\]
+Take $g=0$ for $j\le8$. In the other rows let $g$ be the left endpoint
+of the range of $8s$. The three tangent choices are given in Table~\ref{tab:M5}.
+We round $A$ down and $B'$ up to seven decimal places.
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{6pt}
+\caption{Tangent parameters for the edge contribution.}\label{tab:M5}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Range & $\rho_0$ & $A$ & $B^{\prime}$ \\
+\midrule
+$j\le8$ & .871 & 6.6356269 & 7.0097260 \\
+$j=10,12,14,16$ and $g=0$ & .872 & 6.6152371 & 6.9863299 \\
+All other rows & .881 & 6.4344608 & 6.7800753 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+With $D_g$ as in \eqref{eq:10}, the row certificates establish
+\[
+\begin{aligned}
+ P_a(q)e^{-p_0q}+ D_g(q)+\lambda W(q)&\le g_*(q)
+                              &&(4\le q\le48,\ |q-8|\ge g),\\
+ P_a(q)&<0                    &&(q\ge48),\\
+ H_a(x)&>0                    &&(x\ge2.56),\qquad \lambda>0.
+\end{aligned}
+\tag{31}\label{eq:31}
+\]
+For $g=0$ and $q=8$, weight the left extension by $1/24$ and the right
+extension by $23/24$. This gives exactly $I(8)$, $W(8)$ and
+$W_i(8)=0$. At every other jump we check both extensions as well.
+
+Apply \eqref{eq:9} with $A=L,b=1$ and use \eqref{eq:30} and \eqref{eq:31}. Separating the origin
+from the nonzero vectors gives
+\[
+S_L\ge
+ \underbrace{g_*(0)-P_a(0)+\kappa C_0+\lambda A}_{>0}
+ +\rho\underbrace{(H_a(0)-\lambda B')}_{>0}
+ -\sum_{q(v)>48}|g_*(q(v))|.
+\tag{32}\label{eq:32}
+\]
+Both signs marked in \eqref{eq:32} are checked in every row. In particular,
+\program{review_fourier} gives an intercept greater than
+$979043\cdot10^{-12}$ across the three tangent choices. As $H_a(0)>0$,
+we may reduce the factor $(\pi/p_0)^{12}$ at the Fourier origin to $1$.
+Beyond $q=48$ both $D_g$ and $W$ vanish and $P_a(q)<0$. Only the
+absolute tail of $g_*$ remains to be subtracted.
+
+\subsection{The tail and the fifteen parameter ranges}\label{s:6.2}
+
+By Lemma~\ref{lem:dual}, the minimum distance in $L^*$ is greater than
+$1.6$. Disjoint balls bound the number of dual vectors in the annulus
+$[1.6k,1.6(k+1))$ by $(2k+3)^{24}$. For $k\ge1$ we have
+$(2k+3)^{24}\le5^{24k}<2^{56k}$ and
+$e^{-4\pi^2(1.6k)^2}<2^{-100k^2}$. Hence
+\[
+ \theta_L(1/4)=\rho(4\pi)^{12}\theta_{L^*}(4\pi^2)
+       <2\rho(4\pi)^{12}.
+\]
+The absolute tail in \eqref{eq:32}, divided by $\rho$, is bounded by
+\[
+2\sum_\nu w_\nu(2a_\nu p_1/p_0)^{12}e^{-48(a_\nu/2-1/4)}
+                <10^{-5}.
+\tag{33}\label{eq:33}
+\]
+
+\begin{proposition}\label{prop:exclude}
+The index parameter satisfies $j\ge20$.
+\end{proposition}
+\begin{proof}
+For each row of Table~\ref{tab:M6} use the same
+$(a_\nu,f_\nu,\varphi_\nu,w_\nu)$ on the two sides of \eqref{eq:28}.
+The lower bound includes the deduction \eqref{eq:33}. The test functions
+may change between rows. After the first row, the certificate names
+run from \code{part0} through \code{part13}.
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{11pt}
+\caption{Bounds on $S_L/\rho$ for the fifteen parameter ranges.}\label{tab:M6}
+\begin{tabular}{@{}lcrr@{}}
+\toprule
+$j$ & Range of $8s$ & Lower bound & Upper bound \\
+\midrule
+$0,2,4,6,8$ & All & .14193 & .13600 \\
+$10,12$ & $[0,.030]$ & .22320 & .16302 \\
+$14,16$ & $[0,.030]$ & .33366 & .28747 \\
+$10,12$ & $[.030,.045]$ & .21835 & .16796 \\
+$14,16$ & $[.030,.045]$ & .22765 & .17866 \\
+$10,12$ & $[.045,.058]$ & .22700 & .15791 \\
+$14,16$ & $[.045,.058]$ & .27487 & .19415 \\
+$10,12$ & $[.058,.080]$ & .29086 & .18058 \\
+$14,16$ & $[.058,.080]$ & .34512 & .22243 \\
+$18$ & $[0,.011]$ & .26729 & .25680 \\
+$18$ & $[.011,.019]$ & .16310 & .15634 \\
+$18$ & $[.019,.030]$ & .14747 & .14184 \\
+$18$ & $[.030,.042]$ & .16452 & .15202 \\
+$18$ & $[.042,.056]$ & .19032 & .16379 \\
+$18$ & $[.056,.080]$ & .25200 & .19921 \\
+\bottomrule
+\end{tabular}
+\end{table}
+Every lower bound exceeds the corresponding upper bound by at least
+$.00563$. These rows cover \eqref{eq:20} by \eqref{eq:11}. Independently evaluating the
+tangents with rational enclosures of the logarithm in
+\program{review_fourier} gives a smallest gap greater than $.005641$.
+This excludes all the possibilities in \eqref{eq:20}.
+\end{proof}
+
+\step{The closest comparison}
+Consider $j=18$ and $8s\in[.019,.030]$, corresponding to
+\code{part10}. Here $T_*=.504$, $B_*=.264$,
+$\lambda=.1288344868173278$ and $B'=6.7800753$. Use units of
+$10^{-11}$. Drop the positive intercept, round $H_a(0)$ down and
+round $\lambda B'$ and the tail \eqref{eq:33} up. The lower bound is
+\[
+102098747062-87350752186-130135=14747864741.
+\]
+In the order of the eight frequencies in \code{G}, rounding each
+upper contribution up, including the factor $(p_1/p_0)^{12}$, gives
+\[
+\begin{gathered}
+   6517880743,\ 4903582435,\ 142257542,\ 2529716232,\\
+   20372439,\ 15581519,\ 43468681,\ 10847901.
+\end{gathered}
+\]
+Their sum is $14183707492$, leaving a positive gap of
+$564157249\cdot10^{-11}$. The calculation is reproduced by
+\code{limiting_row} in \program{review_fourier}.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.98\linewidth]{figures/comparison.pdf}
+\caption{Margins in the last six rows of Table~\ref{tab:M6}. Each segment gives
+the bound for a closed interval of $8s$. For the stability estimate
+in \S\ref{s:G.5} the horizontal variable is $8s_+$ and the margin is reduced
+by $.002$. The shaded interval gives the smallest margin in each
+case. Different intervals use different test functions.}
+\label{fig:gaps}
+\end{figure}

@@ -1,0 +1,548 @@
+Python 3.12.14 suites 26
+
+Checking verify_analytic.py
+vertex constants OK
+angle and volume bound passed
+facet rectangles 54
+Density bound times 1e6 1005699
+rho at 1/50 bounded by 957061/1000000
+rho at 3/100 bounded by 117067/125000
+rho at 1/25 bounded by 36671/40000
+rho at 1/20 bounded by 44887/50000
+rho at 3/50 bounded by 439697/500000
+rho at 7/100 bounded by 172341/200000
+rho at 2/25 bounded by 5279/6250
+0 E upper bound times 1e6 rounded up 113642
+2 E upper bound times 1e6 rounded up 92341
+4 E upper bound times 1e6 rounded up 117209
+E pieces 72
+6 E upper bound times 1e6 rounded up 99385
+8 E upper bound times 1e6 rounded up 112350
+E pieces 76
+10 E high 183/100 157831 < 158000
+10 E high 211/100 61760 < 62000
+12 E high 8/5 433144 < 434000
+14 E high 8/5 274510 < 275000
+16 E high 8/5 253130 < 254000
+18 E high 127/100 637894 < 637900
+18 E high 133/100 532619 < 532700
+18 E high 69/50 472177 < 472200
+18 E high 71/50 436122 < 436200
+18 E high 73/50 408081 < 408100
+18 E high 3/2 386118 < 386200
+18 E high 77/50 368798 < 368800
+18 E high 79/50 355050 < 355100
+tangent 66356269 70097260
+intercept, slope in millionths 0 141947
+j = 0,2,4,6,8 passed
+high upper in millionths rounded up 163015
+tangent 66152371 69863299
+intercept, slope in millionths 0 223216
+passed [10, 12] 0 3/100 margin in millionths rounded down 60200
+high upper in millionths rounded up 287467
+tangent 66152371 69863299
+intercept, slope in millionths 0 333677
+passed [14, 16] 0 3/100 margin in millionths rounded down 46210
+high upper in millionths rounded up 167960
+tangent 64344608 67800753
+intercept, slope in millionths 1 218353
+passed [10, 12] 3/100 9/200 margin in millionths rounded down 50393
+high upper in millionths rounded up 178652
+tangent 64344608 67800753
+intercept, slope in millionths 0 227653
+passed [14, 16] 3/100 9/200 margin in millionths rounded down 49000
+high upper in millionths rounded up 157907
+tangent 64344608 67800753
+intercept, slope in millionths 1 227009
+passed [10, 12] 9/200 29/500 margin in millionths rounded down 69099
+high upper in millionths rounded up 194146
+tangent 64344608 67800753
+intercept, slope in millionths 0 274875
+passed [14, 16] 9/200 29/500 margin in millionths rounded down 80729
+high upper in millionths rounded up 180574
+tangent 64344608 67800753
+intercept, slope in millionths 1 290870
+passed [10, 12] 29/500 2/25 margin in millionths rounded down 110296
+high upper in millionths rounded up 222423
+tangent 64344608 67800753
+intercept, slope in millionths 0 345127
+passed [14, 16] 29/500 2/25 margin in millionths rounded down 122705
+high upper in millionths rounded up 256791
+tangent 64344608 67800753
+intercept, slope in millionths 0 267310
+passed [18] 0 11/1000 margin in millionths rounded down 10520
+high upper in millionths rounded up 156334
+tangent 64344608 67800753
+intercept, slope in millionths 1 163106
+passed [18] 11/1000 19/1000 margin in millionths rounded down 6772
+high upper in millionths rounded up 141838
+tangent 64344608 67800753
+intercept, slope in millionths 1 147479
+passed [18] 19/1000 3/100 margin in millionths rounded down 5641
+high upper in millionths rounded up 152012
+tangent 64344608 67800753
+intercept, slope in millionths 0 164528
+passed [18] 3/100 21/500 margin in millionths rounded down 12513
+high upper in millionths rounded up 163784
+tangent 64344608 67800753
+intercept, slope in millionths 0 190325
+passed [18] 21/500 7/125 margin in millionths rounded down 26540
+high upper in millionths rounded up 199201
+tangent 64344608 67800753
+intercept, slope in millionths 0 252005
+passed [18] 7/125 2/25 margin in millionths rounded down 52804
+All angle, density, frame and Gaussian comparisons passed.
+verify_analytic.py completed in 256.89 s
+
+Checking verify_finite.py
+Order 3, supports 9 to 17, upper bounds [0, 0, 646, 694, 397, 582, 417, 246, 755]
+Order 3, supports 18 to 24, exact infeasibility tests [20, 20, 20, 20, 20, 20, 20]
+Order 7, profiles, nontrivial profiles, upper bound in thousandths 109 80 1020219
+Power-of-two and code bounds passed
+All finite group checks passed.
+verify_finite.py completed in 24.71 s
+
+Checking verify_model.py
+Binary words by weight [(0, 1), (8, 759), (12, 2576), (16, 759), (24, 1)]
+Norm 4,6,8 counts 196560 16773120 398034000
+Sextet isometry and degree eight restrictions passed.
+Minimal shell: all degree ten monomial types passed.
+Hole 7 nearest points 28 cycles 4
+Hole 9 nearest points 27 cycles 3
+Hole 25 nearest points 25 cycles 1
+Norm 8 direction and 25-cycle moment 92/625 passed
+verify_model.py completed in 0.37 s
+
+Checking verify_rigidity.py
+Partial sums and three frame tangents passed.
+cycle, vertices, orbits 7 92 12
+cycle, L, minimum certificate margin (millionths) 7 3 1493
+cycle, L, minimum certificate margin (millionths) 7 19/5 1487
+cycle, L, minimum certificate margin (millionths) 7 49/10 1496
+cycle, L, minimum certificate margin (millionths) 7 61/10 1494
+cycle, vertices, orbits 9 355 31
+cycle, L, minimum certificate margin (millionths) 9 5 1499
+cycle, L, minimum certificate margin (millionths) 9 27/4 1487
+cycle, L, minimum certificate margin (millionths) 9 10 1498
+cycle, L, minimum certificate margin (millionths) 9 18 1493
+rectangles, upper ratio (millionths, rounded up) 10776 963601
+Deep-hole displacement certificates passed.
+verify_rigidity.py completed in 8.49 s
+
+Checking crosscheck_geometry.py
+simplex coordinates, lower integral (10^-10) 23 3211342715545
+simplex coordinates, lower integral (10^-10) 24 2464700111
+Vertex bound by two Jensen integrals passed
+rank discriminant at 0 = -1849563/7812500
+rank discriminant at 73/2000 = -18876449499/100000000000
+facet boxes (transformed coordinates) 96
+Second geometry calculation passed
+crosscheck_geometry.py completed in 0.64 s
+
+Checking crosscheck_radial.py
+Weighted edge comparison passed 301
+bands, tests, ray tests 67 82 343 0.543
+bands, tests, ray tests 69 84 348 0.441
+bands, tests, ray tests 67 80 338 0.396
+bands, tests, ray tests 65 80 343 0.388
+bands, tests, ray tests 67 85 340 0.398
+bands, tests, ray tests 69 87 339 0.433
+bands, tests, ray tests 67 82 341 0.4
+Seven density comparisons passed
+bands, tests, ray tests 137 578 226 1.804
+Low comparison (millionths) 141947 135962
+bands, tests, ray tests 137 620 222 1.855
+Case 0 bounds in millionths 223215 163015
+bands, tests, ray tests 137 572 195 1.95
+Case 1 bounds in millionths 333676 287467
+bands, tests, ray tests 145 569 218 2.094
+Case 2 bounds in millionths 218352 167960
+bands, tests, ray tests 145 553 274 1.951
+Case 3 bounds in millionths 227651 178652
+bands, tests, ray tests 145 562 238 2.374
+Case 4 bounds in millionths 227006 157907
+bands, tests, ray tests 145 553 231 1.964
+Case 5 bounds in millionths 274874 194146
+bands, tests, ray tests 145 571 247 2.301
+Case 6 bounds in millionths 290869 180574
+bands, tests, ray tests 145 559 241 2.046
+Case 7 bounds in millionths 345127 222423
+bands, tests, ray tests 137 554 202 2.052
+Case 8 bounds in millionths 267310 256791
+bands, tests, ray tests 145 534 207 2.128
+Case 9 bounds in millionths 163106 156334
+bands, tests, ray tests 145 535 206 2.12
+Case 10 bounds in millionths 147478 141838
+bands, tests, ray tests 145 529 208 2.019
+Case 11 bounds in millionths 164525 152012
+bands, tests, ray tests 145 538 211 2.082
+Case 12 bounds in millionths 190324 163784
+bands, tests, ray tests 145 544 226 1.992
+Case 13 bounds in millionths 252005 199201
+Second radial calculation passed in 60.69 seconds
+crosscheck_radial.py completed in 60.85 s
+
+Checking crosscheck_finite.py
+p=3 complete [0, 0, 730, 813, 472, 748, 844, 350, 947]
+p=3 shortened 28 strict contradictions
+p=7 109 profiles, max 101701477/99686
+Second finite calculation passed
+crosscheck_finite.py completed in 4.79 s
+
+Checking crosscheck_rigidity.py
+determinant at J, lower bound (millionths) 32 1616902
+determinant at J, lower bound (millionths) 56 1389633
+cycle, vertices, orbits 7 92 12
+L, lower margin (millionths) 3 1501
+L, lower margin (millionths) 19/5 1502
+L, lower margin (millionths) 49/10 1507
+L, lower margin (millionths) 61/10 1509
+cycle, vertices, orbits 9 355 31
+L, lower margin (millionths) 5 1508
+L, lower margin (millionths) 27/4 1503
+L, lower margin (millionths) 10 1506
+L, derivative tests (thousandths) 10 2060 5118
+J, upper cost (millionths), RHS 56 7085426 22/3
+J, upper cost (millionths), RHS 94 9839975 10
+L, lower margin (millionths) 18 1502
+L, derivative tests (thousandths) 18 2552 1134
+J, upper cost (millionths), RHS 94 13620714 142/9
+J, upper cost (millionths), RHS 119 16641833 18
+Second rigidity calculation passed
+crosscheck_rigidity.py completed in 17.04 s
+
+Checking verify_margin.py
+25-cycle, ball displacement, fourth moment, 1/14 and 1/12 slopes passed
+Quantitative rectangles, ratio (millionths, rounded up) 10800 995292 (Fraction(27, 20), Fraction(7, 5), Fraction(107, 4), Fraction(27, 1))
+Quantitative deformation bounds passed
+verify_margin.py completed in 7.5 s
+
+Checking verify_stability.py
+Almost maximal classes, dual lengths and logarithmic error passed
+Perturbed facet rank passed
+Trace, centered variance, determinant and inverse checks passed
+Weighted edge comparison passed 279
+bands, tests, ray tests 67 82 343 0.48
+bands, tests, ray tests 69 84 348 0.422
+bands, tests, ray tests 67 80 338 0.428
+bands, tests, ray tests 65 80 343 0.391
+bands, tests, ray tests 67 85 340 0.406
+bands, tests, ray tests 69 87 339 0.501
+bands, tests, ray tests 67 82 341 0.454
+Seven density comparisons passed
+bands, tests, ray tests 138 580 226 1.854
+Low comparison (millionths) 141607 135962
+bands, tests, ray tests 138 616 222 1.922
+Case 0 bounds in millionths 222779 163015
+bands, tests, ray tests 138 570 195 2.041
+Case 1 bounds in millionths 333196 287467
+bands, tests, ray tests 145 567 218 2.136
+Case 2 bounds in millionths 217929 167960
+bands, tests, ray tests 145 552 274 1.994
+Case 3 bounds in millionths 227110 178652
+bands, tests, ray tests 145 563 238 2.27
+Case 4 bounds in millionths 226189 157907
+bands, tests, ray tests 145 552 231 1.997
+Case 5 bounds in millionths 274126 194146
+bands, tests, ray tests 145 566 247 2.232
+Case 6 bounds in millionths 289701 180574
+bands, tests, ray tests 145 556 241 1.894
+Case 7 bounds in millionths 344071 222423
+bands, tests, ray tests 138 553 202 2.097
+Case 8 bounds in millionths 266927 256791
+bands, tests, ray tests 145 533 207 2.16
+Case 9 bounds in millionths 162842 156334
+bands, tests, ray tests 145 535 206 2.16
+Case 10 bounds in millionths 147220 141838
+bands, tests, ray tests 145 529 208 2.033
+Case 11 bounds in millionths 164204 152012
+bands, tests, ray tests 145 540 211 2.155
+Case 12 bounds in millionths 189903 163784
+bands, tests, ray tests 145 543 226 2.035
+Case 13 bounds in millionths 251369 199201
+Second radial calculation passed in 60.96 seconds
+Uniform stability calculation passed at 1/1000000
+verify_stability.py completed in 61.12 s
+
+Checking review_angles.py
+Simplex integral in dimension 24 in 10^-12 bin starting 0.246470011100
+m in bin 0.072160961994 0.072160961994
+Simplex integral in dimension 23 in 10^-12 bin starting 321.134271554518
+a0 b0 k c j 0.131376658755 0.069357728351 0.978762855231 0.078085310399 0.075388835164
+a0 b0 k c j 0.131376658755 0.069357728351 0.978762855231 0.078085310399 0.075388835164
+Vertex gain and loss, 12 digits 0.140191332730 0.040008233122
+Jensen polynomial pieces 2
+Vertex gain and loss, 12 digits 0.140191330852 0.040008232186
+Jensen polynomial pieces 2
+Edge V <= 1.06 U 0 1/12 pieces 1
+Edge V <= 1.06 U 1/12 1 pieces 1
+H2 constant 99/1000 Cd, Ch, Cd+2Ch, C2 1952313/1000000 -1347014993/1380000000 80977/690000000 107395042603/345000000000
+H2 constant 1/10 Cd, Ch, Cd+2Ch, C2 1952313/1000000 -53612543/55200000 1356479/138000000 107227507153/345000000000
+Independent cone integral and edge checks passed
+review_angles.py completed in 0.2 s
+
+Checking review_phase.py
+Dimension/radical models, signed Walsh coefficients 49 103766
+Normalized continuous square root -493230006420319/281474976710656 2575658398365/17592186044416
+2 Theta in 10^-6 units (real, imaginary) -8520930 -5245200
+Raw transform, averaged transform, real transform agree to 2^-360
+Wrong square root, wrong phase and wrong frequency shift detected
+Gaussian diagnostics passed
+review_phase.py completed in 5.17 s
+
+Checking review_fourier.py
+Density ratio, ceiling in millionths 1005699
+Direct monomial Fourier calculation passed
+Direct relaxed rank, trace, variance and index upper bounds passed
+Smallest seven-decimal intercept in 10^-12 units, row 979043 4
+Angle-weight segments 0 33
+Angle-weight segments 1/1000000 34
+L radial 62 intervals, 62 pieces
+L radial 64 intervals, 64 pieces
+L radial 62 intervals, 62 pieces
+L radial 60 intervals, 60 pieces
+L radial 62 intervals, 62 pieces
+L radial 64 intervals, 64 pieces
+L radial 62 intervals, 62 pieces
+7 density upper bounds passed
+E bounds, total pieces 978
+L radial 97 intervals, 97 pieces
+row 0 bounds (millionths) 141947 141607 135962 fit pieces 0
+L radial 97 intervals, 97 pieces
+row 1 bounds (millionths) 223215 222779 163015 fit pieces 915
+L radial 97 intervals, 97 pieces
+row 2 bounds (millionths) 333676 333196 287467 fit pieces 1094
+L radial 104 intervals, 104 pieces
+row 3 bounds (millionths) 218352 217929 167960 fit pieces 1144
+L radial 104 intervals, 104 pieces
+row 4 bounds (millionths) 227651 227110 178652 fit pieces 840
+L radial 104 intervals, 104 pieces
+row 5 bounds (millionths) 227006 226189 157907 fit pieces 1160
+L radial 104 intervals, 104 pieces
+row 6 bounds (millionths) 274874 274126 194146 fit pieces 965
+L radial 104 intervals, 104 pieces
+row 7 bounds (millionths) 290869 289701 180574 fit pieces 1102
+L radial 104 intervals, 104 pieces
+row 8 bounds (millionths) 345127 344071 222423 fit pieces 965
+L radial 97 intervals, 97 pieces
+row 9 bounds (millionths) 267310 266927 256791 fit pieces 432
+L radial 104 intervals, 104 pieces
+row 10 bounds (millionths) 163106 162842 156334 fit pieces 606
+L radial 104 intervals, 104 pieces
+j=18, g=.019, in units of 10^-11, signed as + - - [102098747062, 87350752186, 130135]
+Eight upper contributions [6517880743, 4903582435, 142257542, 2529716232, 20372439, 15581519, 43468681, 10847901] sum 14183707492
+Printed tangent outward comparison 14747864741 - 14183707492 = 564157249
+row 11 bounds (millionths) 147478 147220 141838 fit pieces 620
+L radial 104 intervals, 104 pieces
+row 12 bounds (millionths) 164525 164204 152012 fit pieces 514
+L radial 104 intervals, 104 pieces
+row 13 bounds (millionths) 190324 189903 163784 fit pieces 478
+L radial 104 intervals, 104 pieces
+row 14 bounds (millionths) 252005 251369 199201 fit pieces 343
+Tightest row index from 0, margins (millionths) 11 5641 5383
+Rounded tangents, margin floor in millionths 5641
+Laurent and derivative checks passed. Seconds 55.83
+review_fourier.py completed in 55.93 s
+
+Checking review_groups.py
+Inverse diagonal and single half-coordinate bounds 15821/800000 851/800
+Order 4, largest mean bound with m=0 (Fraction(70321, 35200), 22, 9, 11)
+Order 8, moments and both Gram matrix bounds passed
+Order 3, m=1..17, ceiling [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 673, 789, 458, 680, 844, 350, 919]
+Order 3, shortened 18 [9, 9, 6, 4] required 16
+Order 3, shortened 19 [19, 23, 23, 21] required 32
+Order 3, shortened 20 [34, 49, 44, 37] required 64
+Order 3, shortened 21 [78, 124, 124, 85] required 128
+Order 3, shortened 22 [139, 201, 240, 245] required 256
+Order 3, shortened 23 [275, 437, 438, 492] required 512
+Order 3, shortened 24 [533, 833, 932, 955] required 1024
+Order 7, worst profile (2, 8, 14) upper 492644529/499921
+Equal-norm bounds checked 77
+Order 7 limiting profile (2,8,14), raw 332 low,over-cap,valid 115 23 194 zero {(3, 328): 1}
+Unique minimum column and lifts ((999842, 960632, 39210), (2, 6, 10), 0, {(1, 318): 4, (1, 346): 2})
+Combined RHS, split by layer and character (984289216, 510037802, 474251414) slack 38549150
+Independent finite certificates passed
+review_groups.py completed in 4.03 s
+
+Checking review_model.py
+All five-set extensions, sextets 42504 1771
+Lengths 4,6,8 and mod-2 count passed
+Degree five reproducing formula, coefficient 1/139776
+n, nearest count, first exterior count 7 28 49
+n, nearest count, first exterior count 9 27 27
+n, nearest count, first exterior count 25 25 5
+Coordinate model independently checked
+review_model.py completed in 0.57 s
+
+Checking review_deformation.py
+Sections, projection polynomials and partial sums passed
+Exact and relaxed frame signs passed
+Cycle, vertices, orbits, max mean 7 92 12 2
+Discrete support 7 3 extra in millionths 1501
+Discrete support 7 19/5 extra in millionths 1502
+Discrete support 7 49/10 extra in millionths 1507
+Discrete support 7 61/10 extra in millionths 1509
+Cycle, vertices, orbits, max mean 9 355 31 10/3
+Discrete support 9 5 extra in millionths 1508
+Discrete support 9 27/4 extra in millionths 1503
+Discrete support 9 10 extra in millionths 1506
+Discrete support 9 18 extra in millionths 1502
+Short route 10 56 23 expectation (millionths, rounded up) 7085426
+Short route 10 94 149/5 expectation (millionths, rounded up) 9839975
+Short route 18 94 149/5 expectation (millionths, rounded up) 13620714
+Short route 18 119 172/5 expectation (millionths, rounded up) 16641833
+25-cycle displacement and moment bounds passed
+Rectangles, threshold, counts in certificate order 10776 963601/1000000 [682, 585, 711, 652, 742, 1256, 3628, 2520]
+Rectangles, threshold, counts in certificate order 10800 248823/250000 [674, 604, 740, 672, 515, 1365, 3800, 2430]
+Deformation bounds independently checked
+review_deformation.py completed in 20.96 s
+
+Checking audit_geometry.py
+Vertex identity including its positive quadratic remainder passed
+Edge midpoint average and the three moment coefficients passed
+A4a, A4b, A6 to A7 coefficient identity passed
+Monomials before symmetry 11275 reduced 5
+All 32 Bernstein coefficients have the printed positive lower bounds
+Star simplex, weighted swap discrepancy 80937/344375 projection loss 1/84
+All 24 numbers of surviving axes from 0 to 23 invalidate the fixed weight
+audit_geometry.py completed in 3.33 s
+
+Checking audit_switch.py
+All ordered and signed presentations 1152 images 2304
+Single mismatch, opposite signs, compatible triangles 48 16 8
+Distinct price rows (with multiplicity), vertices, tests 18 8 3600
+Local D4 extension 3 nearby counts 398 oriented families [[2, 2, 2, 2], [2, 2, 2, 2], [2, 2, 2, 2]]
+Local D4 extension 2 nearby counts 244 oriented families [[1, 1, 1, 1], [-2, 2, 2, 2], [1, 1, 1, 1]]
+The endpoint 16/3 allows three labels with no real signed relation
+audit_switch.py completed in 0.31 s
+
+Checking audit_bridge.py
+The six tables and all ten j values agree with their inputs
+Angle-weight algebra passed
+All comparison rows on L passed
+All comparisons on E passed
+Laguerre pairs 36
+edge square identities 3354
+endpoint and choice pairs 14885
+individual signed errors 19247
+intervals 0 3526
+intervals 1 8184
+intervals 2 3013
+rays 288
+rows 144
+unsquared identities 14638
+Deliberate mutations rejected 5
+audit_bridge.py completed in 31.8 s
+
+Checking audit_lifts.py
+Layer bounds and off-diagonal tests 77 247
+Excluded profiles, order 7 109 zero 29 largest bound 492644529/499921
+Excluded cases, order 3 45 including shortened 28
+Nonzero columns within the 115 nontrivial systems {'kept': 19801, 'short': 8670, 'full': 2353}
+All integer multipliers verified against the new lift counts.
+audit_lifts.py completed in 2.14 s
+
+Checking audit_unreduced.py
+Size-free fractional optimum 48/5 conditional-row residual 96
+All 325 ordered triples, no column reduction {'zero word': 87, 'remaining systems': 238, 'used': 55653, 'capacity': 6639, 'short': 25110}
+Largest order-seven bound 492644529/499921
+All 45 order-three cases {'zero word': 10, 'remaining systems': 35, 'short': 212, 'capacity': 104, 'used': 954}
+Order three, m=11..17, rounded UP [672, 789, 457, 698, 384, 350, 924]
+18 rounded UP [10, 0, 0, 0] target 16
+19 rounded UP [20, 23, 23, 20] target 32
+20 rounded UP [39, 49, 43, 35] target 64
+21 rounded UP [82, 96, 124, 83] target 128
+22 rounded UP [146, 216, 148, 244] target 256
+23 rounded UP [336, 438, 438, 492] target 512
+24 rounded UP [576, 839, 890, 1003] target 1024
+Size-independent certificates for p=3 passed.
+audit_unreduced.py completed in 5.95 s
+
+Checking audit_compare.py
+Two strict subsets and a wrong rotation label detected.
+p 3 {'shapes': 24, 'even-weight vectors': 1456, 'nearest and adjacent pairs': 2912, 'sign pairs': 1456, 'permitted tests': 2280, 'no short layers': 1582, 'comparable': 2036, 'unselected lifts': 24, 'parity matters': 172, 'below min': 244, 'strict subsets': 3, 'strict with all minima': 3}
+Deliberate parity and rotation errors {'h': ((0, 24), (0, 12), 0, 1, ({60: 1}, {}))}
+Strict subsets (all minima pass?) {True: ((2, 22), (0, 22), 0, 1, {46: 22}, {46: 22, 58: 4})}
+p 7 {'shapes': 325, 'even-weight vectors': 59423, 'nearest and adjacent pairs': 356538, 'sign pairs': 178269, 'permitted tests': 292917, 'no short layers': 156549, 'comparable': 264063, 'unselected lifts': 36285, 'parity matters': 152376, 'below min': 28854, 'strict subsets': 8814, 'strict with all minima': 8052, 'incorrectly keeping h changes counts': 35368}
+Deliberate parity and rotation errors {'h': ((0, 0, 24), (0, 0, 8), 0, 2, ({264: 1}, {320: 8})), 'rotation': ((1, 0, 23), (1, 0, 7), 1, ({304: 7}, {248: 1}), ({248: 1}, {304: 7}))}
+Strict subsets (all minima pass?) {False: ((0, 0, 24), (0, 0, 18), 0, 1, {262: 6}, {262: 6, 318: 20}), True: ((0, 4, 20), (0, 0, 0), 0, 2, {224: 1, 280: 6}, {224: 1, 280: 6, 336: 1})}
+Every new and old count compatible. No false exclusion at the lower cutoff.
+audit_compare.py completed in 28.84 s
+
+Checking audit_dyadic.py
+Sign moments for all m=1..7 and both parities passed
+k, (dimension,max multiplicity) from weight enumerators 8 [(1, 8)]
+k, (dimension,max multiplicity) from weight enumerators 10 [(1, 10)]
+k, (dimension,max multiplicity) from weight enumerators 12 [(1, 12)]
+k, (dimension,max multiplicity) from weight enumerators 14 [(1, 14)]
+k, (dimension,max multiplicity) from weight enumerators 16 [(3, 4), (4, 2), (5, 1)]
+k, (dimension,max multiplicity) from weight enumerators 18 [(5, 3)]
+k, (dimension,max multiplicity) from weight enumerators 20 [(7, 2)]
+k, (dimension,max multiplicity) from weight enumerators 22 [(9, 2)]
+Residual quotient maxima [(8, 5, 5), (8, 6, 6), (8, 7, 7), (10, 4, 5), (10, 5, 6)]
+m=0 max, m=1 min gap after squaring (Fraction(3149, 1600), (22, 9, 2)) 20349/2500
+Correlated-sign example W (hex), l,i (0-based), mixed moment 0x7ff51c 2 0 1/8
+Both parities, eighth-order moments and corrected Gram bounds checked.
+audit_dyadic.py completed in 0.11 s
+
+Checking audit_exterior.py
+n 7 coordinate theta [28, 49, 196, 686, 1960, 5145, 12348] cycle defects [28, 49, 196, 686, 1960, 5145, 12348]
+First outsider (0, 0, 2, 0) (7, -1, 1, 1, -1, -1, -3, -3, -1, -1, 1, -1, -1, 1, -1, -1, 3, 1, -1, -1, 1, -1, -1, -1)
+Signed relaxation fails. Nearest slack, outer distance squared, true cost, L 163/2156 120878065593/61048537088 28 224/11
+n 9 coordinate theta [27, 27, 81, 243, 594, 1377, 2916] cycle defects [27, 27, 81, 243, 594, 1377, 2916]
+First outsider (0, 1, 1) (4, 0, 2, 2, -2, -2, -2, 0, -2, -2, 0, 2, -2, -2, 2, 2, -2, 2, -2, 0, 2, 0, 0, 0)
+Signed relaxation fails. Nearest slack, outer distance squared, true cost, L 113/1188 15407505103/8409747456 35 1520/99
+n 25 coordinate theta [25, 5, 5, 10, 15, 25, 35] cycle defects [25, 5, 5, 10, 15, 25, 35]
+First outsider (2,) (2, 2, 2, 0, 2, -2, -2, 0, -2, -2, -2, 0, 0, 0, 2, 2, 2, 2, 0, 0, 0, -2, -2, -2)
+Simplex scale, outer minus circumradius squared 9999/10000 1/125000
+Simplex scale, outer minus circumradius squared 1 0
+Simplex scale, outer minus circumradius squared 10001/10000 -1/125000
+Uniform simplex threshold squared 24/519467
+audit_exterior.py completed in 4.88 s
+
+Checking audit_rings.py
+n 7 k>=2 uniform upper 58691/14000 versus smallest first-shell square 2923/147
+First outsiders reconstructed from linear systems 7 49
+Original-coordinate tensor checks 245
+Threshold, n, focus, t, target gap 7 all 9999/10000 1/35000
+Threshold, n, focus, t, target gap 7 all 1 0
+Threshold, n, focus, t, target gap 7 all 10001/10000 -1/35000
+Threshold, n, focus, t, target gap 7 one 9999/10000 1/35000
+Threshold, n, focus, t, target gap 7 one 1 0
+Threshold, n, focus, t, target gap 7 one 10001/10000 -1/35000
+n 9 k>=2 uniform upper 83857/18000 versus smallest first-shell square 12947/486
+First outsiders reconstructed from linear systems 9 27
+Original-coordinate tensor checks 108
+Threshold, n, focus, t, target gap 9 all 9999/10000 1/45000
+Threshold, n, focus, t, target gap 9 all 1 0
+Threshold, n, focus, t, target gap 9 all 10001/10000 -1/45000
+Threshold, n, focus, t, target gap 9 one 9999/10000 1/45000
+Threshold, n, focus, t, target gap 9 one 1 0
+Threshold, n, focus, t, target gap 9 one 10001/10000 -1/45000
+n 25 k>=2 uniform upper 4687/500 versus smallest first-shell square 519467/3750
+First outsiders reconstructed from linear systems 25 5
+Original-coordinate tensor checks 5
+Threshold, n, focus, t, target gap 25 all 9999/10000 1/125000
+Threshold, n, focus, t, target gap 25 all 1 0
+Threshold, n, focus, t, target gap 25 all 10001/10000 -1/125000
+All 358 distance functionals and 15 threshold tests passed.
+audit_rings.py completed in 3.96 s
+
+Checking audit_intrusion.py
+Direct site counts 7 [28, 49, 196]
+Targeted points, (n,k), exact gap, prior sites checked per target 196 (7, 2) 260653/18980864 77
+Direct site counts 9 [27, 27, 81]
+Targeted points, (n,k), exact gap, prior sites checked per target 81 (9, 2) 552181/49020000 54
+Direct site counts 25 [25, 5, 5, 10, 15, 25, 35, 55]
+Targeted points, (n,k), exact gap, prior sites checked per target 5 (25, 2) 2159519119/867546087200 30
+Targeted points, (n,k), exact gap, prior sites checked per target 10 (25, 3) 7559785594206/1546582210672075 35
+Targeted points, (n,k), exact gap, prior sites checked per target 15 (25, 4) 52468102568/6984104619825 45
+Targeted points, (n,k), exact gap, prior sites checked per target 25 (25, 5) 3523494/351457205 60
+Targeted points, (n,k), exact gap, prior sites checked per target 35 (25, 6) 56025063081/4616589017600 85
+Targeted points, (n,k), exact gap, prior sites checked per target 55 (25, 7) 36753473743574/2704237127880075 120
+Layer seven witness numerator (-2, 0, 2, 2, 2, 0, 0, 0, -2, -2, -2, -2, 0, 0, 0, 2, 2, 2, 2, 2, 0, -2, -2, -2)
+All 422 targeted examples and 31716 earlier-site inequalities passed.
+All 282 second-shell examples, including density tests, passed.
+audit_intrusion.py completed in 1.41 s
+
+All 26 selected suites passed in 611.96 s

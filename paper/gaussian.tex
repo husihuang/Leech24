@@ -1,0 +1,328 @@
+\section{Averaging complex Gaussians over the two-torsion}\label{s:4}
+
+Let $G_0=N/D$ and $C=G_0[2]$. Use the same letter $c$ for an element
+of $C$ and a lift in $N$. The map $c\mapsto 2c\bmod 2\zz^{24}$
+is injective because $N\cap\zz^{24}=D$. Thus $C$ is a binary code of
+even weights. Let
+\[
+ R_b=C\cap C^\perp,\qquad d=\dim_{\ff_2} C,\qquad
+ \ell=\dim_{\ff_2} R_b,\qquad j=d+\ell .
+\]
+The dot product on $C$ is alternating, hence $d-\ell$ is even.
+Our first aim is to exclude all cases
+\[
+j\in\{0,2,4,6,8,10,12,14,16,18\}.
+\tag{20}\label{eq:20}
+\]
+Write $\Gamma=\{x\in N:x+D\in R_b\}$, of covolume $2^{1-\ell}$.
+For a positive definite real matrix $U$ put
+$\theta_A(U)=\sum_{v\in A}e^{-U[v]}$, with a scalar argument understood
+as a multiple of the identity. For $a,f>0$ define
+\[
+\begin{aligned}
+ \Theta&=\sum_{v\in N}e^{-(a-if)Q[v]},&
+ \Omega&=(a/(2p_0))^{12}\Theta,\\
+ Z&=aQ-i(fQ-2\pi I),&
+ B_1&=aQ+(fQ-2\pi I)^2(aQ)^{-1}.
+\end{aligned}
+\]
+Here $Z[v]=v^\top Zv$ uses the bilinear convention. Diagonalization gives
+$\Re(Z^{-1})=B_1^{-1}$. Positive definiteness of $\Re Z$ ensures absolute
+convergence of all Gaussian sums below.
+
+\step{The first Poisson summation}
+For $v\in x+D$, $q(v)-2x^\top v+q(x)=q(v-x)\in\zz$, so
+\[
+e^{-(a-if)Q[v]}=e^{-Z[v]}\,e^{4\pi i x^\top v}\,e^{-2\pi i q(x)}.
+\]
+With Fourier kernel $e^{-2\pi i k^\top v}$ the modulation replaces $k$
+by $k-2x$, while summing over the translate contributes
+$e^{2\pi i k^\top x}/\covol(D)$. Integrating in an orthonormal
+eigenbasis of $Q$, first for positive real parameters and then by
+analytic continuation to the right half-plane, gives
+\[
+\Theta=\frac{\pi^{12}}{2\sqrt{\det Z}}
+ \sum_{x\in N/D}\sum_{k\in D^*}
+  e^{2\pi i(x^\top k-q(x))}e^{-\pi^2 Z^{-1}[k-2x]}.
+\tag{21}\label{eq:21}
+\]
+Here $\sqrt{\det Z}=\prod_i\sqrt{z_i}$ for the eigenvalues $z_i$ of $Z$,
+with each square root taken in the right half-plane. Taking the principal
+square root \emph{after} the product can reverse the sign. A numerical
+test of this distinction appears in \S\ref{s:I.3}.
+
+\begin{proposition}[Two-torsion bound]\label{prop:torsion}
+With $K=\{u\in\Gamma:2u\in N^*\}$ one has
+\[
+|\Theta|\le n\,2^{-j/2}\frac{|\det Z|^{1/2}}{a^{12}\sqrt{\det Q}}\,\theta_K(B_1).
+\tag{22}\label{eq:22}
+\]
+\end{proposition}
+
+\begin{proof}
+Regard the index set in \eqref{eq:21} as
+\[
+(N\times D^*)/\{(z,2z):z\in D\}.
+\]
+Choosing one representative for each $x+D$ identifies this quotient
+with the two indices in \eqref{eq:21}. For $c\in C$ the substitution
+$(x,k)\mapsto(x+c,k+2c)$ permutes it, since $2c\in D\subseteq D^*$.
+The permutation is independent of the lift. Average over these
+permutations. The Gaussian factor is unchanged and the phase acquires
+the multiplier
+\[
+\chi_k(c)=e^{2\pi i(q(c)+k^\top c)}\in\{1,-1\}.
+\]
+Indeed, subtracting $x^\top k-q(x)$ from
+$(x+c)^\top(k+2c)-q(x+c)$ gives $q(c)+k^\top c$.
+Both $2q(c)$ and $2k^\top c$ are integers since $D$ is even.
+Replacing $k$ by $k+2z$ or $c$ by $c+z$ for $z\in D$ preserves the sign.
+
+The polar form of $\chi_k$ is $(-1)^{(2c)\cdot(2c')}$, using the binary
+dot product. At fixed $b=c'-c$, the product
+$\chi_k(c')\overline{\chi_k(c)}$ is $\chi_k(b)$ times the character
+$c\mapsto(-1)^{(2c)\cdot(2b)}$. This character sums to zero unless
+$b\in R_b$. Hence
+\[
+\left|2^{-d}\sum_{c\in C}\chi_k(c)\right|^2
+   =2^{-d}\sum_{b\in R_b}\chi_k(b).
+\]
+On $R_b$ the multiplier is itself a character. The average vanishes
+unless $q(c)+k^\top c\in\zz$ for all $c\in R_b$, in which case its
+modulus is $2^{-(d-\ell)/2}$.
+
+The allowed frequencies form a translate $k_0+\Gamma^*$. To see
+existence, extend the linear functional
+$2c\bmod2\mapsto-2q(c)\bmod2$ on the radical to the full binary space.
+Its linearity follows from triviality of the polar form there.
+Take any integral lift $k_0$ of a vector representing the extension
+by dot product. Two solutions differ by an element of $D^*$ pairing
+integrally with all lifts of $R_b$, which is precisely the condition
+for membership in $\Gamma^*$.
+
+Only now do we take absolute values in the averaged formula \eqref{eq:21}.
+This leaves the positive real Gaussian sum
+\[
+|\Theta|\le
+ \frac{\pi^{12}2^{-(d-\ell)/2}}{2|\det Z|^{1/2}}
+ \sum_{x\in N/D}\sum_{k\in k_0+\Gamma^*}
+   e^{-\pi^2 B_1^{-1}[k-2x]}.
+\]
+Apply Poisson summation on $\Gamma^*$ for each $x$. The covolume
+factor is $1/\covol(\Gamma^*)=2^{1-\ell}$ and the transform contributes
+$\sqrt{\det B_1}/\pi^{12}$. The remaining sum is
+\[
+\sum_{u\in\Gamma}e^{-B_1[u]}e^{2\pi i k_0^\top u}
+             \sum_{x\in N/D}e^{-4\pi i x^\top u}.
+\]
+Since $2u\in D\subseteq D^*$, the inner sum is a character sum on
+$N/D$. It equals $n$ if $2u\in N^*$ and vanishes otherwise.
+After summing over $x$ we may discard the unit factor
+$e^{2\pi i k_0^\top u}$. The identities
+\[
+ \det B_1=\frac{|\det Z|^2}{a^{24}\det Q},\qquad
+ 2^{-1}2^{-(d-\ell)/2}2^{1-\ell}=2^{-j/2}
+\]
+give \eqref{eq:22}.
+\end{proof}
+
+\begin{proof}[Second proof of Proposition~\ref{prop:torsion}]
+Choose a totally isotropic subspace $U$ of $C$ of dimension $j/2$
+containing $R_b$. Indeed, split the nondegenerate space $C/R_b$ into
+orthogonal symplectic planes, take one basis vector from each and pull
+their span back to $C$. The dimension is $\ell+(d-\ell)/2$.
+
+Let $A$ be the preimage of $U$ in $N$. Then $[N:A]=n\,2^{-j/2}$ and
+\[
+2u^\top v=\tfrac12(2u)^\top(2v)\in\mathbb Z
+                 \quad(u,v\in A),\qquad 2A\subseteq A^*.
+\]
+Consequently $q(u)\bmod1$ is additive on $A$. Prescribe inner products
+on a basis of $A$ to choose a real $\beta$ with
+$q(u)\equiv\beta^\top u\bmod1$ on $A$. On each coset $x+A$ we have
+\[
+q(x+u)\equiv q(x)+(2x+\beta)^\top u\bmod1.
+\]
+Modulate $e^{-Z[x+u]}$ by this linear phase, apply Poisson summation on
+$A$ and take absolute values. This gives
+\[
+|\Theta|\le
+ \frac{\pi^{12}}{\operatorname{covol}(A)|\det Z|^{1/2}}
+ \sum_{x\in N/A}\sum_{k\in A^*}
+       e^{-\pi^2 B_1^{-1}[k-2x-\beta]}.
+\]
+Set $B_2=A^*+2N$. The map $x+A\mapsto-2x+A^*$ is well defined by
+$2A\subseteq A^*$ and surjects onto $B_2/A^*$. Thus $b=[B_2:A^*]$
+is finite, $B_2$ is a lattice, and each point of $B_2-\beta$ occurs
+$[N:A]/b$ times. A second Poisson summation yields
+\[
+\sum_{k\in B_2} e^{-\pi^2B_1^{-1}[k-\beta]}
+ \le\frac{\sqrt{\det B_1}}{\pi^{12}\operatorname{covol}(B_2)}
+              \theta_{B_2^*}(B_1).
+\]
+As $\covol(B_2)=1/(b\covol(A))$, these factors leave exactly $[N:A]$.
+
+Finally $B_2^*=A\cap\tfrac12 N^*$. If $u$ belongs to this intersection,
+$u+D$ lies in the two-torsion and $2u$ pairs integrally with every
+lift $c$ of $C$. Hence $(2u)^\top(2c)$ is even, so $u+D\in R_b$.
+Conversely $\Gamma\subseteq A$, giving $B_2^*=K$. We have proved
+\[
+|\Theta|\le [N:A]\,
+     \frac{\sqrt{\det B_1}}{|\det Z|^{1/2}}\theta_K(B_1),
+\]
+which is \eqref{eq:22} by the determinant identity.
+\end{proof}
+
+The second proof identifies the gain $2^{j/2}=[A:D]$ without any
+choice of the frequency parameters.
+
+\subsection{A single intermediate lattice for all frequencies}\label{s:4.1}
+
+An element $u\in K$ gives the character $v\mapsto e^{2\pi i u^\top v}$
+of $N$ with values in $\{\pm1\}$. Those arising from $K\cap D$ are
+trivial on $D$ and form a group of order at most
+$|G_0/2G_0|=2^d$. Since $[K:K\cap D]\le2^\ell$, all these characters
+together span a space of dimension at most $j$. The second factor
+matters because a half-integral vector can act nontrivially on $D$.
+
+All the characters are trivial on $2N$. Choose a subspace of
+dimension $24-j$ in their common kernel in $N/2N$, let $N'$ be its
+preimage and put $E=\sqrt2 PN'$. Then
+\[
+2L\subseteq E\subseteq L,\quad [L:E]=2^j,\quad
+ P^{-\top}K/\sqrt2\subseteq E^*\subseteq L^*/2.
+\]
+In particular, every nonzero vector of $E^*$ has squared length
+greater than $.64$ by Lemma~\ref{lem:dual}. By \eqref{eq:1},
+\[
+\sum_{0\ne v\in E} I(q(v))=C_j=2(2^{24-j}-1).
+\tag{23}\label{eq:23}
+\]
+The same $E$ works for every $a,f$.
+
+Put $F(\lambda)=\lambda^2+((f\lambda-2\pi)/a)^2$. By polar
+decomposition the eigenvalues of $2PB_1P^\top$ are $2aF(\lambda)$
+as $\lambda$ runs through the eigenvalues of $Q$. For
+$y=P^{-\top}u/\sqrt2$ we have $(2PB_1P^\top)[y]=B_1[u]$.
+Thus we may enlarge $\theta_K(B_1)$ to $\theta_{E^*}(2PB_1P^\top)$.
+Use $n=8192\rho\sqrt{\det Q}$ and
+$|\det Z|^{1/2}=a^{12}\prod_\lambda F(\lambda)^{1/4}$ to obtain
+\[
+|\Omega|\le2\rho\,2^{-j/2}(a/p_0)^{12}
+      \prod_\lambda F(\lambda)^{1/4}\ \theta_{E^*}(2PB_1P^\top).
+\tag{24}\label{eq:24}
+\]
+
+\step{A scalar estimate}
+Since $2aF(\lambda)\ge8\pi^2a/(a^2+f^2)$, we may use the latter scalar
+in every direction. Poisson summation on $E^*$ gives
+\[
+|\Omega|\le 2^{1+j/2}
+       \left(\frac{a^2+f^2}{8\pi p_0}\right)^{12}
+       \prod_\lambda F(\lambda)^{1/4}\ \theta_E\left(\frac{a^2+f^2}{8a}\right).
+\tag{25}\label{eq:25}
+\]
+With $m=1+T/24$, the arithmetic-geometric mean inequality and \eqref{eq:18} give
+\[
+\prod_\lambda F(\lambda)^{1/4}\le
+ \left(F(m)+(1+f^2/a^2)\frac{.546}{24}\right)^6.
+\]
+It suffices to check the endpoints in each of $m\in[1,1+.735/24]$
+and $\pi\in[p_0,p_1]$ by separate convexity.
+
+\step{A directional estimate}
+Fix $\tau>0$. In \eqref{eq:24} reduce each eigenvalue to
+$b_\lambda=\min(2aF(\lambda),\pi^2/\tau)$ in the same eigenbasis.
+After Poisson summation on $E^*$ the resulting matrix on $E$ dominates
+$\tau I$. The covolume factor is $2^j/\rho$, so
+\[
+|\Omega|\le
+ \left(\frac{\pi}{p_0}\right)^{12}\frac{2^{j/2}}{2048}\theta_E(\tau)
+ \prod_\lambda\max\left(F(\lambda)^{-1/4},
+             F(\lambda)^{1/4}\frac{\sqrt{2a\tau}}{\pi}\right).
+\tag{26}\label{eq:26}
+\]
+Indeed, the contribution from a direction is
+$F(\lambda)^{1/4}/\sqrt{b_\lambda}$. Factoring out $(2a)^{-1/2}$ gives
+the displayed maximum, and $2048=2^{12}/2$. This keeps information
+from each eigenvalue.
+
+\subsection{A combinatorial bound for short representatives}\label{s:4.2}
+
+In this subsection only, write $V=E/2L$ and $M=|V|=2^{24-j}\ge64$.
+For each nonzero label $b\in V$ choose a shortest pair $\pm v_b$ and
+let $S=\{b\ne0:q(v_b)<16/3\}$.
+
+\begin{lemma}\label{lem:short}
+For $\alpha_j=.63$ if $j\le16$ and $\alpha_{18}=.641$,
+\[
+|S|\le \alpha_j M,\qquad
+ \#\{v\in E:0<q(v)<16/3\}\le L_j:=\alpha_j\cdot2^{25-j}.
+\tag{27}\label{eq:27}
+\]
+\end{lemma}
+
+\begin{proof}
+If $x,y,x+y\in S$, the four vectors $v_x\pm v_y\pm v_{x+y}$ belong
+to $2L$ and their mean squared length is less than $16$. One of them
+is therefore zero. Also, any representatives of binary independent
+labels are linearly independent over $\rr$, since some minor in a
+lattice basis has odd determinant.
+
+It follows that $S$ cannot contain all seven nonzero labels of a
+three-dimensional subspace. Otherwise take representatives $a,b,c$
+of a basis and orient them so that the first two pair sums have
+representatives $a+b,a+c$. Using $a+b$ with $c$ and $a+c$ with $b$
+forces the triple sum to have representative $\pm(a+b+c)$.
+The remaining pair sum then has representative $\pm(b+c)$.
+But $a+b,a+c,b+c$ admit no signed three-term relation.
+
+\step{A four-space with at least twelve labels in $S$}
+The at most three missing nonzero labels in this four-space $V_4$ must
+meet every hyperplane in it. If independent, a linear functional could
+take value $1$ on all of them. Hence the missing labels are precisely
+the three nonzero points of a two-space $U$, and $V_4\cap S$ consists
+of three full cosets $X,Y,Z$ of $U$.
+
+Project modulo the real span of the representatives of $X$.
+For $y\in Y,z\in Z$, the label $y+z$ lies in $X$, so the projections
+of $v_y,v_z$ agree up to sign. If nonzero, orient them all to agree.
+Then $v_z-v_y=\pm v_{z+y}$, and for fixed $y$,
+\[
+\sum_{z\in Z}(v_z-v_y)(v_z-v_y)^\top=\sum_{x\in X}v_x v_x^\top.
+\]
+Subtracting the centered second moment of the four $v_z$ from the
+left side leaves $4(v_y-\bar v)(v_y-\bar v)^\top$, where $\bar v$
+is their mean. A fixed matrix of this form permits at most two choices
+of $v_y$, a contradiction. All projections therefore vanish. Since the
+twelve labels span a binary four-space, the four representatives of
+$X$ are independent and span a common real four-space $A$ containing
+all twelve representatives. The same holds for $Y,Z$.
+
+Split an outside coset of $V_4$ into four blocks modulo $U$.
+All representatives project nontrivially modulo $A$ by binary
+independence. Sums of labels from two fixed blocks lie in one internal
+block, say $X$. If the two blocks contain at least three and two
+members of $S$, respectively, orient their representatives to agree
+modulo $A$. Fix two points $z,z'$ in the second block. Each $y$
+in the first gives an expression
+$v_z-v_{z'}=\pm v_{z+y}\pm v_{z'+y}$. Independence in $X$ forces the
+same unordered pair of labels each time, and at most two $y$ give it.
+This is impossible. Thus every outside coset has at most eight members
+of $S$, giving $|S|\le M/2+4$.
+
+\step{All four-spaces have at most eleven labels in $S$}
+If there is no three-term relation, $S$ is disjoint from its translate
+by any member, giving $|S|\le M/2$. Otherwise take the two-space
+spanned by one relation. Each outside coset contains at most three
+members of $S$, since four would complete a three-space.
+The cosets containing three form a sum-free set in the quotient,
+since a relation among them would give twelve members of $S$ in a
+four-space. There are at most $M/8$ such cosets. Hence
+\[
+ |S|\le3+2(M/4-1)+M/8=5M/8+1.
+\]
+Both bounds are at most $.63M$ for $M\ge256$ and at most $41$
+for $M=64$. Each label in $S$ contributes exactly two short vectors
+by Lemma~\ref{lem:parity}.
+\end{proof}

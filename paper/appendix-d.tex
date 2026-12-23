@@ -1,0 +1,475 @@
+\apstart{D}{The binary code and the geometry of the Leech lattice}{The binary code and the geometry of the Leech lattice}
+
+We identify the lattice required in \S\ref{s:7} and establish the design and
+symmetry properties used in Appendix~\ref{s:C} and Appendix~\ref{s:F}. The shell counts also enter Appendix~\ref{s:E}.
+We identify a binary word with its support when convenient.
+The program \program{verify_model} uses the integer and rational
+coordinates specified here.
+
+\appsection{D.1}{Recovering the code and the lattice}
+
+At the end of Appendix~\ref{s:B}, $G=N/D_{24}$ has order $2^{13}$ and exponent at
+most four. Every element of order four doubles to the all-ones word.
+Since $\dim G[2]\le12$, an element of order four exists.
+Thus $|2G|=2$ and $\dim C=12$. Choose signs making its nearest
+representative $\one/4$. By \S\ref{s:B.6}, $e(c)$ vanishes identically
+and $C$ is self-orthogonal. Hence $C=C^\perp$.
+
+Taking $K=4$ and $B_2=B_4=0$ in the moment equations of \S\ref{s:B.7} gives
+$4x+y=3036$ and $16x+y=12144$. Thus $x=759$ and $y=0$.
+Complementation and the total size give
+\[
+\begin{array}{c|rrrrr}
+ \text{wt}&0&8&12&16&24\\ \hline
+ \text{count}&1&759&2576&759&1 .
+\end{array}
+\tag{D1}\label{eq:D1}
+\]
+In particular all weights are multiples of four. The lifts of the
+two-torsion are $c/2+D_{24}$. The elements of order four form the
+other coset modulo the two-torsion, represented by $\one/4-e_1$
+since $\one/4$ is inadmissible. Here we renumber coordinates from
+$1$ through $24$. It follows that
+\[
+\sqrt2 N=\Lambda(C)=
+ \left\{\frac{4z+2c+b\mathbf1}{\sqrt8}:
+ c\in C,\ b=0,1,\ z\in\mathbb Z^{24},\quad
+ \sum_i z_i\equiv b\pmod2\right\}.
+\tag{D2}\label{eq:D2}
+\]
+
+This is the binary Golay code construction of the Leech lattice
+\cite[p.~24]{hm}. To verify the lattice properties directly, note
+that carries when adding two half-codewords have even sum by
+self-orthogonality. Twice $\one/4-e_1$ lies in the lattice generated
+by $D_{24}$ and the half-codewords. The covolume of \eqref{eq:D2} is
+$2^{12}\cdot2/2^{13}=1$. The sum of the squared numerators is
+congruent modulo $16$ to
+\[
+  4(1+b)\wt(c)+8b\sum_i z_i+24b\equiv0\pmod{16}.
+\]
+The lattice is even, hence integral by polarization, and therefore
+self-dual. For $b=0$ the minimum squared length is $4$ by the minimum
+of $D_{24}$ and the code distance. For $b=1$ all numerators are odd,
+giving squared length at least $3$, hence at least $4$ by evenness.
+
+To specify a fixed code $C_*$ take in $\ff_2[X]$
+\[
+f(X)=1+X+X^5+X^6+X^7+X^9+X^{11}.
+\]
+For $0\le i\le11$ take the coefficients of degrees zero through
+$22$ in $X^i f(X)$ and append a parity bit making the word even.
+These twelve words are independent. Enumerating their $2^{12}$ sums
+gives \eqref{eq:D1}, so polarization and dimension give self-duality.
+We use $\Lambda=\Lambda(C_*)$ as the standard model.
+
+\appsection{D.2}{Octads, permutations and sextets}
+
+A support of size eight is an \emph{octad}. Two distinct octads
+cannot meet in five positions, since their sum would have weight
+below eight. As $759\binom85=\binom{24}5$, every five-set lies in
+exactly one octad.
+
+Fix an octad $O$ and let $X$ be its $16$-point complement.
+Let $E$ be the even-weight code on $O$ and let $B$ be the shortened
+code on $X$, obtained from words supported there. The only words
+supported on $O$ are $0,\one_O$. By self-duality the projection onto
+$O$ is $E$. Thus $\dim B=5$, and the projection onto $X$ is $B^\perp$.
+The code $B$ contains $\one_X$, and every other nonzero word has
+weight eight by complementation on $X$.
+
+Choose a basis of $B$ consisting of $\one_X$ and four other words.
+The latter give a four-bit label at each coordinate. Every nonzero
+linear functional is one on exactly eight labels. Binary character
+orthogonality implies that each of the sixteen labels occurs once.
+Thus $X$ can be identified with $\ff_2^4$ and $B$ consists of the
+evaluation vectors of affine functions.
+
+Quotient on each side by the subcode supported entirely there.
+The resulting image of $C$ is the graph of a linear isomorphism
+\[
+\phi:E/\langle\mathbf1_O\rangle\longrightarrow B^\perp/B.
+\]
+Both spaces carry $q_2(v)=\wt(v)/2\bmod2$. This descends to the
+quotients since the subcodes divided out have weights divisible by
+four and are orthogonal to the respective numerators. By \eqref{eq:D1} the
+map $\phi$ is an isometry. The full preimage of the graph in
+$E\times B^\perp$ recovers $C$.
+
+Every isometry on the left comes from a permutation of $O$.
+The $28$ elements with $q_2=1$ have unique two-set representatives.
+Their polar form records whether two distinct two-sets intersect.
+Seven pairwise intersecting pairs have a common point, since a family
+without a common point is contained in a triangle. Hence the stars
+of the eight points are intrinsically determined. A pair is determined
+by its two stars, and the pairs generate the space.
+
+Given two codes with marked octads, use the four-bit labels to identify
+their right-hand spaces. Comparing the two maps $\phi$ leaves an
+isometry on the left, realized by a permutation of the eight points.
+The codes are permutation equivalent with their marked octads
+corresponding. This proves uniqueness and also transitivity on octads.
+
+For fixed $O$ the action of $\mathrm{GL}_4(2)$ on $X$ preserves $B$
+and acts faithfully on $B^\perp/B$. The indicator of any two-plane
+through zero lies in $B^\perp$. Two different planes have symmetric
+difference of weight four or six, so give distinct classes.
+A trivial action fixes all planes, hence all lines by intersection,
+and therefore all points. Transport the action across $\phi$ to get
+a unique permutation on $O$ for each element. The combined permutation
+preserves the graph and thus the code. The octad stabilizer induces
+on $O$ a group containing a subgroup of order
+$15\cdot14\cdot12\cdot8=20160$. This subgroup is $A_8$, since
+transpositions are conjugate and generate the symmetric group,
+which consequently has a unique index-two subgroup. Every four-set
+extends to an octad, so the code group is transitive on ordered
+quadruples of distinct positions.
+
+Fix a four-set $T$. Removing $T$ from the five octads containing
+it partitions the other $20$ positions into five four-sets.
+Together with $T$ these form a \emph{sextet}. The union of any two
+blocks is an octad, by adding the corresponding words if necessary.
+Any octad containing a whole block is such a union by uniqueness
+of the extension of a five-set.
+
+\appsection{D.3}{Three shell counts and the spherical design}
+
+Let $\Lambda_k=\{x\in\Lambda:q(x)=k\}$. In \eqref{eq:D2} group words by weight
+and by $b$. Accumulate $(4z_i+2c_i+b)^2$ over the coordinates while
+tracking the parity of $\sum z_i$ and discarding partial sums above
+$64$. The range $-3\le z_i\le2$ suffices. Weighting by \eqref{eq:D1} gives
+\[
+|\Lambda_4|=196560,\quad
+              |\Lambda_6|=16773120,\quad
+              |\Lambda_8|=398034000.
+\tag{D3}\label{eq:D3}
+\]
+
+After dividing the minimal vectors by two, we have the following
+three types of unit vectors.
+\begin{enumerate}
+\item Two nonzero entries $\pm1/\sqrt2$ with independent signs.
+\item Entries $\pm1/\sqrt8$ on an octad, an even number negative,
+and zero elsewhere.
+\item For each $c\in C$, take $((-1)^{c_i}/\sqrt{32})_i$ and multiply
+one chosen coordinate by $-3$.
+\end{enumerate}
+The first two types follow from $b=0$. For $b=1$ the $24$ odd
+numerators have squared sum $32$, so exactly one has absolute value
+three.
+
+\begin{proposition}\label{prop:design}
+The unit vectors $\tfrac12\Lambda_4$ form a spherical $11$-design.
+\end{proposition}
+\begin{proof}
+Antipodality handles odd degrees. Multiplication by powers of
+$q(x)=1$ on the sphere reduces the even degrees to ten.
+For an all-even monomial with nonzero exponents $2a_1,\ldots,2a_m$
+and $\sum a_i=5$, the three types together give the sum
+\[
+\begin{aligned}
+ &\frac{4\binom{24-m}{2-m}}{2^5}
+ +\frac{128}{8^5}\frac{\binom{24-m}{5-m}}{\binom{8-m}{5-m}}
+ +\frac{4096}{32^5}\left(24-m+\sum_i9^{a_i}\right)\\
+ &\hspace{15mm}=196560\,\frac{\prod_i(2a_i-1)!!}{24\cdot26\cdot28\cdot30\cdot32}.
+\end{aligned}
+\tag{D4}\label{eq:D4}
+\]
+A binomial coefficient with negative lower argument is zero.
+The second term counts octads containing the specified $m$ points
+by extending first to five points. The seven partitions of five give
+the equality with the spherical moment on the right.
+
+Sign changes on any codeword support preserve \eqref{eq:D2}. On a half-codeword
+in $N$ such a change adds an integer vector of even sum.
+On $\one/4-e_1$ it adds a half-codeword plus an even-sum integer
+vector. Thus a monomial with odd exponents sums to zero unless their
+positions form a dual word. The only remaining case is an octad of
+odd positions with one additional square factor. If the square is
+inside the octad, the last two types contribute
+$128/8^5+4096(16-21-27)/32^5=0$. If outside, only the last type
+contributes and $15+9-24=0$.
+\end{proof}
+
+\step{A second proof by quintic interpolation}
+Choose one unit vector from each antipodal pair and call the set $X$.
+Its cardinality is
+\[
+98280=\binom{28}{5},
+\]
+the dimension of the homogeneous quintics in $24$ variables.
+Integrality and the lower bound on the lengths of sums and differences
+give inner products $0,\pm1/4,\pm1/2$ between different representatives.
+For $x\in X$ let
+\[
+K_x(y)=\langle x,y\rangle\left(\langle x,y\rangle^2-\frac{q(y)}{16}\right)
+                \left(\langle x,y\rangle^2-\frac{q(y)}4\right).
+\]
+On $X$ the polynomial $K_x$ takes the value $45/64$ at $x$ and
+vanishes elsewhere. These polynomials therefore form a basis.
+
+For $Y$ uniform on the unit sphere and $z\in\rr^{24}$ put
+$t=\langle x,z\rangle$ and $D_i=24\cdot26\cdots(24+2i-2)$.
+The spherical pairing formula gives
+\[
+\begin{aligned}
+ D_3\,\mathbb E[\langle x,Y\rangle \langle z,Y\rangle^5]&=15tq(z)^2,\\
+ D_4\,\mathbb E[\langle x,Y\rangle^3\langle z,Y\rangle^5]&=45tq(z)^2+60t^3q(z),\\
+ D_5\,\mathbb E[\langle x,Y\rangle^5\langle z,Y\rangle^5]&=225tq(z)^2+600t^3q(z)+120t^5.
+\end{aligned}
+\]
+One obtains the pairing formula by expanding the standard Gaussian
+moment generating function $\exp(q(z)/2)$ and dividing by the radial
+moment $D_i$. Combining with the coefficients of $K_x$ leaves
+$120t^5/D_5$. The powers $\langle z,y\rangle^5$ span the quintics,
+as is seen by comparing coefficients of $z$. Hence every homogeneous
+quintic $g$ satisfies
+\[
+\mathbb E[K_x(Y)g(Y)]=\frac{120}{D_5}g(x)
+            =\frac{45}{64|X|}g(x)
+            =\frac1{|X|}\sum_{v\in X}K_x(v)g(v).
+\]
+Extend linearly in the first factor. Products of two quintics span
+the homogeneous polynomials of degree ten. This proves equality of
+all tenth moments, hence of all lower even moments on the unit sphere.
+Restoring antipodal pairs gives the odd moments.
+
+\appsection{D.4}{An explicit orthogonal involution}
+
+On each of the six tetrads of a sextet apply
+$I_4-\one\one^\top/2$, then reverse all signs on one fixed block
+$T_0$. Denote this orthogonal involution by $U$. We verify that it
+preserves $N=\Lambda(C)/\sqrt2$.
+
+For a vector with integral or half-integral coordinates, membership in
+$N$ requires and suffices that its half-integral positions form a
+codeword and its coordinate sum be an even integer. For a vector with
+all residues $\pm1/4$, the positions with negative residue must form a
+codeword and the coordinate sum must be an odd integer. This follows
+from \eqref{eq:D2} and divisibility of weights by four.
+
+\begin{itemize}
+\item A generator $e_i\pm e_j$ of $D_{24}$ with both indices in one
+block maps to an even-sum integer vector. With the indices in distinct
+blocks, the half-integral positions are their union and the sum is even.
+\item For $c/2$ let $k_T$ be the weight on $T$. All $k_T$ have the
+same parity, by orthogonality to each union of two blocks. Subtract
+$k_T/4$ from every entry on $T$, then negate $T_0$. The new sum is
+$-\wt(c)/2+k_{T_0}$. For even $k_T$, the half-integral positions are
+obtained from $c$ by flipping the blocks with $k_T=2$. There is an even
+number of such blocks, so this is a codeword. For odd $k_T$ there are odd
+numbers of both kinds $k_T=1,3$, by divisibility of the total weight
+by four. The negative residues are obtained by flipping the blocks with
+$k_T=1$ and then $T_0$, again giving a codeword.
+\item For $\one/4-e_1$ the negative residues form the all-ones word
+with $T_0$ and the block containing coordinate $1$ flipped. The flips
+cancel if these coincide. The coordinate sum is $-4\pm1$, as required.
+\end{itemize}
+These vectors generate $N$, so $U$ is a lattice automorphism.
+
+\appsection{D.5}{Tensor averages through order eight}
+
+\begin{proposition}\label{prop:tensor}
+For $1\le m\le4$, a real tensor of order $2m$ invariant under
+$\Aut(\Lambda)$ and symmetric in its first two slots is invariant
+under the full orthogonal group.
+\end{proposition}
+
+In particular, the average in \eqref{eq:C6} may be taken over the orthogonal
+group with its normalized Haar measure. Indeed, the lattice average
+of $D^{\otimes m}$ has the required symmetry since $D$ is symmetric.
+Taking the orthogonal average again preserves that tensor and, by
+invariance of the measure, gives the orthogonal average of
+$D^{\otimes m}$. Contract with $B^{\otimes m}$.
+
+\begin{proof}
+Sign changes on codeword supports imply that the set of indices
+occurring with odd multiplicity in a nonzero component lies in $C$.
+Thus all multiplicities are even, or $m=4$ and eight distinct indices
+form an octad. The latter components have a common value $v$.
+Indeed the group is transitive on octads, the stabilizer contains
+$A_8$ on the octad, and symmetry in the first two slots supplies
+an odd permutation.
+
+For even multiplicities, four-transitivity implies that a component
+depends only on the equality pattern of its slots. For each partition
+$\pi$ of the $2m$ slots into pairs put
+\[
+\Delta_\pi(i_1,\ldots,i_{2m})
+                    =\prod_{\{a,b\}\in\pi}\mathbf1_{i_a=i_b}.
+\]
+These tensors are orthogonally invariant. Subtract their linear
+combination with coefficient at $\Delta_\pi$ equal to the original
+component with exactly $m$ distinct indices paired as $\pi$.
+The combination is symmetric in the first two slots. The residual
+tensor $R$ vanishes on patterns with $m$ distinct paired indices
+and retains all the stated symmetries.
+
+Proceed by descending induction on the number $k$ of distinct indices
+in an even pattern. Place these indices in different tetrads, apply $U$
+to each basis vector and expand by multilinearity. Each index has four
+choices within its own block, with coefficients $\pm1/2$. Even terms
+with exactly $k$ distinct indices sum to $4^{k-m}$ times the original
+component. All other even terms have more distinct indices.
+
+For $m\le3$ this proves $R=0$. For $m=4$ eight distinct output indices
+can arise only from multiplicities $(4,4)$. Indeed a full tetrad in an
+octad requires the octad to be a union of two blocks, ruling out
+$(4,2,2)$, and a multiplicity above four precludes distinctness.
+Thus $(4,2,2)$ and $(6,2)$ vanish first. For a component $u$ of
+type $(4,4)$ the product of the four signs in a column of each block
+is negative, so the product from the two blocks is positive. Thus
+\[
+(1-4^{-2})u=(4!)^2\,2^{-8}v.
+\]
+In particular $u$ is the same for every arrangement of the slots.
+
+Restrict $R(x,\ldots,x)$ to a single tetrad. The remaining polynomial is
+\[
+a\sum_{i=1}^4 x_i^8+
+                   b\sum_{1\le i<j\le4}x_i^4 x_j^4,\qquad b=70u.
+\]
+Evaluate at $(1,0,0,0)$ and $(1,1,1,0)$ and at their images to get
+\[
+256a=4a+6b,\qquad 256(3a+3b)=6564a+246b.
+\]
+The determinant is nonzero. Hence $a=b=0$, then $u=v=0$, and every
+component of $R$ vanishes.
+\end{proof}
+
+For the representation-theoretic background see Guralnick and Tiep
+\cite[Table~I]{gt} and Chenevier and Ta\"ibi \cite{ct}.
+The alternating eight-form in the latter reference explains the
+importance of the symmetry hypothesis. The coordinate argument above
+does not assert orthogonal invariance for arbitrary tensors of order eight.
+
+\appsection{D.6}{Coordinates for three deep holes}
+
+Use $C_*$ and put $c_n=4X_n/(n\sqrt8)$ with
+\[
+\begin{aligned}
+ X_7={}&(8,-2,2,-1,-1,-1,-3,-3,0,-2,3,-3,\\
+       &\quad -2,3,-3,-3,3,1,-1,-1,2,-2,-1,-1),\\
+ X_9={}&(3,-1,2,3,-1,-4,-2,1,-3,-4,0,3,\\
+       &\quad -3,-4,1,4,-4,4,-3,0,4,1,-1,0),\\
+ X_{25}={}&(0,8,13,5,8,0,-12,0,-11,-12,-12,0,\\
+       &\quad 0,5,3,11,12,6,10,2,2,-12,-12,-12).
+\end{aligned}
+\]
+The coordinate sums are even, so $nc_n\in\Lambda$. For each $b,c$
+as in \eqref{eq:D2} look for vectors
+\[
+Y=n(4z+2c+b\mathbf1)-4X_n
+\]
+with $q(Y)=16n^2$ and $\sum z_i\equiv b\pmod2$.
+At each position choose a representative of least absolute value
+modulo $4n$, taking both choices in ties. If there is no tie and the
+parity needs correction, change a coordinate of largest absolute value
+to the adjacent representative, trying each equally good position.
+For every resulting vector $Y$ check \eqref{eq:D2} directly. The counts are in Table~\ref{tab:D1}.
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{6pt}
+\caption{The three sets of nearest neighbours.}\label{tab:D1}
+\begin{tabular}{@{}crl@{}}
+\toprule
+$n$ & Cardinality & Graph of negative inner products \\
+\midrule
+7 & 28 & Four cycles of length 7 \\
+9 & 27 & Three cycles of length 9 \\
+25 & 25 & One cycle of length 25 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Each row of the Gram matrix has two off-diagonal entries $-8n^2$
+and all other off-diagonal entries zero. Thus for $y=Y/(n\sqrt8)$
+the Gram matrix is a direct sum of cycle Laplacians of total rank $24$.
+The vectors in each cycle sum to zero.
+
+These are all the nearest points. If another lattice point relative
+to $c_n$ gave $x$ with $q(x)\le2$, then $q(x-y)\ge4$ would force
+$\langle x,y\rangle\le0$ for every listed $y$. Summing around each
+cycle forces equality everywhere, so $x=0$, again contradicting
+$q(x-y)\ge4$. This also proves $R(\Lambda)\ge\sqrt2$.
+The proof needs only the listed witnesses and their Gram matrices.
+In the conventional notation \cite{cps,shimada} the types are
+$4A_6,3A_8,A_{24}$. No completeness theorem for the classification
+of holes is required.
+
+The program \program{review_model} reads the displayed $X_n$ and
+\eqref{eq:F8} and enumerates all admissible lifts up to $q(Y)\le16n(n+1)$.
+It bounds unfinished coordinates by their minimum possible squared
+sum. This covers the first outer shell at $q(y)=2+2/n$.
+For $n=7,9,25$ there are $49,27,5$ such points. For each point the
+program checks that \eqref{eq:C1} gives one entry $m_{ji}=1$ in each cycle,
+all other entries being zero.
+
+\appsection{D.7}{Recovering the outer shells from integer data}
+
+The file \code{hole_witness.json} contains the integer vectors obtained by
+multiplying the lattice coordinates by $\sqrt8$, arranged as $80$ points in cycle order at the three
+centers. Membership via \eqref{eq:D2} and the Gram matrices are checked afresh.
+Completeness of the nearest-point lists follows from \S\ref{s:D.6}.
+
+Let $Y_j$ have columns $y_{ji}$ on cycle $j$. Put $R_{ih}=g_{i-h}$,
+where for residues $0\le t<n$ we set
+\[
+ g_t=\frac{n^2-1}{12n}-\frac{t(n-t)}{2n}.
+\]
+The matrix $R$ inverts the cycle Laplacian on the zero-sum subspace
+and kills constants. Put $z_{ji}=-Y_jRe_i$. Choose nonnegative integers
+$m_{ji}$ summing to the same $k\ge1$ on every cycle and set
+\[
+x=\sum_{ji}m_{ji}z_{ji}.
+\]
+Then $\langle x,y_{ji}\rangle=k/n-m_{ji}$.
+Conversely every outer point is uniquely determined this way by its
+$m$ since the $y$ span the whole space. The necessary and sufficient
+conditions for shell $k$ are
+\[
+\sum_j m_j^\top R m_j=2+2k/n,\qquad c_n+x\in\Lambda.
+\tag{D5}\label{eq:D5}
+\]
+The first left side equals $q(x)$. Once these conditions hold, the
+inner products recover the original $m$.
+
+Regard each $m_j$ as a multiset of positions $i_1\le\cdots\le i_k$.
+Let
+\[
+E_j=\sum_{s<t}(i_t-i_s)(n-i_t+i_s),\quad
+ a_j=\sum_t i_t,\qquad b_j=\sum_t\binom{i_t}2.
+\]
+Since $r(n-1)=24$, where $r$ is the number of cycles, the first
+condition of \eqref{eq:D5} reduces to
+$\sum_j E_j=2((n+1)k^2-n-k)$. Set $v_j=z_{j1}-z_{j0}$.
+The second difference $z_{j,i+1}-2z_{ji}+z_{j,i-1}=y_{ji}$
+is congruent to $-c_n$ modulo $\Lambda$. Hence
+\[
+c_n+x\equiv(1-\sum_j b_j)c_n+k\sum_j z_{j0}+\sum_j a_jv_j\pmod\Lambda.
+\]
+As $n$ is odd and $nc_n\in\Lambda$, summing differences around a cycle
+gives $nv_j\in\Lambda$. Reduce both $a_j,b_j$ modulo $n$.
+The program checks these congruences from \eqref{eq:D2} and groups the counts
+by $(E_j,a_j,b_j)$ without counting permutations of a multiset.
+
+A second count in \program{audit_exterior} expands squared lengths
+over the $8192$ coordinate cosets of \eqref{eq:D2}, keeping track of translation
+parity. Both methods give Table~\ref{tab:D2}. The column at $k=0$ uses the listed
+cycle vertices.
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{6pt}
+\caption{Shell counts at the three deep holes.}\label{tab:D2}
+\begin{tabular}{@{}crrrrrrr@{}}
+\toprule
+$n$ & $k=0$ & 1 & 2 & 3 & 4 & 5 & 6 \\
+\midrule
+7 & 28 & 49 & 196 & 686 & 1960 & 5145 & 12348 \\
+9 & 27 & 27 & 81 & 243 & 594 & 1377 & 2916 \\
+25 & 25 & 5 & 5 & 10 & 15 & 25 & 35 \\
+\bottomrule
+\end{tabular}
+\end{table}
+These counts test the implementation and sign conventions. The control
+for unbounded $k$ comes from \eqref{eq:C2a} and the estimates following \eqref{eq:F10}.

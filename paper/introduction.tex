@@ -1,0 +1,143 @@
+\thispagestyle{plain}
+\pdfbookmark[1]{Introduction and main results}{intro}
+\begin{center}
+{\LARGE\bfseries\color{inkblue} Lattice packing and covering in dimension 24\par}
+\vspace{7pt}
+{\large A proposed computer-assisted proof of optimality\\[2pt]
+and uniqueness for the Leech lattice\par}
+\vspace{9pt}
+{\small\color{slate} Research manuscript \quad 22 December 2026\par}
+\end{center}
+\begin{abstract}
+We propose a proof that the covering radius of a lattice in
+$\rr^{24}$ is at least $\sqrt{2}$ times its packing radius, with equality
+only for the Leech lattice up to similarity. The key step is to extract
+a nearly orthogonal frame from a single class modulo twice the lattice.
+Averages over the $2$-torsion of the resulting finite quotient give an
+upper bound for a sum of complex Gaussians. Solid angles of Delaunay
+simplices give a lower bound for the same sum. Rational certificates
+make the bounds incompatible unless the quotient has large $2$-torsion.
+We then identify the underlying lattice and use deep holes to control
+the remaining deformation. The argument also gives a linear stability
+estimate and a reconstruction formula using only short vectors.
+\end{abstract}
+
+\section*{Introduction}
+How much must one enlarge a lattice packing of equal balls before it
+covers space? For a full-rank lattice $L\subset\rr^{24}$, put
+\[
+ r(L)=\tfrac12\min_{0\ne v\in L}\|v\|,\qquad
+ R(L)=\max_{x\in\rr^{24}}\min_{v\in L}\|x-v\|,\qquad
+ \gamma(L)=R(L)/r(L).
+\]
+The smallest enlargement factor is $\gamma(L)$. The Leech lattice
+$\Lambda$, scaled to have minimum distance $2$, has covolume $1$ and
+covering radius $\sqrt2$ \cite{cps,borcherds}. Its optimal packing density
+controls the determinant at fixed minimum distance. The present question
+requires control of the largest empty ball as well.
+
+\begin{statement}[Optimality and uniqueness]\label{th:main}
+Every full-rank lattice $L\subset\rr^{24}$ satisfies
+\[
+\boxed{\quad \gamma(L)=\frac{R(L)}{r(L)}\ge\sqrt2,\qquad
+\gamma(L)=\sqrt2\ \Longleftrightarrow\
+ L\ \text{is similar to the Leech lattice}.\quad}
+\]
+\end{statement}
+
+The lower bound is the dimension-$24$ part of a conjecture of
+Zong \cite{zong,lz}. Sch\"urmann and Vallentin
+\cite[\S7]{sv} proved that $\Lambda$ is a strict local minimizer up to
+similarity. Li and Zong \cite[Theorem~1]{lz} showed that the analogous
+conjecture in dimension eight fails. In dimension six, Ahrend and
+Sch\"urmann \cite{as} used a reduction to refinements of a fixed
+Delaunay subdivision. We seek a coordinate system in which the
+possible lattices have a common sublattice of finite index.
+
+One difficulty is that a good covering can have many nearly tied
+shortest representatives in a class modulo $2L$. We keep track of
+these ties twice. First they constrain the geometry of a Voronoi
+facet and produce coordinates for the lattice. Later they determine
+which edges contribute to an angle sum. Using the same representatives
+at both steps also lets us treat a small excess in the squared
+covering radius. This gives the quantitative assertion on the next page.
+
+\medskip
+\noindent{\footnotesize\textit{Status and provenance.} The theorems below state the
+claims of a proposed proof. The draft and its computational checks
+were developed with the same AI assistant. Separate implementations
+share some inputs. The argument awaits independent mathematical review
+and reproduction of the computations.\par}
+
+\clearpage
+\running{Main results and proof strategy}
+\section*{Stability and proof strategy}
+\pdfbookmark[1]{Stability and proof strategy}{strategy}
+Normalize $r(L)=1$ and write
+\[
+ \Delta(L)=\min_{P\Lambda=L}\|P^\top P-I\|_F ,
+ \qquad \|A\|_F^2=\tr(A^\top A).
+\]
+The minimum is attained. A bound on the objective bounds the images
+of a fixed basis of $\Lambda$, and a bounded set meets $L$ in only
+finitely many points.
+
+\begin{statement}[Stability]\label{th:stable}
+In this normalization,
+\[
+  \gamma(L)^2\ \ge\ 2+\min\{10^{-6},\,\Delta(L)/12\}.
+\]
+The inequality is strict unless $L$ is isometric to $\Lambda$. If
+$\gamma(L)^2\le2+10^{-6}$, the vectors of squared length less than $5$
+determine a positive definite transformation taking $L$ to an isometric
+copy of $\Lambda$.
+\end{statement}
+
+\noindent\textit{Strategy.}
+Assume first that $R(L)\le\sqrt2$. Every nonzero class modulo $2L$
+then has a representative of squared length at most $8$. At the
+endpoint the class contains an orthogonal frame. Away from the endpoint,
+a counting argument forces at least one class close enough to $8$
+to recover a frame. In its coordinates
+$L=\sqrt2\,PN$ with $D_{24}\subset N$. Write $C=(N/D_{24})[2]$ as
+a binary code and set
+\[
+j=\dim C+\dim(C\cap C^\perp).
+\]
+The alternating form on $C$ makes $j$ even. For $j\le18$ we derive
+incompatible bounds for one real linear combination of theta sums.
+For $j\ge20$ the index can only be $7168$, $8192$ or $9216$.
+The first and last are excluded by counting lifts of odd-order elements.
+At index $8192$ we identify $\sqrt2 N$ with $\Lambda$ up to an
+orthogonal transformation. An estimate at the deep holes then forces
+$P$ to be orthogonal. To prove Theorem~\ref{th:stable} we allow a
+small increase of $R(L)^2$ throughout this argument.
+
+\medskip
+\noindent\textbf{Guide to the proof.}\quad
+The main argument occupies \S\S\ref{s:1}--\ref{s:8}. The appendices give the estimates
+and the verification details used along the way.
+\par\smallskip
+\begin{center}\small
+\begin{tabular*}{.99\linewidth}{@{}l@{\extracolsep{\fill}}lr@{}}
+\toprule
+Part & Subject & Page\\
+\midrule
+\S\S\ref{s:1}--\ref{s:3} & Parity classes, radial inequalities and the frame & \pageref{s:1}\\
+\S\S\ref{s:4}--\ref{s:6} & Complex Gaussian sums and the comparison of bounds & \pageref{s:4}\\
+\S\S\ref{s:7}--\ref{s:8} & Proofs of the two theorems & \pageref{s:7}\\
+\midrule
+Appendix~\ref{s:A} & Solid angles at vertices and edges & \pageref{s:A}\\
+Appendix~\ref{s:B} & The quotient, admissible lifts and order bounds & \pageref{s:B}\\
+Appendix~\ref{s:C} & Deep holes and rigidity under deformation & \pageref{s:C}\\
+Appendix~\ref{s:D} & The code, symmetries and hole coordinates & \pageref{s:D}\\
+Appendix~\ref{s:E} & The covering radius of the standard lattice & \pageref{s:E}\\
+Appendix~\ref{s:F} & Quantitative rigidity and sharp outer-shell bounds & \pageref{s:F}\\
+Appendix~\ref{s:G} & Stability and reconstruction from short vectors & \pageref{s:G}\\
+Appendix~\ref{s:H} & Geometric inequalities and their polynomial certificates & \pageref{s:H}\\
+Appendix~\ref{s:I} & Verification protocol and computational dependencies & \pageref{s:I}\\
+\hyperref[refs]{References} & & \pageref{refs}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\clearpage

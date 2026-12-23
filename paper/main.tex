@@ -1,0 +1,121 @@
+% English research manuscript. Compile main.tex three times with pdfLaTeX.
+% No shell escape, external bibliography processor or network access is needed.
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=27mm,top=27mm,bottom=26mm,headheight=16pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array,booktabs,tabularx,graphicx,xcolor}
+\usepackage[final,protrusion=true,expansion=true]{microtype}
+\usepackage[unicode,bookmarksnumbered,bookmarksopen,bookmarksopenlevel=0]{hyperref}
+\usepackage{bookmark}
+\definecolor{inkblue}{HTML}{153B57}
+\definecolor{linkblue}{HTML}{164F76}
+\definecolor{pine}{HTML}{00605D}
+\definecolor{slate}{HTML}{405665}
+\hypersetup{colorlinks,linkcolor=linkblue,citecolor=pine,urlcolor=pine,
+  pdftitle={Lattice packing and covering in dimension 24},
+  pdfsubject={A proposed computer-assisted proof of optimality and uniqueness for the Leech lattice},
+  pdfkeywords={Leech lattice, packing-covering ratio, theta series, deep holes, stability}}
+\pdfstringdefDisableCommands{\def\texorpdfstring#1#2{#2}\def\texttt#1{#1}}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\raggedbottom
+\setlength{\emergencystretch}{2.5em}
+\setlength{\parindent}{1.25em}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{5pt}
+\setlength{\textfloatsep}{13pt plus 3pt minus 3pt}
+\setlength{\intextsep}{11pt plus 3pt minus 2pt}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\renewcommand{\topfraction}{.88}
+\renewcommand{\bottomfraction}{.78}
+\renewcommand{\textfraction}{.10}
+\renewcommand{\arraystretch}{1.08}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\predisplaypenalty=6000
+\postdisplaypenalty=300
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{3}
+
+\makeatletter
+\newcommand{\runtitle}{Lattice packing and covering in dimension 24}
+\newcommand{\running}[1]{\gdef\runtitle{#1}}
+\def\ps@manuscript{%
+  \def\@oddhead{\vbox{\hbox to\textwidth{\small\color{slate}\itshape \runtitle
+    \hfil\normalfont\small\thepage}\vskip4pt{\color{slate!45}\hrule height .35pt}}}%
+  \let\@evenhead\@oddhead\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\renewcommand{\section}{\@startsection{section}{1}{0pt}
+   {-3.0ex plus -.8ex minus -.25ex}{1.65ex plus .25ex}
+   {\normalfont\Large\bfseries\color{inkblue}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}
+   {-2.6ex plus -.6ex minus -.15ex}{1.2ex plus .25ex}
+   {\normalfont\large\bfseries}}
+\renewcommand{\subsubsection}{\@startsection{subsubsection}{3}{0pt}
+   {-2.0ex plus -.35ex minus -.15ex}{.8ex plus .15ex}
+   {\normalfont\normalsize\bfseries}}
+\long\def\@makecaption#1#2{%
+ \vskip\abovecaptionskip
+ \begingroup\small
+ \sbox\@tempboxa{\textbf{#1.} #2}%
+ \ifdim\wd\@tempboxa>\hsize\noindent\textbf{#1.} #2\par
+ \else\global\@minipagefalse\hb@xt@\hsize{\hfil\box\@tempboxa\hfil}\fi
+ \endgroup\vskip\belowcaptionskip}
+\makeatother
+\pagestyle{manuscript}
+\newtheorem{statement}{Theorem}
+\renewcommand{\thestatement}{\Alph{statement}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{theorem}[lemma]{Theorem}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[lemma]{Example}
+\newtheorem{definition}[lemma]{Definition}
+\newtheorem*{certificate}{Certificate}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\step}[1]{\par\smallskip\noindent\textit{#1.}\enspace}
+\newcommand{\program}[1]{\hyperlink{prog:#1}{\texttt{\detokenize{#1.py}}}}
+\newcommand{\entry}[1]{\hypertarget{prog:#1}{\texttt{\detokenize{#1.py}}}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\apstart}[3]{%
+  \clearpage\running{Appendix #1\quad #2}%
+  \section{#3}\label{s:#1}}
+\newcommand{\appsection}[2]{\subsection{#2}\label{s:#1}}
+\newcommand{\appsub}[2]{\subsubsection{#2}\label{s:#1}}
+\newcommand{\rr}{\mathbb R}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\ff}{\mathbb F}
+\newcommand{\covol}{\operatorname{covol}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+
+\begin{document}
+\input{introduction}
+\input{parity}
+\input{radial}
+\input{frame}
+\input{gaussian}
+\input{upper}
+\input{lower}
+\input{conclusion}
+\appendix
+\input{appendix-a}
+\input{appendix-b}
+\input{appendix-c}
+\input{appendix-d}
+\input{appendix-e}
+\input{appendix-f}
+\input{appendix-g}
+\input{appendix-h}
+\input{verification}
+\input{references}
+\end{document}

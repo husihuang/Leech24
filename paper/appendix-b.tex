@@ -1,0 +1,1173 @@
+\apstart{B}{The finite quotient and its lifts}{The finite quotient and its lifts}
+
+We prove the arithmetic assertion used in \S\ref{s:7}. Let
+$D=D_{24}\subseteq N$, $G=N/D$, $C=G[2]$ and $Q=P^\top P=I+H$.
+Recall that $N\cap\zz^{24}=D$, $6144<|G|<10240$ and nonzero vectors
+of $L^*$ have squared length greater than $2.56$. The estimates
+obtained so far are
+\[
+\begin{gathered}
+ Q[x]\ge2,\quad q(x)\ge8/7\quad(0\ne x\in N),\\
+ T=\tr H<.735,\quad \|H\|_F<.75,\quad H\succeq-.51 I,\\
+ t_i=H_{ii},\quad t_0=-s,\quad s\le t_i<.185\quad(i>0),\\
+ 2|H_{ik}|\le t_i+t_k\quad(i\ne k),\qquad
+ \sum_i t_i^+=T+s<.745,\quad t_i^+=\max(t_i,0).
+\end{gathered}
+\]
+The ordinary length bound follows from $\lambda_{\max}(Q)<1.75$.
+For the coordinate estimates we only need $-.01\le t_i<.185$,
+$Q\succeq.49 I$, the off-diagonal bound and $\sum t_i^+<.745$.
+Thus Appendix~\ref{s:G} may allow $s<0$ with $\sum t_i^+=T+s_+<.745$. The strengthened
+check in \S\ref{s:B.8} also uses $\|H-(T/24)I\|_F^2<.546$ from \eqref{eq:18}.
+
+\begin{theorem}\label{th:finite}
+If $d=\dim C$ and $j=d+\dim(C\cap C^\perp)\ge20$, then
+\[
+|G|=8192,\qquad q(x)\ge2\quad(0\ne x\in N).
+\tag{B1}\label{eq:B1}
+\]
+\end{theorem}
+
+In particular $d\ge10$, and $d=10$ implies self-orthogonality of $C$.
+The proof has two parts. First we exclude the two possible odd prime
+divisors. Then we recover the minimum in the undeformed metric for
+the remaining $2$-group. The primary verifier \program{verify_finite}
+uses subsets of the admissible lifts. For a proof using full counts,
+combine the layer bounds of \S\ref{s:B.2} and the support restrictions of
+\S\ref{s:B.3} and \S\ref{s:B.4} with the opening of \S\ref{s:B.8} and
+\S\S\ref{s:B.9.1}, \ref{s:B.9.4} and \ref{s:B.9.5}.
+The argument for the $2$-group is common to both approaches.
+
+\appsection{B.1}{Coordinate bounds and the parity of a lift}
+
+The inclusion $G\hookrightarrow(\rr/\zz)^{24}$ follows from
+$N\cap\zz^{24}=D$. An \emph{admissible lift} of a torus point is a
+real representative belonging to $N$. If a point is known to lie in
+the image of $G$, the integer translations that make a given
+representative admissible form one coset of $D$. Exactly one parity
+of the sum of the translation coordinates works. A signed permutation
+of coordinates acts on $N$ and $Q$ together, carrying the distinguished
+coordinate $0$ with it. It preserves $D$ and the relevant code properties.
+
+For a binary word $c\in C$ choose $c/2+b\in N$, with $b$ integral,
+and put
+\[
+e(c)=\sum b_i\bmod2,\qquad h(c)=e(c)+\operatorname{wt}(c)/2\bmod2.
+\]
+Binary carries give $e(c+c')=e(c)+e(c')+c\cdot c'$ in $\ff_2$.
+Half the weight has the same polarization, so $h$ is linear.
+When $C$ is self-orthogonal, both summands of $h$ are linear as well.
+
+Every nonzero word has weight at least $8$. At weight $2$ an admissible
+choice of half-integral signs has squared length $1/2$. At weight
+$k=4,6$, average the admissible signs $\pm1/2$ uniformly on the support.
+All off-diagonal products average to zero, so the mean of $Q$ is at
+most $(k+.745)/4<2$. Puncturing one coordinate leaves distance at least
+$7$. Disjoint Hamming balls of radius $3$ give
+$2^d\sum_{i=0}^3\binom{23}{i}\le2^{23}$ and hence $d\le12$.
+
+The Griesmer bound for a binary linear code of dimension $a$ and
+minimum distance at least $8$ gives the following lower bound on its length.
+\[
+g(a)=\sum_{i=0}^{a-1}\lceil8/2^i\rceil.
+\]
+Indeed, delete the support of a word of least weight $r$. The
+dimension drops by one, since the chosen word is the only nonzero
+word supported there. A nonzero projected word has a lift with
+at most $\lfloor r/2\rfloor$ ones on the deleted positions, after
+adding the chosen word if necessary. Thus the projected minimum
+distance is at least $\lceil r/2\rceil$. Iterate.
+
+\step{A bound on one row}
+Put $r_i=\max(t_i,0)$ and let $W$ be any set of $k$ coordinates
+excluding $i$. Define
+\[
+X_k(r)=k r^2+(2r+.185)(.745-r).
+\]
+As $r_j^2\le.185r_j$ and $\sum r_j<.745$,
+\[
+\begin{aligned}
+ 4\sum_{j\in W}H_{ij}^2
+ &\le\sum_{j\in W}(r_i+r_j)^2\\
+ &\le k r_i^2+(2r_i+.185)\sum_{j\in W} r_j
+ \le X_k(r_i).
+\end{aligned}
+\tag{B0}\label{eq:B0}
+\]
+For $k\ge2$ the function $X_k$ increases on $[0,.185]$.
+This row estimate is valid also when $s$ is slightly negative.
+
+\step{A bound on the inverse matrix}
+For a coordinate unit vector $e_i$ put $t=t_i$, $a=1+t$ and
+$u=(Q-aI)e_i$. Expanding $Q^{-1}[u]$ and using \eqref{eq:B0} gives
+\[
+a^2 Q^{-1}[e_i]=a+Q^{-1}[u]
+                     \le a+\frac{X_{23}(t_+)}{4\cdot.49}.
+\]
+For $Q^{-1}[e_i]<5/4$ it suffices to show
+\[
+4\cdot.49(1+t)\big(5(1+t)/4-1\big)-X_{23}(t_+)>0.
+\]
+The left side increases on $[-.01,0]$ and is a concave quadratic
+on $[0,.185]$. Its values at $-.01,0,.185$ are $.323020,.352175$
+and $.01977625$, respectively. This argument uses only the spectral
+and coordinate bounds above.
+
+\appsub{B.1.1}{A criterion valid for all orders}
+
+For $\xi\in G$ put
+\[
+\psi(\xi)=\sum_i x_i \pmod{2\mathbb Z},\qquad x\in N,\quad x+D=\xi.
+\]
+Changing representatives adds an integer vector of even sum, so
+$\psi:G\to\rr/2\zz$ is a well-defined homomorphism. Given the torus
+point corresponding to $\xi$, a real representative $v$ is admissible
+exactly when $\sum_i v_i=\psi(\xi)$ in $\rr/2\zz$. Indeed $v-x$
+is already integral and the remaining condition is $v-x\in D$.
+The coordinate sum alone cannot certify membership of an arbitrary
+torus point in the image of $G$.
+
+On $C$ we have $\psi(c)=h(c)$. Suppose $g$ has odd prime order $p$,
+with $g_i\equiv r_i/p\bmod1$, and set $a=2pv$. For the torus point
+$kg+c$, admissible lifts correspond bijectively to the integer vectors
+satisfying
+\[
+\boxed{\quad a_i\equiv 2kr_i+pc_i\pmod{2p},\qquad
+                \sum_i a_i\equiv2h(c)\pmod4 .\quad}
+\tag{B0a}\label{eq:B0a}
+\]
+The first congruence specifies the torus point. For an admissible
+lift $x$, the condition $pg\in D$ implies
+$\sum_i2p x_i\equiv2p h(c)\equiv2h(c)\pmod4$. Conversely write
+$v=x+z$ with $z$ integral. The second congruence gives
+$2p\sum_i z_i\equiv0\pmod4$. Since $p$ is odd, the sum is even.
+Different codewords give disjoint sets for a fixed $k$.
+
+For elements of orders four and eight we instead start with any candidate
+in the correct torus class. If it is admissible, use translations of
+even sum. Otherwise use those of odd sum. In \S\S\ref{s:B.5}--\ref{s:B.7}
+each average over a subset of translations is justified for both
+possible parities. A nearest torus representative need not be admissible.
+
+\appsection{B.2}{Layer bounds for elements of odd order}
+
+If $|G|=7168$ or $9216$, then $d=10$, $C$ is self-orthogonal and
+$C$ is the entire Sylow $2$-subgroup. By Cauchy's theorem it suffices
+to rule out an element $g$ of order $p=7$ or $3$, respectively.
+This includes both possible group structures at odd order nine.
+Write $g$ also for an admissible lift and let $\Gamma$ be the
+preimage of $C$ in $N$. Every nonzero vector of $\Gamma$ has
+$q\ge2$ by the weight bound and the minimum of $D$.
+
+Fix $1\le k\le(p-1)/2$. Suppose $v,w\in kg+\Gamma$ are distinct
+with $q(v)=q(w)=l$. Writing $v=kg+c/2+z$ with $z$ integral gives
+\[
+(2p)^2 q(v)\equiv\operatorname{wt}(c)\pmod4.
+\]
+Indeed $pg$ is integral, so the coordinate squares after multiplication
+by $2p$ depend modulo four only on the bits of $c$.
+If $c'$ corresponds to $w$, the two weights agree modulo four.
+They are even, and the intersection of the supports has even size.
+It follows that $\wt(c+c')$ is divisible by four.
+The nonintegral coordinates of $v-w$ occur precisely on this support,
+and their squares are $1/4\bmod1$. Thus
+\[
+s_0=q(v-w)\in\mathbb Z,\qquad
+             2\le s_0\le4l-8/7.
+\tag{B2}\label{eq:B2}
+\]
+For the upper bound use $q(v+w)\ge8/7$, since $2kg+D$ is outside $C$
+and hence $v+w\ne0$.
+
+\appsub{B.2.1}{The capacity of a single layer}
+
+Fix $8/7\le l<9/5$ and consider $n_l$ distinct vectors of squared
+length $l$ in this coset. If $n_l>0$, let $A$ be the mean of $xx^\top$
+for their unit directions $x=v/\sqrt l$. Since $\tr A=1$ and
+$Q[v]\ge2$, Cauchy's inequality applied to
+$\langle H,A-I/24\rangle_F$ gives
+\[
+\operatorname{tr}(A^2)
+ \ge b_l=\frac1{24}+\left(\frac{2/l-1-.74/24}{.75}\right)^2.
+\]
+If $b_l>1$ the layer is empty. Otherwise let $z_{s_0}$ count ordered
+pairs of distinct points at squared distance $s_0$, divided by $n_l$.
+With $t_{s_0}=1-s_0/(2l)$ we have
+\[
+\sum_{s_0}(b_l-t_{s_0}^2)z_{s_0}\le1-b_l,\qquad
+ -\sum_{s_0} P_i(t_{s_0}) z_{s_0}\le1\quad(1\le i\le8).
+\]
+The first inequality expands $\tr(A^2)$ as a mean of squared inner
+products. The others follow from positivity of the normalized
+Gegenbauer kernels in dimension $24$, given by $P_0=1$, $P_1(t)=t$ and
+\[
+ (i+22)P_{i+1}(t)=(2i+22)tP_i(t)-iP_{i-1}(t).
+\]
+The routine \code{shell} takes a nonnegative rational combination of
+these rows with coefficient at least one on every $z_{s_0}$ allowed
+by \eqref{eq:B2}. Since $\sum z_{s_0}=n_l-1$, adding one to the right side and
+rounding down gives a capacity. A layer without a certificate may be
+omitted.
+
+For completeness, take an orthonormal basis $\phi_a$ of the restrictions
+of homogeneous harmonic polynomials of degree $i$ to the unit sphere
+with normalized surface measure. The kernel $\sum_a\phi_a(x)\phi_a(y)$
+is positive semidefinite and basis independent, hence invariant under
+simultaneous orthogonal transformations. Its constant diagonal equals
+the dimension of the space, which is positive by
+$\Re(x_1+\mathrm i x_2)^i$. For fixed unit $x$, invariance in $x^\perp$
+makes its homogeneous extension in $y$ a sum of terms
+$\langle x,y\rangle^{i-2r}q(y)^r$. Harmonicity determines their
+coefficient ratios as in \S\ref{s:B.8}. After diagonal normalization this is
+the stated $P_i$.
+
+\appsub{B.2.2}{From layer capacities to the size of the code}
+
+Partition the coordinates according to the absolute residues of $g$.
+Let $n_i$ be the block lengths and $x_i$ the weights of a word within
+the blocks. Classify nonzero words by type $(x,h)$. Define
+\[
+K_j(n,x)=[X^j] (1-X)^x(1+X)^{n-x},\qquad
+       F_{\alpha,e}(x,h)=(-1)^{eh}\prod_i K_{\alpha_i}(n_i,x_i).
+\]
+These functions are sums of binary characters on $C$.
+Their sums over the full code are therefore nonnegative.
+The same is true of total-weight Krawtchouk polynomials multiplied by
+$(-1)^{eh}$. If $A_{x,h}$ denotes the multiplicity of the type and
+$F$ any such function, then
+\[
+\sum_{(x,h)\ne(0,0)} -F(x,h)A_{x,h}\le F(0,0).
+\]
+If a single word of type $(x,h)$ gives $M_{k,l}(x,h)$ distinct
+admissible lifts in layer $l$ of $kg+\Gamma$, then
+\[
+\sum_{(x,h)\ne(0,0)} M_{k,l}(x,h)A_{x,h}
+                        \le n_l^{\rm upper}-M_{k,l}(0,0).
+\tag{B3}\label{eq:B3}
+\]
+Different words cannot contribute the same lift. Any subset of the
+lifts gives a necessary inequality, provided the zero-word term uses
+a valid count as well. A zero word alone exceeding capacity excludes
+the block lengths. Otherwise combine the inequalities with nonnegative
+multipliers. If every feasible nonzero column has coefficient at least
+$a>0$ and the right side is less than $1023a$, we contradict $|C|=1024$.
+
+\appsection{B.3}{Elements of order three}
+
+Let the support of $g$ have size $m$. Change coordinate signs to make
+the nonzero residues $1/3$. Since $3g\in D$, the integer translation
+required for admissibility has sum congruent to $m$ modulo two.
+For $m\le8$ we can take squared length $m/9$ when $m$ is even and
+$(m+3)/9$ when $m$ is odd, by changing one $1/3$ to $-2/3$ in the
+latter case. Both are below $8/7$ in their respective ranges.
+
+Let $i,u$ be the weights of a word outside and inside the support.
+Take $-1/2$ on the outer support of the word, $-1/6$ on its inner
+support and $1/3$ in the remaining inner positions. The nearest
+representative has layer number $N_0=36q=4m+9i-3u$. The parity still
+to be corrected is $b=m+(i+u)/2+h\bmod2$, since the initial rounding
+subtracted the even number $i+u$ of units.
+
+For $i>0$ the exterior half-integers permit $2^{i-1}$ choices of signs
+of each required parity. When $i=0,b=1$, change one $1/3$ if possible,
+otherwise one $-1/6$. This raises $N_0$ by $12$ or $24$.
+A shortest admissible lift with $q<8/7$ excludes the type.
+For the other types put $z=2^{\max(i-1,0)}$ and keep only layers
+with $q<9/5$. The restricted counts are as follows.
+\begin{itemize}
+\item If $i>0$ or $b=0$, count $z$ lifts at $N_0$ and
+$z\binom{m-u}{2}$ at $N_0+24$, changing two entries $1/3$.
+\item If $i>0$ or $b=1$, count $z(m-u)$ at $N_0+12$ and $zu$ at
+$N_0+24$, changing one $1/3$ or one $-1/6$, respectively.
+\end{itemize}
+
+\step{Supports of size nine through seventeen}
+Use products in the two blocks of total degrees $1$ through $7$,
+and polynomials in the total weight of degrees $8$ through $12$.
+Take $e=0,1$ for each and include $(-1)^h$. The routine \code{whole}
+combines these rows with \eqref{eq:B3}. Table~\ref{tab:B1} gives upward-rounded bounds on the
+full code size. A zero means that the zero word already contradicts
+the conditions.
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{6pt}
+\caption{Short supports for an element of order three.}\label{tab:B1}
+\begin{tabular}{@{}l*{9}{r}@{}}
+\toprule
+$m$ & 9 & 10 & 11 & 12 & 13 & 14 & 15 & 16 & 17 \\
+\midrule
+Bound & 0 & 0 & 646 & 694 & 397 & 582 & 417 & 246 & 755 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\step{Supports of size eighteen through twenty-four}
+Setting the outer coordinates to zero leaves a subcode of dimension
+at least $r=m-14$. Take a subcode of dimension exactly $r$ and size
+$B=2^r$. Delete positions identically zero in it. The effective length
+satisfies $m-3=g(r)\le s_0\le m$. Deleted inner positions still
+contribute $1/3$ to the lift calculation. For each nonzero type $(w,h)$,
+divide each relevant capacity by the lift count per word and round down.
+
+The routine \code{small} adds the following constraints.
+\begin{enumerate}
+\item There are $B-1$ nonzero words of total weight $s_0 B/2$, since
+every remaining coordinate is a nonzero linear functional.
+\item For $1\le j\le\lfloor s_0/2\rfloor$, sum $K_j(s_0,w)$ over all words.
+Each sum is nonnegative with any of the four signs
+$1$, $(-1)^h$, $(-1)^{w/2}$ or $(-1)^{w/2+h}$.
+\item The three linear functionals $h,w/2,h+w/2$ modulo two each take
+value one either zero or $B/2$ times. The number of nonzero functionals cannot be one. This leaves five triples of counts.
+\end{enumerate}
+For each $m$ there are $4\cdot5=20$ systems. Nonnegative rational
+combinations certify infeasibility in each case.
+
+\appsub{B.3.1}{A check without the five cases}
+
+The program \program{crosscheck_finite} uses all admissible lifts.
+For $p=3,7$ write a coordinate on the torus as $ki/p+e/2$, where
+$e=0,1$ is a bit and $i$ the block label. These labels are $0,1$
+at order three and $1,2,3$ at order seven. The factor for this coordinate is
+\[
+\sum_{z\in\mathbb Z} X^{(2ki+pe+2pz)^2}Y^{z\bmod2},\qquad Y^2=1.
+\]
+Truncate at $X$-degree strictly less than $(9/5)(2p)^2$ and take
+the parity of the $Y$-degree to be $k\sum i n_i+\wt(c)/2+h\bmod2$.
+The coefficients give all admissible lift counts. A nonempty layer
+below $8/7$ excludes the type.
+
+For $18\le m\le24$ add $j=0$ in the second constraint and drop the
+third. For each of the $7\cdot4=28$ systems, integer multipliers
+\code{SMALL} give nonpositive coefficients on the left and a strictly
+positive right side in inequalities written with sign $\ge$.
+For $9\le m\le17$ use total block degree at most five or six and
+higher total-weight degrees through twelve. The multipliers \code{THREE}
+give the respective upward-rounded bounds
+\[
+0,\ 0,\ 730,\ 813,\ 472,\ 748,\ 844,\ 350,\ 947.
+\]
+These also exclude a code of size $1024$.
+The check computes Krawtchouk polynomials by recurrence, expands the
+spherical kernels in powers and substitutes every allowable distance.
+It uses the same generating function at order seven with the original
+sparse multipliers.
+
+\appsection{B.4}{Elements of order seven}
+
+Here $|G|=7168$ and $G$ is generated by $C$ and an element $g$ of
+order seven. If $g$ vanishes in coordinate $i$ on the torus, then
+$2e_i\in N^*$. Thus $P^{-\top}2e_i/\sqrt2\in L^*$ has squared
+length $2Q^{-1}[e_i]<5/2$, contrary to Lemma~\ref{lem:dual}.
+All coordinates are therefore nonzero.
+
+After sign changes the residues are $1/7,2/7,3/7$ with block lengths
+$n_1,n_2,n_3$. Doubling the generator and restoring signs cycles the
+block lengths. Taking the lexicographically first triple in each orbit
+leaves $109$ triples. Indeed, allowing empty blocks gives
+$\binom{26}{2}=325$ triples, of which only $(8,8,8)$ has orbit size
+one. All other orbits have size three.
+
+For $k=1,2,3$, block $i$ and bit $e$ put
+\[
+t=\left\lfloor(2ki+7e+7)/14\right\rfloor,\qquad r=|2ki+7e-14t|.
+\]
+The nearest absolute coordinate is $r/14$ with $1\le r\le6$.
+Let $b_r$ count these numerators and put $N_0=\sum r^2 b_r$.
+The parity correction is
+\[
+b=k\sum i n_i+\operatorname{wt}(c)/2+h+
+                           \sum_{\rm positions} t\bmod2.
+\]
+In fact, writing $g=r'/7+z$ with $r'=i$ in block $i$, we have
+$\sum z_j\equiv\sum i n_i\bmod2$ since $7g\in D$. This explains
+the first term. Replacing a numerator of magnitude $r$ by one of
+opposite sign and magnitude $14-r$ reverses parity and increases
+the layer $196q$ by $28(7-r)$. Thus a type is impossible if
+$N_0+28b(7-\max r)<196\cdot8/7$. Otherwise for $b=0$ use the
+nearest representative and all two-coordinate changes, and for
+$b=1$ all one-coordinate changes. Retain $q<9/5$ and apply \eqref{eq:B3}
+separately for each $k$.
+
+The routine \code{seven} uses three-block products of total degree
+$1$ through $a$ with $a=4$ or $5$, and total-weight tests of degrees
+$a+1$ through $12$. Include both sign versions and $(-1)^h$.
+The zero word excludes $29$ triples. For the other $80$ the sparse
+integer multipliers \code{CERT} are applied to every column. The
+largest upper bound is
+\[
+101701477/99686<1021<1024.
+\]
+This finishes the odd-order exclusions using the restricted counts.
+Sections~\ref{s:B.8} and~\ref{s:B.9} give alternative certificates
+and a full enumeration.
+
+\appsection{B.5}{Doubling an element of order four}
+
+Only $|G|=8192$ remains. We show that twice any element of order
+four corresponds to the all-ones word. The entry bounds \eqref{eq:12} imply
+\[
+H[x]\le\|x\|_1\sum t_i^+|x_i|.
+\tag{B4}\label{eq:B4}
+\]
+When mixed products between blocks have mean zero we can apply \eqref{eq:B4}
+to each block separately.
+
+Let $W$ be the support of the double, of size $k<24$.
+Add elements of $C$ to the original element so as to minimize the
+number $m$ of exterior half-integral coordinates. Denote those
+positions by $F$. On $W$ the nearest coordinates are $\pm1/4$.
+Let $C_W$ be the subcode supported on $W$, of dimension $a$. It
+contains $\one_W$. A parity-check matrix of the projection off $W$
+has rank $24-k-d+a$. Since $m$ is the least number of columns summing
+to the specified syndrome, those columns are independent and
+$m\le24-k-d+a$. The bounds are given in Table~\ref{tab:B2}.
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{6pt}
+\caption{Bounds for the two parameters in the order-four argument.}\label{tab:B2}
+\begin{tabular}{@{}l*{8}{r}@{}}
+\toprule
+$k$ & 8 & 10 & 12 & 14 & 16 & 18 & 20 & 22 \\
+\midrule
+Bound on $a$ & 1 & 1 & 1 & 1 & 5 & 5 & 7 & 9 \\
+Bound on $m$ & 7 & 5 & 3 & 1 & 3 & 1 & 1 & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For $k<16$ we have $a=1$, as a proper nonempty support and its
+complement in $W$ cannot both have size at least $8$.
+For the last four columns take, in order,
+\[
+(u,v)=(15,0),(153/7,0),(95,0),(231/4,1045/4).
+\]
+The sum of $f(t)=1+uK_2(k,t)/\binom{k}{2}+vK_4(k,t)/\binom{k}{4}$
+over $C_W$ is at least $2^a$. Direct substitution gives $f(t)\le0$
+at even $8\le t\le k-8$. Meanwhile $f(0)+f(k)=2(1+u+v)$ is less
+than $2^{a_*+1}$, where $a_*$ is the tabulated bound on $a$.
+
+For $k\ge16$ we also have $a\ge k-13$. This is immediate if $d\ge11$.
+If $d=10$, self-orthogonality makes the inner weight even, so the
+exterior projection has even weight and dimension at most $23-k$.
+Group positions of $W$ inducing the same linear functional on $C_W$.
+Set a largest group of size $b$ to zero and delete it. The Griesmer
+bound gives $k-b\ge g(a-1)$, whence $b\le4,3,3,3$ for $k=16,18,20,22$,
+respectively.
+
+\appsub{B.5.1}{No exterior half-integers}
+
+Average the nearest representative $x$ over $C_W$. Signs in each
+group flip together, and products between groups have mean zero.
+For $k\ge16$, \eqref{eq:B4} gives $\E Q[x]\le(k+.745b)/16$.
+For $k\le14$ use $\lambda_{\max}(Q)<1.75$ to obtain
+$\E Q[x]\le7k/64$. Denote the respective bound by $B_0$.
+
+If $x$ is admissible, $Q[x]\ge2$. Otherwise choose one coordinate
+of $W$ uniformly and change $\pm1/4$ to $\mp3/4$. All these lifts
+are admissible and their mean squared length in the $Q$ metric is
+\[
+1+\frac{\sum_W t_i}{k}+(1-8/k)Q[x]\ge2.
+\]
+Substitution gives $B_0<2$ and $1+.745/k+(1-8/k)B_0<2$.
+For $k=8$ the latter rules out inadmissibility outright.
+For $k>8$ it forces $Q[x]>B_0$ also in the inadmissible case.
+Thus every word gives $Q[x]>B_0$, contradicting the average.
+The largest value of the second bound is $70321/35200$, at
+$k=22,b=3$.
+
+\appsub{B.5.2}{One exterior half-integer}
+
+For $k\le14$ choose the admissible sign there. The squared length
+is at most $18/16<8/7$. For $k\ge16$ let $i$ denote the exterior
+position. Its sign is uniquely determined by the translation parity.
+When we add $C_W/2$ uniformly, the inner second-moment matrix has
+largest eigenvalue at most $b/16$. By \eqref{eq:B0} the sum of squared
+off-diagonal entries in row $i$ restricted to $W$ is at most $X/4$,
+where
+\[
+X=X_{22}(.185)=22(.185)^2+3(.185)(.745-.185)=1.06375.
+\]
+Only these $k$ entries are needed. Since $2|x_i|=1$, the mean absolute
+mixed contribution is at most
+\[
+\left(\mathbb E\left(\sum_{j\in W} H_{ij}x_j\right)^2\right)^{1/2}
+       \le\sqrt{bX}/8.
+\]
+No independence of the exterior sign is assumed. Apply \eqref{eq:B4} within
+the groups and use
+$b\sum_{j\in W}t_j^++4t_i\le .745b+.185(4-b)$ to obtain
+\[
+16\mathbb E Q[x]\le k+4+b(.745)+(4-b)(.185)+2\sqrt{bX}<32.
+\]
+The right side increases in both $k$ and $b$, so it suffices to
+test $(16,4)$ and $(22,3)$. At the tighter pair $(22,3)$ we have
+$32-22-4-3(.745)-.185=3.58$ and $3.58^2-12X=.0514>0$.
+Replacing $X$ by $X_{23}(.185)$ would lose this last inequality.
+
+\appsub{B.5.3}{At least two exterior half-integers}
+
+Fix the signs in $W$ and average uniformly over admissible signs
+on $F$. The mixed terms between the two blocks vanish.
+For $m\ge3$ the products of distinct exterior signs also have mean
+zero. For $m=2$ we retain the one pair. Hence
+\[
+\mathbb E Q[x]\le (k+4m)/16+(k/16)\sum_Wt_i^++c_m\sum_Ft_i^+,\qquad
+ c_2=1/2,\quad c_m=1/4\ (m\ge3).
+\]
+The inequality $\sum t_i^+<.745$ rules out the cases $k=8,m\le4$,
+$k=10,m\le3$ and $k=12,m\le2$ in this range. For $k=16$ and
+$m=2,3$ we have $a\ge2+m$, hence $b\le2,1$, respectively.
+Averaging also over $C_W$ replaces $k/16$ by $b/16$ and gives an
+upper bound below $2$ in both cases.
+
+\step{Two shortest exterior representatives}
+For the remaining cases extend the selected $m$ check columns to a
+basis of the syndrome space. Each column in their span must be zero
+or one of the selected columns, since otherwise one column could
+replace two or more. Two columns with the same image modulo this span
+differ by a vector of basis weight at most two, by the same minimality.
+The exterior projection code has minimum distance at least $8-k/2$,
+since complementing on $W$ makes the inner weight at most $k/2$.
+
+\begin{itemize}
+\item For $k=8$ and $m=6,7$ all other columns lie outside the selected
+span and the quotient has dimension at most one. Any two of them with
+the same quotient image differ in exactly two basis positions.
+This gives $16-m$ binary points in $m$ coordinates at pairwise
+Hamming distance two. A Euclidean equidistant set has size at most
+$m+1$, a contradiction. For $m=5$ the quotient has dimension at most
+two. Two of the other eleven columns have the same image. Exchanging
+them for the corresponding two selected columns gives two shortest
+exterior representatives differing in four positions.
+\item For $k=10,m=5$, every remaining column repeats a selected one,
+contrary to projected distance at least three. For $m=4$ the ten
+remaining columns have the same quotient image, and their basis
+distances are one or two. Some pair is at distance two, since three
+binary points cannot be pairwise at distance one. Again the two
+representatives differ in four positions.
+\item For $k=12,m=3$, every remaining column repeats a basis column.
+Replace one column to get two representatives differing in two positions.
+\end{itemize}
+
+Lift the difference of the exterior representatives to a codeword.
+For exterior difference weight $t$, the minimum weight and complementation
+give $8-t\le i\le k-8+t$ for the inner weight $i$, which is even.
+For $k=8,10,12$ the possibilities are $4$, either $4$ or $6$, and
+$6$, respectively. For each representative average over admissible
+exterior signs, then average the two results. On $W$ the cross terms
+between the flipped and unflipped coordinates cancel. The coefficient
+$k/16$ in the inner bound becomes $4/16,6/16,6/16$, respectively.
+The exterior coefficient remains $1/4$. The total is strictly below $2$
+since $\sum t_i^+<.745$.
+
+\appsub{B.5.4}{A sharper estimate from the dual weight distribution}
+
+When $k=20,22$ we have $a=k-13$. Let $t$ count words of weight $8$
+in $C_W$ and $B_j$ words of weight $j$ in its dual.
+Two coordinates induce identical functionals exactly when the pair
+belongs to the dual. Thus $\binom b2\le B_2$. Character summation gives
+\[
+2^a B_j=\sum_{c\in C_W}K_j(k,\operatorname{wt}(c)).
+\]
+Complementation preserves the code since $\one_W\in C_W$.
+For $k=20$ the counts at weights $8,10,12$ are $t,126-2t,t$.
+For $k=22$ the counts at $8,10,12,14$ are $t,255-t,255-t,t$.
+Including the zero and all-ones words gives
+\[
+\begin{array}{c|ccc}
+ k&B_2&\text{extra bound}&\text{conclusion}\\ \hline
+ 20&(t-55)/8&t\le63&B_2\le1\\
+ 22&(t-129)/16&512B_4=32480-224t\ge0&B_2\le1
+ \end{array}
+\]
+Thus $b\le2$ in both cases. The largest upper bound in \S\ref{s:B.5.1}
+decreases to $3149/1600$. For \S\ref{s:B.5.2} we can now use symmetry to get
+$\sum_{j\in W}H_{ij}^2\le\|H\|_F^2/2<9/32$, in place of \eqref{eq:B0}. Then
+\[
+16\,\mathbb E Q[x]\le k+4+.745b+.185(4-b)+3\sqrt{b/2}
+                   \le30.86<32.
+\]
+Only $(16,4),(18,3),(22,2)$ need be checked.
+
+These expectations use admissible lifts. For $m=1$ the inner signs
+determine the only admissible outer sign. For $m\ge2$ there are
+$2^{m-1}$ choices at fixed inner signs. Flipping any two signs preserves
+the required parity, proving that individual means vanish, as do the
+pairwise means for $m\ge3$. With $m=2$ the product can be fixed at
+either sign.
+
+\begin{example}[A nonzero mixed moment]\label{ex:correlation}
+Take the code $C_*$ of Appendix~\ref{s:D}, any word $W$ of weight $16$, $\ell\in W$
+and $i\notin W$. Define
+\[
+\begin{aligned}
+ \Gamma_0&=\{c/2+z:c\in C_*,\ z\in\zz^{24},\
+                   \textstyle\sum z_t\equiv c_\ell\pmod2\},\\
+ N_0&=\Gamma_0+\zz g,\qquad g=\one_W/4+e_i/2.
+\end{aligned}
+\]
+Self-orthogonality ensures that carries preserve the required parity,
+so $\Gamma_0$ is a lattice. We have $2g\in\Gamma_0$ and $g$ has
+quarter coordinates on $W$. Hence $[N_0:D]=8192$ and
+$N_0\cap\zz^{24}=D$. The minimum squared length in $\Gamma_0$ is at
+least $2$. Orthogonality to $\one+\one_W$ over $\ff_2$ makes the exterior
+projection even, leaving at least one half-integer in $g+\Gamma_0$.
+The minimum squared length there is $20/16$, attained by $g$.
+
+For the $32$ words supported on $W$ (the projection onto the complementary
+octad has dimension seven by \S\ref{s:D.2}), choose nearest admissible lifts.
+The coordinate at $\ell$ is $(-1)^{c_\ell}/4$. Subtracting $c$ in
+$g+c/2$ gives the nearest inner signs and uses a translation of even
+sum. The exterior coordinate at $i$ must be $(-1)^{c_\ell}/2$.
+Both means are zero, yet the mean product is $1/8$. The example
+satisfies the order and ordinary length bounds. At $Q=I$ it violates
+$Q[g]\ge2$, so it only refutes an independence argument based on
+the first two conditions alone.
+\end{example}
+
+The program \program{audit_dyadic} verifies the bounds on $a,b$ from
+full local weight distributions. For the six residual cases of \S\ref{s:B.5.3}
+it also enumerates, within each nonzero quotient image, largest sets at
+pairwise distances between $8-k/2-2$ and $2$. Translate one point to
+zero and add strings of the required weight, checking every previous
+string. At $k=10,m=4$ a nonzero quotient image accommodates at most
+five points, and the quotient has dimension at most one, so the
+remaining ten columns cannot occur.
+
+\appsection{B.6}{The nearest lifts of elements of order four}
+
+Every coordinate of an element of order four now has odd numerator
+over four. Suppose some nearest representative is admissible and
+choose signs to make it $\one/4$. Let $A$ consist of the $c\in C$ for
+which $x_c=((-1)^{c_i}/4)_i$ is admissible. Its indicator over $\ff_2$
+has degree at most two, since the polarization of $e(c)$ is bilinear
+and sign changes add only affine terms. Since $0\in A$, we have
+$|A|\ge |C|/4$. Indeed, for a nonconstant indicator take a nonzero
+first difference. This affine function is nonzero on at least half
+the code. Pair these points along the difference direction.
+
+In a length-$24$ code of minimum weight at least eight and dimension
+at least ten, the groups of repeated coordinates of sizes $b_i\ge2$
+satisfy $\sum(b_i-1)\le3$. Four such groups, set to zero and deleted,
+would leave length at most $16$ and dimension at least six, contradicting
+$g(6)=17$. For fewer than four groups delete all of them and apply
+the same bound. In dimension at least nine, using five groups as
+the cutoff gives $\sum(b_i-1)\le4$.
+
+Write $\chi_i(c)=(-1)^{c_i}$. There are at most six unordered
+pairs of equal coordinate characters by the first bound. For a
+nontrivial $\chi$, at most six pairs have $\chi_i\chi_j=\chi$ as well.
+Restrict to $\ker\chi$, of dimension at least nine. Each newly
+equal group combines at most two old functionals. A group of
+size $v\le5$ contributes at most $\lfloor v^2/4\rfloor\le3(v-1)/2$
+pairs. Sum using $\sum(v-1)\le4$.
+
+For the uniform measure on $A$, Parseval gives
+\[
+\sum_{\chi\ne1}\big(\mathbb E_A\chi\big)^2=|C|/|A|-1\le3.
+\]
+Consequently $\sum_{i\ne j}(\E_A\chi_i\chi_j)^2\le2(6+6\cdot3)=48$.
+But admissibility requires $H[x_c]\ge1/2$. The Frobenius bound gives
+\[
+8\le16\mathbb E_A H[x_c]\le T+0.75\sqrt{48}<8,
+\]
+a contradiction.
+
+If an element of order four exists, $C$ must also be self-orthogonal.
+Orient its nearest representative as $\one/4$. This representative
+and the nearest one after adding a word $c$ are both inadmissible.
+The same odd-sum integer translation makes both admissible.
+Their difference gives $-c/2\in N$, so $e(c)=0$ for every word in
+these coordinates. Polarization proves the assertion.
+
+\appsection{B.7}{Excluding elements of order eight}
+
+Suppose $g$ has order eight. By \S\ref{s:B.5} and \S\ref{s:B.6}, $4g$ corresponds to
+the all-ones word. Choose signs so that the nearest representatives
+of $g+C/2$ on the coordinate torus have the form
+\[
+x_A=\mathbf1/8-\mathbf1_A/2,\qquad A\in A_0+C.
+\]
+In this section write $j=|A|$. We have $2x_A\in N$, since twice
+any integer translation lies in $D$. If $j$ were even, an even-sum
+translation would give $\one/4\in N$, contrary to \S\ref{s:B.6}. Thus $j$ is
+odd and complementation preserves this coset.
+
+\step{Small supports}
+For $j\le5$, an admissible $x_A$ would have $q(x_A)=(3+j)/8\le1$.
+If it is inadmissible choose $i\in A$ uniformly and add $e_i$.
+The squared length increases by $1/4$. The mean and covariance are
+\[
+b_A=\mathbf1/8-a\mathbf1_A,\qquad a=1/2-1/j,\qquad
+ V_A=\operatorname{diag}(\mathbf1_A)/j-\mathbf1_A\mathbf1_A^\top/j^2.
+\]
+Using $\E H[x_A+e_i]=H[b_A]+\tr(HV_A)$ and
+$\tr(HV_A)\le(.745+.51)/j$, we obtain
+\[
+\mathbb E Q[x_A+e_i]\le (3+j)/8+1/4+H[b_A]+1.255/j.
+\tag{B5}\label{eq:B5}
+\]
+The ordinary length excludes $j=1$. At $j=3,5$ the upper bound
+$H[b_A]\le.75 q(b_A)$ makes the right side strictly less than $2$.
+By complementation only $j=7,9,11,13,15,17$ remain.
+
+\step{Moments of the affine code}
+Set $K=2^{d-10}$, let $B_i$ count weight-$i$ words of $C^\perp$
+and put
+\[
+h_i=\sum_{\substack{z\in C^\perp\\\operatorname{wt}z=i}}(-1)^{z\cdot A_0}.
+\]
+For uniform $A\in A_0+C$, expanding powers of the sum of signs gives
+\[
+\mathbb E(24-2|A|)^2=24+2h_2,\qquad
+ \mathbb E(24-2|A|)^4=1680+272h_2+24h_4.
+\]
+On $C$ replace $h_i$ by $B_i$. Apart from zero and the all-ones word,
+the possible weights are $8,10,12,14,16$. If $x,y$ count weights
+$8,10$ respectively, the moments give
+\[
+4x+y=(768+64B_2)K-36,\qquad
+ 16x+y=(3360+544B_2+48B_4)K-1296.
+\]
+Eliminating $x$ with $K\ge1$ and $y\ge0$ yields $B_4\le18-6B_2$,
+hence $B_2\le3$. Let $u,v$ count weights seven and nine in the affine
+code. Then $512K-u-v$ words have weight eleven. Solving the two
+moment equations gives
+\[
+u=K(72+16h_2+2h_4)\ge K(72-16B_2-2B_4)\ge24.
+\]
+
+One can also check this directly. Write $S=24-2\wt$. On $C$,
+$S^4-64S^2\le0$ except at zero and the all-ones word. Thus
+\[
+144+144B_2+24B_4\le \frac{2(24^4-64\cdot24^2)}{1024K}=\frac{576}{K}.
+\]
+On the affine code, $(S^2-4)(S^2-36)$ is nonzero only at weights
+seven and seventeen, where it equals $6144$. Each weight occurs
+$u$ times. Hence $12u/K=864+192h_2+24h_4$, again giving $u\ge24$.
+
+\step{Averaging admissible representatives}
+Either at least two of the weight-seven $x_A$ are admissible or at
+least four are inadmissible. In the first case take two and use
+$b_A=x_A$ with $a=1/2$. In the second take four and use \eqref{eq:B5} with
+$a=5/14$. Two different supports intersect in $i\le3$ positions, so
+\[
+\langle b_A,b_{A'}\rangle=3/8-14a/8+a^2i.
+\]
+If $J$ is the mean of $b_A b_A^\top$, then $\|J\|_F^2$ is the mean
+squared inner product over all ordered pairs including the diagonal.
+In the first case $q(b_A)=5/4$ and the absolute off-diagonal inner
+products are at most $1/2$. This gives
+\[
+3/4\le\mathbb E H[b_A]\le.75\sqrt{(25/16+1/4)/2}<3/4.
+\]
+In the second case $q(b_A)=9/14$ and the absolute off-diagonal inner
+products are at most $1/4$. Equation \eqref{eq:B5} now gives
+\[
+1/2\le\mathbb E H[b_A]+1.255/7
+ \le.75\sqrt{81/(4\cdot196)+3/64}+1.255/7<1/2.
+\]
+
+Thus there is no element of order eight or of higher $2$-power order.
+The only orders left are $1,2,4$. Nonzero lifts of the first two have
+squared length at least $2$. For order four every nearest coordinate
+is $\pm1/4$ and the nearest representative is inadmissible.
+An admissible lift therefore has squared length at least
+$24/16+1/2=2$. This proves \eqref{eq:B1} and Theorem~\ref{th:finite}.
+\hfill$\square$
+
+\appsection{B.8}{Alternative certificates for odd orders}
+
+The program \program{review_groups} constructs the layers, spherical
+kernels and code polynomials without loading tables from either previous
+verifier. Since $A-I/24$ is trace-free we can replace $H$ by
+$H-TI/24$ in \S\ref{s:B.2.1}. Equation \eqref{eq:18} gives
+\[
+\operatorname{tr}(A^2)\ge\frac1{24}+\frac{(2/l-1-.735/24)^2}{.546}.
+\]
+The numerator before squaring is positive for $l<9/5$.
+Write $s=(2p)^2l$ for the layer number. It is even, and the two primes
+give $77$ candidate layer numbers with $8/7\le l<9/5$. An explicit
+formula for $P_j(t)$ is obtained by dividing the following polynomial
+by its value at $1$.
+\[
+\sum_{r=0}^{\lfloor j/2\rfloor}a_r t^{j-2r},\qquad
+ a_0=1,\quad
+ a_r=-a_{r-1}\frac{(j-2r+1)(j-2r+2)}{2r(22+2j-2r)}.
+\]
+Replace $t^{j-2r}$ by $\langle x,y\rangle^{j-2r}q(y)^r$ for $q(x)=1$.
+Successive terms cancel under the Laplacian in $y$, giving the kernel
+of \S\ref{s:B.2} after normalization. Nonnegative rational combinations as in
+\S\ref{s:B.2.1} are checked on every possible integral distance. Only some
+equalities need to be solved to find a certificate, since its
+optimality is immaterial.
+
+Group identical coordinate factors in \S\ref{s:B.3.1} and put
+$c=\lfloor(36p^2-1)/5\rfloor$. For a numerator $r+2pz$ include
+every integer $z$ for which $|r+2pz|\le\lfloor\sqrt c\rfloor$.
+Use the multinomial theorem and extract coefficients by the squared
+sum and the parity of the total translation. A type may be discarded
+if even one word of that type together with the zero word exceeds
+a capacity. Every such comparison uses a single $k$.
+
+Each column represents a feasible nonzero type. Write the rows with
+sign $\le$ and combine them with the positive integer multipliers in
+\code{PRICES} and \code{SHORT}.
+\begin{itemize}
+\item Tags $0,1$ indicate the code rows of \S\ref{s:B.2.2}. The tag is the
+exponent of $(-1)^h$. A tuple specifies block degrees and a single
+integer specifies total degree.
+\item Tag $4$ gives the capacity at $(k,s)$, with the zero-word
+contribution subtracted from the right side.
+\item Tag $5$ is conditional on a shortened code of size
+$B=2^{m-14}$ and effective length $s_0$. The nonzero words have
+total weight $Bs_0/2$, so use the coefficients $2(B-1)w-Bs_0$
+with zero right side. Either sign of this equality is permitted.
+\end{itemize}
+
+Let $r$ be the smallest combined column coefficient and $b$ the
+combined right side. If $r>0$ we get a size bound $1+b/r$.
+\emph{When tag $5$ occurs, the conclusion is the necessary condition
+$B\le1+b/r$ at the assumed size $B$.} Its right side can itself depend
+on $B$. Sections~\ref{s:B.9.5} and~\ref{s:B.9.6} give an unconditional
+alternative and show why the distinction matters.
+
+None of the full-code checks needs tag $1$. For order seven the zero
+word eliminates $29$ of the $109$ triples. Of the other $80$, the
+largest rational bound occurs at $(2,8,14)$ and equals
+\[
+492644529/499921<986<1024.
+\]
+For order three the zero word eliminates $m\le10$. The upper bounds
+for $11\le m\le17$, rounded up, are $673,789,458,680,844,350,919$.
+For larger supports Table~\ref{tab:B3} gives the right sides of the conditional
+inequalities, rounded up, for $s_0=m-3,\ldots,m$.
+Each is below the required $B$.
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{6pt}
+\caption{Conditional bounds for shortened codes of prescribed size $B$.}\label{tab:B3}
+\begin{tabular}{@{}crrrrr@{}}
+\toprule
+$m$ & $m-3$ & $m-2$ & $m-1$ & $m$ & Required $B$ \\
+\midrule
+18 & 9 & 9 & 6 & 4 & 16 \\
+19 & 19 & 23 & 23 & 21 & 32 \\
+20 & 34 & 49 & 44 & 37 & 64 \\
+21 & 78 & 124 & 124 & 85 & 128 \\
+22 & 139 & 201 & 240 & 245 & 256 \\
+23 & 275 & 437 & 438 & 492 & 512 \\
+24 & 533 & 833 & 932 & 955 & 1024 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The same program reconstructs the bounds in \S\ref{s:B.5} from $k,d,a,m$,
+checks that exactly the six stated pairs $(k,m)$ remain for the
+parity-check argument and verifies the numerical conditions of
+\S\ref{s:B.6} and \S\ref{s:B.7}.
+
+\appsub{B.8.1}{The largest bound at order seven}
+
+Take $(n_1,n_2,n_3)=(2,8,14)$. With $0\le x_i\le n_i$, even weight
+at least eight and $h=0,1$, there are $332$ nonzero types.
+The zero word has a single lift in the truncation, at $(k,s)=(3,328)$.
+Multiplying the coordinate factors of \S\ref{s:B.3.1} excludes $115$ types
+with an admissible lift at $s<224$. A further $23$ exceed a capacity
+when combined with the zero word.
+
+For the remaining $194$ columns combine $20$ capacity rows and $21$
+code rows. The uniquely minimizing column is $x=(2,6,10)$, $h=0$.
+Its only contributions are four lifts at $(1,318)$ and two at
+$(1,346)$. The second multiplier is zero. The first gives
+$4\cdot240158=960632$, and the code rows contribute $39210$. Thus
+\[
+ r=999842,\qquad b=510037802+474251414=984289216,\qquad
+ 1023r-b=38549150>0.
+\]
+The routine \code{example7} recomputes the columns coordinate by
+coordinate and checks both the integer comparison and the rational
+bound.
+
+\appsection{B.9}{Exhaustive counts of admissible lifts}
+
+Fix a word of type $(x,h)$ and a multiple $k$ of the generator.
+Let $r'_i$ be the required residue in \eqref{eq:B0a} and $s=(2p)^2q(v)$.
+Since we use exactly the layers with $q(v)<9/5$, the integer
+cutoff $C_p=\lfloor(36p^2-1)/5\rfloor$ is $64$ for $p=3$ and $352$
+for $p=7$. Define
+\[
+\begin{gathered}
+ \mathcal T_i=\{a\in\zz: |a|\le\lfloor\sqrt{C_p}\rfloor,\
+                         a\equiv r'_i\pmod{2p}\},\\
+ P(z)=\prod_i\sum_{a\in\mathcal T_i}z^{a^2},\qquad
+ U(z)=\prod_i\sum_{a\in\mathcal T_i}\mathrm i^a z^{a^2}.
+\end{gathered}
+\]
+The weight is even, so $\sum a_i$ is even and every product contributing
+to $U$ is real. By \eqref{eq:B0a} the exact number of admissible lifts at $s$ is
+\[
+[z^s]\,\frac{P(z)+(-1)^hU(z)}{2}.
+\tag{B6}\label{eq:B6}
+\]
+Each coordinate retains its signed integer value, including ties in
+absolute value. A lift gives exactly one such sequence. Conversely
+the coefficient projection tests exactly the second congruence in
+\eqref{eq:B0a}. This proves both completeness and absence of duplication.
+Since $x_i$ already describes the block weight of a given word, no
+binomial factor for choosing its support is to be included.
+
+The program \program{audit_lifts} uses only integer or rational
+multipliers as certificate input. Each $\mathcal T_i$ has at most
+three entries. The coefficients of $P\pm U$ lie in $[0,2\cdot3^{24}]$.
+After extracting the minimum power from each factor, the remaining
+exponents are multiples of $4p$. Evaluate at $z^{4p}=2^{44}$ and
+recover the coefficients as digits. The bound $2\cdot3^{24}<2^{44}$
+precludes carries. For $m$ retained digits the signed intermediate
+product for $U$ is computed modulo $2^{44m}$. Extract digits only
+after forming the nonnegative combinations, then divide by two.
+
+\appsub{B.9.1}{Checking all layer capacities and columns}
+
+Use the improved second-moment bound $b_l$ from \S\ref{s:B.8}.
+For nonnegative multipliers from \code{layer_prices.json} put
+\[
+f(t)=\alpha_0(t^2-b_l)+\sum_{j=1}^8\alpha_jP_j(t).
+\]
+The sum of this kernel over all ordered pairs on any nonempty layer
+is nonnegative by the second moment and spherical positivity.
+The program computes $P_j(t)$ as the coefficient of $z^j$ in
+$(1-2tz+z^2)^{-11}$ divided by $\binom{21+j}{j}$. Differentiating
+the generating function gives the recurrence in \S\ref{s:B.2.1}.
+Every integral $s_0$ allowed by \eqref{eq:B2} is checked to satisfy
+$f(1-s_0/(2l))\le-1$. Thus
+$0\le n_l f(1)-n_l(n_l-1)$ and $n_l\le\lfloor1+f(1)\rfloor$.
+The $77$ layers give $247$ off-diagonal values. Empty layers
+respect the capacities as well.
+
+Reconstruct the columns by \eqref{eq:B6}, counting each $k$ separately.
+Of the $109$ order-seven triples and $45$ order-three problems,
+$39$ are ruled out by the zero word. The remaining $115$ give
+$30824$ nonzero types. Of these, $8670$ admit a lift that is too short
+and $2353$ exceed a capacity with the zero word. Apply the multipliers
+to all $19801$ retained columns. A column with no lift below the cutoff
+still retains its code-polynomial entries. For shortened codes use
+the weight equality only at the assumed size $B$ and check
+$(B-1)r>b$ directly. The results agree with \S\ref{s:B.8}.
+
+\appsub{B.9.2}{What changes if some lifts are omitted?}
+
+Replacing $M$ by a count $0\le\widetilde M\le M$ in \eqref{eq:B3} decreases
+the left side and increases the right side after subtraction of the
+zero-word contribution. This can only weaken the necessary condition.
+A failed search for short lifts cannot establish that a type occurs.
+It must remain until some necessary condition excludes it.
+
+\begin{example}
+For $p=3$, block lengths $(2,22)$, $x=(0,22)$ and $h=0$, there are
+$22$ lifts at layer $46$. The restricted calculation omits four lifts
+at layer $58$. They have numerator $\pm6$ in one of the two exterior
+zero positions and numerator $-1$ in all $22$ inner positions.
+\end{example}
+
+\begin{example}
+For $p=7$, block lengths $(2,8,14)$, $x=(0,1,11)$ and $h=k=1$,
+the nearest numerators, with multiplicities in brackets, are
+$2^{[2]},4^{[7]},-3,6^{[3]},(-1)^{[11]}$.
+Their squared sum is $248$ and their sum is $36$. We must add
+multiples of $14$ whose multipliers have odd sum to attain residue
+$2$ modulo four. Replacing a $6$ by $-8$ gives three lifts at $276$.
+Replacing a $4$ by $-10$ gives seven at $332$. Replacing all three
+sixes by $-8$ gives an eighth lift at $332$.
+\end{example}
+
+The program \program{audit_compare} treats all $24$ support sizes at
+order three and all $325$ ordered triples at order seven, checking
+$k$ against $p-k$ for each even-weight block vector.
+For Table~\ref{tab:B4} use $h=0$ at the zero word, both signs for nonzero even
+weights at least eight, and $1\le k\le(p-1)/2$. Each input specifies
+block lengths, block weights, sign and multiple.
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{6pt}
+\caption{Comparison with the restricted lift counts.}\label{tab:B4}
+\begin{tabular}{@{}crrrrr@{}}
+\toprule
+$p$ & Inputs & Too short & Compared & Undercounts & Overcounts \\
+\midrule
+3 & 2280 & 244 & 2036 & 3 & 0 \\
+7 & 292917 & 28854 & 264063 & 8814 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+The other two full-count methods agree with \eqref{eq:B6} wherever they return
+complete counts. All three earlier programs agree on the test for
+a lift that is too short.
+
+\appsub{B.9.3}{Changing the generator at order seven}
+
+Replace $g$ by $2g$ and negate the original second and third blocks.
+Both lengths and weights are permuted into the order $3,1,2$.
+Negating a half-integral coordinate reverses $e(c)$ once, hence
+\[
+h'=h+x_2+x_3 \pmod2.
+\]
+The new $k$ corresponds to the old $2k$ modulo seven, up to a further
+negation. The transformed functional is still linear.
+One may choose a cyclic representative for the lengths and then
+include every possible $h$. When transporting an individual column
+one must transform $h$ as well.
+
+For example, $((2,8,14),(1,0,7),0)$ has one lift at $(k,s)=(3,244)$.
+After the change, $((14,2,8),(7,1,0),1)$ has one lift at $(2,244)$.
+Retaining $h=0$ would give one at $(2,272)$ and seven at $(2,328)$.
+Over the zero word and even weights at least eight, holding $h$ fixed
+changes the paired counts for $35368$ combinations of lengths, weights
+and multiples. The calculation of \S\ref{s:B.4} only selects representatives
+for the lengths.
+
+\appsub{B.9.4}{A second full count with three terms per coordinate}
+
+In each congruence class of \eqref{eq:B0a} take the unique integer
+$-p<b_i\le p$. As $C_p<9p^2$, the only numerators needed are
+\[
+b_i,\quad b_i+2p,\quad b_i-2p.
+\]
+All others have magnitude at least $3p$. The last two choices increase
+the squared sum by $4p(p+b_i)$ and $4p(p-b_i)$. Let $s_b=\sum b_i^2$.
+In the ring with $Y^2=1$ form
+\[
+\prod_i\left(1+Y(X^{p+b_i}+X^{p-b_i})\right).
+\tag{B7}\label{eq:B7}
+\]
+The coefficient of $X^dY^e$ gives all admissible lifts at
+$s=s_b+4pd$, for $e\equiv h-(\sum b_i)/2\bmod2$. The even weight
+ensures $\sum b_i$ is even. At $b_i=p$ two nearest values occur with
+constant terms $1$ and $Y$. At $b_i=0$ the two equal-length changes
+are distinct vectors and give $2YX^p$. Both multiplicities must
+be retained.
+
+The program \program{audit_unreduced} needs at most degree $12$ in $X$.
+The comparison in \program{audit_compare} gives agreement of \eqref{eq:B6} and
+\eqref{eq:B7} at both parities for $2912$ inputs at order three and $356538$
+at order seven, covering all nonzero multiples and even block weights.
+This includes small even weights and both signs at zero, a larger
+test than Table~\ref{tab:B4}.
+
+At order seven assemble \eqref{eq:B3} directly for all $325$ ordered triples.
+Permute the multipliers of \S\ref{s:B.8} according to the blocks and multiples,
+using the resulting integers only as candidate multipliers.
+Recompute and test every coefficient on the original triple.
+None of the code rows used here includes $(-1)^h$, and both $h$
+values are treated separately. Thus the test does not require equality
+of individual columns under rotation. The zero word rules out $87$
+triples. In the other $238$, there are $25110$ columns with a short
+lift, $6639$ exceeding capacity, and $55653$ checked by direct
+substitution. The maximum remains $492644529/499921$, attained at
+the three cyclic permutations of $(2,8,14)$.
+
+\appsub{B.9.5}{Shortened codes without a prescribed size}
+
+At order three, $m\le10$ is eliminated by the zero word.
+For $11\le m\le17$ only $K_j(24-m,i)$ on the exterior weight
+and \eqref{eq:B3} are needed. The upward-rounded bounds from
+\program{audit_unreduced} are
+\[
+672,\ 789,\ 457,\ 698,\ 384,\ 350,\ 924.
+\]
+For $m=15,16$ there is also a direct check. The exterior projection
+has length below ten and must have a nonzero kernel. Yet for $i=0$,
+every even $8\le u\le m$ and either $h$, \eqref{eq:B7} gives a short lift or
+exceeds a capacity, excluding any such kernel word.
+
+For $18\le m\le24$ take the subcode of \S\ref{s:B.3} of effective length $s_0$.
+Include the zero word and use the size-independent identity
+\[
+\sum_{\text{all words}}(2w-s_0)=0.
+\tag{B8}\label{eq:B8}
+\]
+Each effective coordinate is one on exactly half the subcode.
+The other rows are \eqref{eq:B3} and
+\[
+-\sum_{\text{all words}}(-1)^{u h+v w/2}K_j(s_0,w)\le0,
+           \qquad u,v\in\{0,1\}.
+\]
+Here $w/2$ modulo two is linear by self-orthogonality. The tag
+$u+2v$ specifies the character row, tag $4$ a capacity and tag $5$
+a specified sign of \eqref{eq:B8}. Combine with positive integer multipliers
+before moving the zero word to the right. If the minimum coefficient
+is $r\ge0$ and the right side $b$ is negative, the system is
+infeasible. For $b\ge0$ verify $r>0$ and use $1+b/r$.
+The \code{SMALL} array contains the $35$ nontrivial order-three
+certificates, with largest multiplier $3584$.
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{6pt}
+\caption{Bounds for shortened codes without fixing their size.}\label{tab:B5}
+\begin{tabular}{@{}crrrrr@{}}
+\toprule
+$m$ & $s_0=m-3$ & $m-2$ & $m-1$ & $m$ & Required size \\
+\midrule
+18 & 10 & 0 & 0 & 0 & 16 \\
+19 & 20 & 23 & 23 & 20 & 32 \\
+20 & 39 & 49 & 43 & 35 & 64 \\
+21 & 82 & 96 & 124 & 83 & 128 \\
+22 & 146 & 216 & 148 & 244 & 256 \\
+23 & 336 & 438 & 438 & 492 & 512 \\
+24 & 576 & 839 & 890 & 1003 & 1024 \\
+\bottomrule
+\end{tabular}
+\end{table}
+In Table~\ref{tab:B5} entries are rounded up. A zero means the nonnegative left
+side already exceeds the right side. In all $28$ comparisons the
+required size enters only at the end.
+
+\appsub{B.9.6}{The scope of the conditional weight identity}
+
+In \S\ref{s:B.8} the tag-$5$ row sums to zero over nonzero words only at
+size $B$. With total mass $X$ including a unit mass at the zero word,
+\eqref{eq:B8} gives
+\[
+\sum_{\text{nonzero words}}\big(2(B-1)w-Bs_0\big)=s_0(B-X).
+\tag{B9}\label{eq:B9}
+\]
+This suffices for a contradiction under $X=B$. The following fractional
+solution shows why it cannot serve as an equality in a relaxation
+where $X$ varies.
+
+Take $m=18$ and $s_0=15$. After \eqref{eq:B7} and the capacity tests the four
+nonzero types in Table~\ref{tab:B6} remain. The zero word has no lift in the
+truncation. Parentheses indicate multiplicity per word.
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{6pt}
+\caption{A feasible fractional distribution for $m=18$ and $s_0=15$.}\label{tab:B6}
+\begin{tabular}{@{}ccrr@{}}
+\toprule
+$(w,h)$ & Layer (multiplicity) & Capacity & Mass \\
+\midrule
+$(8,0)$ & $48\ (1)$ & 3 & 3 \\
+$(8,1)$ & $60\ (10)$ & 717 & 4 \\
+$(10,0)$ & $54\ (8)$ & 9 & $4/5$ \\
+$(10,1)$ & $42\ (1)$ & 1 & $4/5$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+Here $X=48/5$ and the weight sum is $72$, as required by \eqref{eq:B8}.
+All four signed Krawtchouk sums are nonnegative for $0\le j\le15$
+by substitution. Every layer respects its capacity.
+For this system \S\ref{s:B.8} has $B=16,r=9980,b=70000$. At $X=B$ it gives
+the contradiction $16\le1+70000/9980<9$. Yet $48/5>9$, and \eqref{eq:B9}
+has value $96$ on the fractional solution. This example concerns
+the linear relaxation alone.
+
+In fact the relaxation has optimum $48/5$. Denote the multiplicity
+in layer $48$ by $M_{48}$ and sum the expression
+\[
+8M_{48}-2(-1)^h-2(-1)^{h+w/2}+(2w-15)
+\]
+over all words with their masses. The total is at most $8\cdot3=24$
+by the capacity, character inequalities and \eqref{eq:B8}. The zero word gives
+$-19$ and all four other types give $5$. Thus $5(X-1)\le43$,
+so $X\le48/5$, with equality in Table~\ref{tab:B6}. This excludes size $16$
+without the conditional row.

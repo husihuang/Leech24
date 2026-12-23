@@ -1,0 +1,150 @@
+\running{Lattice packing and covering in dimension 24}
+\section{Parity classes and dual vectors}\label{s:1}
+
+Throughout \S\S\ref{s:1}--\ref{s:7}, assume $r(L)=1$ and $R(L)\le\sqrt2$.
+We use the notation
+\[
+ q(x)=\|x\|^2,\quad A[x]=x^\top Ax,\quad
+ \rho=\covol(L)^{-1},\quad M=L/\sqrt2,\quad
+ L^*=\{y:\langle y,L\rangle\subseteq\zz\}.
+\]
+Thus $M$ has minimum squared length $2$ and covering radius at most $1$.
+The coordinate model for $\Lambda$ is given in \eqref{eq:D2}. All terminating
+decimals in inequalities and certificates denote exact rational numbers.
+
+\subsection{What happens at squared length eight}\label{s:1.1}
+
+A \emph{line} in a count of lattice vectors is a pair $\{v,-v\}$.
+Only opposite representatives are identified. We call an element
+of $L/2L$ a parity class.
+
+\begin{lemma}\label{lem:parity}
+Each nonzero parity class contains either a unique line of squared
+length $q<8$, with all other lines of squared length at least $16-q$,
+or exactly $24$ mutually orthogonal lines of squared length $8$
+and no shorter line.
+\end{lemma}
+\begin{proof}
+Subtract twice a nearest lattice point to $v/2$ from $v$. This gives a
+representative of squared length at most $8$. For distinct lines
+represented by $v,w$ in the same class, both $(v\pm w)/2$ are nonzero
+lattice vectors. Hence
+\[
+q(v)+q(w)\ge16.
+\]
+Equality forces both half-sums to have squared length $4$, so $v$ and
+$w$ are orthogonal. If $q(v)=8$, the nearest points to $v/2$ lie at
+distance $\sqrt2$. Relative to $v/2$ they are precisely half the
+vectors of squared length $8$ in the class. They span the ambient
+space, since a small displacement perpendicular to their span would
+increase the distance to the lattice. Local finiteness justifies
+this perturbation. Orthogonality now gives exactly $24$ lines.
+\end{proof}
+
+More generally, a point at distance $R(L)$ from $L$ has at least $25$
+nearest points. If these points lay in an affine hyperplane, moving
+a little farther from it would increase every active distance.
+
+Define the weight
+\[
+I(q)=\begin{cases}1&q<8,\\1/24&q=8,\\0&q>8.\end{cases}
+\]
+Each nonzero class contributes $2$ to the sum of $I$. Every nonzero
+vector in $2L$ has squared length at least $16$. Thus, for
+$2L\subseteq E\subseteq L$ with $[L:E]=2^j$,
+\[
+\sum_{v\in E\setminus\{0\}} I(q(v))=C_j=2(2^{24-j}-1).
+\tag{1}\label{eq:1}
+\]
+
+The same factor $1/24$ arises in the edge count in Appendix~\ref{s:A}. If $0,v$
+belong to a common full-dimensional Delaunay cell and $q(v)=8$, the
+center of its empty sphere must be $v/2$. The cell is the cross-polytope
+on the $24$ diameters of this class. Their midpoints differ by lattice
+vectors, so the class determines one translation orbit of cells.
+Order the vertices lexicographically and use the pulling triangulation.
+Coning from the first vertex to the facets opposite it selects the
+diameter through that vertex. No two diameters can occur together,
+since their interiors intersect. Consequently each cell contributes
+one of its $24$ diameters to the triangulation.
+
+\subsection{A lower bound for the dual minimum}\label{s:1.2}
+
+\begin{lemma}\label{lem:dual}
+Every $0\ne y\in L^*$ satisfies $q(y)>2.56$.
+\end{lemma}
+\begin{proof}
+Suppose that $y$ is primitive with $r_0=q(y)\le2.56$.
+Write $h(x)=\langle y,x\rangle$. Let $x_i$ be the nearest lattice
+points to $p$. The vectors $x_i-p$ have squared lengths at most $2$
+and pairwise nonpositive inner products. On the side $h(x_i)>h(p)$,
+put $b_i=h(x_i)-h(p)$. Then
+\[
+\left(\sum_i b_i^2\right)^2\le r_0 q\left(\sum_i b_i(x_i-p)\right)
+ \le 2r_0\sum_i b_i^2.
+\]
+The other side has the same bound. The sum of squared height
+differences is at most $2r_0$ on either side and $4r_0$ in total.
+An odd-height class cannot contain a line of squared length $8$.
+At its midpoint each of the $48$ nearest points would have absolute
+height difference at least $1/2$, giving $4r_0\ge12$.
+
+\step{Producing a short vector of odd height at least three}
+Let $\mathcal V$ be the Voronoi cell at $0$. Its facet vectors are
+exactly the $w$ with $0<q(w)<8$. Indeed, at length $\sqrt8$ the
+two cells can meet only at the midpoint, whereas below that length
+the only nearest points to $w/2$ are $0,w$.
+
+Suppose all odd-height facet vectors have height $\pm1$. Primitivity
+and the preceding class bound give a shortest odd-height vector $v$
+with $q(v)<8$. Orient it so that $h(v)=1$. If a facet vector $w$ has
+$h(w)=2k\ge4$, take the short representative $z$ of the class of
+$w+v$ with $h(z)=1$. The four nonzero lattice vectors
+$(w\pm v\pm z)/2$ have heights $k+1,k,k,k-1$, and their squared
+lengths sum to less than $16+q(v)$. For $k=2$ the sum is at least
+$8+4+4+q(v)$. For $k\ge3$ at least two heights are odd and at
+least $3$, so the sum is at least $24$. Both are impossible.
+
+Thus $2\langle w,y\rangle\le4\le q(w)$ for every facet vector.
+It follows that $y\in\mathcal V$ and $r_0\le2$. Intersect a Voronoi
+cell with the hyperplane $h=1/2$. At a vertex of a nonempty section,
+the active normals restricted to the hyperplane have rank $23$, so
+there are at least $24$ nearest points. Hence $4r_0\ge24/4$ and
+$r_0\ge3/2$. By convexity $3y/(2r_0)\in\mathcal V$. At a vertex
+of the section of $\mathcal V$ at height $3/2$, the height difference
+from $0$ is $3/2$ and at least $23$ other points contribute at least
+$1/2$ each in absolute value. Therefore
+\[
+8\ge4r_0\ge(9+23)/4=8.
+\]
+Equality forces exactly $24$ nearest points and squared distance $2$,
+since any smaller distance improves the coefficient $2$ in the
+one-sided estimate. This contradicts the count at a farthest point.
+
+\step{Balancing a facet}
+An odd height of at least $5$ would give $r_0>25/8$ by Cauchy's
+inequality. We are left with $q(w)<8$, $h(w)=3$. The common facet
+of $0,w$ is centrally symmetric about $w/2$. On the bisector of
+$0,w$, reflection $p\mapsto w-p$ carries the inequality
+$2\langle p,x\rangle\le q(x)$ to the inequality for $w-x$.
+Choose an irredundant description of this facet and one such pair of
+lattice points for each pair of opposite bounding faces.
+
+At a vertex choose a basis of $23$ active face normals. All these
+bases are connected by single exchanges. At a fixed vertex this is
+ordinary basis exchange. Along an edge the common active normals have
+rank $22$, so a basis of them extends at each endpoint by one vector.
+The edge graph is connected. This proof also applies to nonsimple
+vertices.
+
+Follow such a path to the opposite basis. The number of selected
+points of height at most $1$ changes from $a$ to $23-a$ in steps of
+size at most one. At some vertex $p$, besides $0,w$, we therefore
+have $11$ low points and $12$ high points. Set $t=16-\sqrt{210}$.
+If $h(p)\ge t$, use the low points and $0$. Otherwise use the high
+points and $w$. Either way
+\[
+2r_0\ge t^2+11(t-1)^2=(3-t)^2+12(2-t)^2>5.12.
+\]
+This contradicts $r_0\le2.56$.
+\end{proof}

@@ -1,0 +1,947 @@
+\apstart{F}{Quantitative rigidity}{Quantitative rigidity under deformation}
+
+We give explicit lower bounds for the increase in covering radius.
+The inputs are the deep holes, averaging formulas and spectral bounds
+of Appendix~\ref{s:C} and Appendix~\ref{s:D}. Neither the global optimality statement nor a density
+bound is needed.
+
+\begin{theorem}\label{th:margin}
+Let $P$ be invertible and suppose $P\Lambda$ has minimum distance
+at least $2$. Write
+\[
+Q=P^\top P=I+H,\qquad T=\operatorname{tr}H.
+\]
+Then $T\ge0$, with equality precisely when $P$ is orthogonal, and
+\[
+\boxed{\ \begin{aligned}
+ 0<T\le6/5&\quad\Longrightarrow\quad
+ R(P\Lambda)^2>2+\frac{T}{2400}\ \ge\ 2+\frac{\|H\|_F}{3600},\\
+ 0<T\le24/101&\quad\Longrightarrow\quad
+ R(P\Lambda)^2>2+\frac{T}{480}\ \ge\ 2+\frac{\|H\|_F}{720}.
+ \end{aligned}\ }
+\tag{F1}\label{eq:F1}
+\]
+\end{theorem}
+
+The first range includes the endpoint of the trace condition in Appendix~\ref{s:C}.
+For the second range \S\ref{s:F.1} and \S\ref{s:F.4} suffice. In a smaller neighborhood
+\S\ref{s:F.5} improves the denominator $720$ to $12$ by using a $24$-simplex.
+
+\appsection{F.1}{An empty ball with a uniform margin}
+
+As in Appendix~\ref{s:C} put $\mu=T/24$, $J=1/\mu$, $D=H/\mu-I$ and
+$h=\max(0,-\lambda_{\min}(H)/\mu)$ after disposing of $T=0$ by the
+second and fourth moments of the minimal shell. Assume $\mu>0$.
+The partial-sum bounds of \S\ref{s:C.5.1} use only the minimum condition, so
+$\delta_1<34.4$, $\delta_{24}>-3.3$ and $h<2.3$.
+The comparison in \S\ref{s:C.8.1} at $K=34.4$ gives
+\[
+\|H\|_F^2/\mu^2=24+s_2\le24+34.4^2+.2^2+82<36^2.
+\]
+This proves the norm comparisons in \eqref{eq:F1}.
+If $s_2=0$, then $Q=(1+\mu)I$ and the empty balls of \S\ref{s:D.6} suffice.
+Assume $s_2>0$.
+
+Take $n=7$ or $9$ and $r=24/(n-1)$ cycles as in \S\ref{s:C.2}.
+Raise the target squared radius to $2+\epsilon\mu$, with
+$0<\epsilon\le1/20$. Put
+\[
+L_n=\frac{2}{n}(J-(n+1)h),\qquad
+       m_{n,L}=\begin{cases}10& n=7,\\15& n=9,\ L=10,\\24& n=9,\ L\ne10.\end{cases}
+\]
+Strengthen \eqref{eq:C5} to the following condition on an automorphism.
+\[
+\sum_{j=1}^r\mathcal A(d_j)<
+              \min\{L-m_{n,L}\epsilon,\ L_n-11\epsilon\}.
+\tag{F2}\label{eq:F2}
+\]
+We show that this implies an empty ball of radius strictly larger
+than the target.
+
+First $z_j>\epsilon$ for every cycle. Equation \eqref{eq:C4} handles $z_j\le0$
+and gives $\mathcal A\ge0$. For $0<z_j\le\epsilon$, use the last
+slope row for $z\le0$. Among the three scalar bounds in that proof,
+only the argument of the first, $P_0((z-2)/4)+tz$, leaves its
+original interval. With $P_0(x)=\sum b_i x^i$ the derivative on
+$[0,\epsilon]$ is bounded below by
+\[
+t-\frac14\sum_{i=1}^4 i|b_i|(1/2)^{i-1}>-m_{n,L}.
+\]
+This is checked for each of the eight coefficient sets. Relative to
+$z=0$ the loss is at most $m_{n,L}\epsilon$, contrary to \eqref{eq:F2}.
+
+Next let $p$ be a dual vertex in \eqref{eq:C3}. Some coordinate is zero, so
+rotate to $p_0=0$. Put $u=\one+Gp$, giving $u\ge0$, $\sum u_i=n$.
+For fixed $p_0=0$, $\bar p$ is affine in $u$ and we may bound it on
+the entire simplex $u\ge0,\sum u_i=n$. At $u=ne_i$ one has
+$p_j=(a(i)-a(i-j))/2$ with $a(t)=t(n-t)$ on least nonnegative
+residues modulo $n$, as direct substitution verifies. Hence
+\[
+\bar p\le (n^2-1)/8-(n^2-1)/12=(n^2-1)/24,\qquad r\bar p\le10.
+\]
+Since $z_j-\epsilon>0$, the maximum for $d_j-\epsilon\one$ is still
+attained at a dual vertex. Comparing the two objectives yields
+\[
+\sum_j \tau(d_j-\epsilon\mathbf1)
+ \le\sum_j\tau(d_j)+10\epsilon<L_n-\epsilon.
+\]
+As in \S\ref{s:C.2.1} choose $w_j\ge0$ with $Gw_j<d_j-\epsilon\one$ entrywise
+and $\sum_j\bar w_j<L_n-\epsilon$. Move the center as in \S\ref{s:C.2}.
+The old nearest points have squared distance greater than $2+\epsilon\mu$.
+By \eqref{eq:C1} and \eqref{eq:C2a} the outer points have squared distance greater than
+$2+k\epsilon\mu$ for $k\ge1$. This proves sufficiency of \eqref{eq:F2} since
+local finiteness ensures that the distance to the lattice is attained.
+
+\appsection{F.2}{Frames under the relaxed covering bound}
+
+For the first line of \eqref{eq:F1} set $\epsilon=.01$, $\kappa=\epsilon/2$
+and $c=\kappa\mu\le.00025$. Suppose, to the contrary, that
+\[
+R(P\Lambda)^2\le2+\epsilon\mu,\qquad
+             R(P\Lambda/\sqrt2)^2\le1+c.
+\]
+In an orthonormal frame $e_0,\ldots,e_{23}$ of \S\ref{s:C.5.3} take
+$t_i=H[e_i]$ and choose $t_0=-s$ minimal. Nonframe representatives
+$y$ of the same class satisfy $q(y)\ge1.5$, so
+$Q[y]\ge1.5\cdot.885>1+c$. Covering and the sums and differences
+of two columns give
+\[
+-c\le s\le T/22,\qquad t_i\ge s\ (i>0),\qquad
+             2|e_i^\top H e_j|\le t_i+t_j\ (i\ne j).
+\]
+Here $s$ can be negative, but $t_i\ge-s$ and $t_i\ge s$ still imply
+$t_i+s\ge0$ for $i>0$. To replace $s$ by $s+c$ on the right of
+\eqref{eq:C9} we must exclude any other representative approaching too closely
+during a displacement perpendicular to $Pe_0$.
+
+For $q(y)\ge2$ we have
+$\|Py\|\ge\sqrt{2\cdot.885}>\sqrt{1+c}+\sqrt{s+c}$.
+At $q(y)=1.5$, \S\ref{s:C.5.3} gives $y=\sum_i\eta_i e_i/4$ with
+$\eta_i=\pm1$ and $Q[y]\ge1.5+6s-T/4$. The zeroth row bound gives a
+component that a perpendicular displacement cannot cancel,
+\[
+|\langle Py,Pe_0\rangle|
+ \ge\frac{1-s}{4}-\frac{T-22s}{8}
+ =\frac14-\frac T8+\frac52s\ge .099375.
+\]
+The squared length of the projection onto $Pe_0$ exceeds $.0095$.
+If $b\perp Pe_0$, $q(b)\le s+c$ and $q(Py-b)\le1+c$, expanding
+$Py=(Py-b)+b$ yields
+\[
+Q[y]\le1+2c+s+2\sqrt{(1+c-.0095)(s+c)}.
+\]
+Subtract this from the lower bound and use $5x-2\sqrt{ax}\ge-a/5$.
+The difference is at least
+\[
+.3-T/4-7.2c+.0095/5\ \ge\ .0001>0.
+\]
+This leaves a strict margin for every other representative.
+
+For any signs $\epsilon_i$ solve
+$b\perp Pe_0$, $2\langle b,Pe_i\rangle=(t_i+s)\epsilon_i$ for $i>0$.
+If $q(b)>s+c$, take a point on this segment of squared length just
+above $s+c$. Its squared distances to every $\pm Pe_i$ exceed $1+c$,
+since scaling down can only reduce the absolute inner products.
+The preceding strict margin and local finiteness keep the other
+representatives outside as well. This contradicts covering, so
+$q(b)\le s+c$. Averaging over independent uniform signs gives
+\[
+6(\mu+s)^2\le(1+\mu)(s+c).
+\]
+The left side is strictly positive. Write
+$\mu+s=(1-\kappa)\mu+(s+c)$ and bound its square below by
+$4(1-\kappa)\mu(s+c)$. We get
+\[
+J\ge24(1-\kappa)-1=22.88.
+\tag{F3}\label{eq:F3}
+\]
+
+The right sides of the three linear inequalities in \S\ref{s:C.5.4} increase
+by $4c$. Each coefficient $A$ there exceeds $1/3$.
+The endpoint tests for $0\le T\le1.2$ therefore increase the bounds
+on $w$ by at most $4c/A$. Directional approximation by vectors of
+squared length eight uses only the standard lattice. Even if the
+selected axis is the zeroth axis, the maximum over the other axes
+bounds its stretch. Since $8cJ/A<.12$, \eqref{eq:C10} becomes
+\[
+\delta_1\le K_\epsilon(J,h)
+ =\min\{34.4,\ h-1+.12+\min(.432J,\ .184J+11.2,\ .494J-2.16)\}.
+\tag{F4}\label{eq:F4}
+\]
+The second direction argument of \S\ref{s:C.5.2} works as well, since
+$(2+.01\mu)/.885<1.51^2$.
+
+\appsection{F.3}{Checking the margin}
+
+Apply \S\ref{s:C.6} and \S\ref{s:C.7}. For $h=0$ use the first-range inequality
+$g\ge V-1$. The eigenvalues still belong to $[-1-h,K_\epsilon]$.
+Replace the initial $J$ interval by $[22.75,23]$ and retain the
+other endpoints. On each rectangle take the upper endpoint value of
+$K_\epsilon$ and keep the previous bounds $U,B$.
+For left $J$ endpoint $i$ and upper $h$ endpoint $r_0$ compare
+\[
+\frac{B}{\min\{L-m_{n,L}\epsilon,\ 2(i-(n+1)r_0)/n-11\epsilon\}}.
+\]
+Use only positive denominators and certificates with the required
+coefficient signs. The program \program{verify_margin} minimizes over
+the available certificates on each of $24\cdot450=10800$ rectangles.
+Every result is below $.995292$. Thus some automorphism satisfies
+\eqref{eq:F2}, contradicting the relaxed covering bound. This proves the first
+line of \eqref{eq:F1}.
+
+With the extra hypotheses $T<.735$ and $(\det Q)^{-1/2}>.85$,
+one may instead adapt \S\ref{s:C.8}. Replace $.184J+12.5$ in \eqref{eq:C14} by
+$.184J+12.62$, still below $23$ at $J=56$. Change the interpolation
+endpoints $56,94,119$ to $56,93,118$, keeping the $K$ values
+$23,29.8,34.4$. The four expectation bounds $7.086,9.841,13.622,16.642$
+are unchanged and are below their respective endpoint values of
+\[
+\min\{L-.01m_{9,L},\ 2(J-23)/9-.11\}.
+\]
+The right side is concave in $J$. These four endpoint comparisons
+therefore suffice under the hypotheses of the main argument.
+
+\appsection{F.4}{A direct argument for smaller deformations}
+
+For $0<T\le24/101$ take $K=34.4$ in \S\ref{s:C.8} without assuming a covering
+bound. The partial-sum comparison and monotonicity in \eqref{eq:C16} give the
+expectation bound $16.642$ at $n=9,L=18$. At this fixed $K$ the
+expectation bound itself is independent of $J$. As $J\ge101$ and $h<2.3$,
+\[
+16.642<\min\left\{18-\frac{24}{20},\
+                       \frac{2(101-23)}9-\frac{11}{20}\right\}.
+\]
+Hence \eqref{eq:F2} holds with $\epsilon=1/20$. By \S\ref{s:F.1} we get the second
+line of \eqref{eq:F1}, completing Theorem~\ref{th:margin}.
+\hfill$\square$
+
+\appsection{F.5}{An improved slope from a single simplex}
+
+The $A_{24}$ hole of \S\ref{s:D.6} has one cycle. Its displaced center is
+determined by $24$ linear equations. This gives a local estimate
+without the polynomial certificates or subdivisions in
+\S\S\ref{s:F.2}--\ref{s:F.4}.
+
+\begin{proposition}[Simplex estimate]\label{prop:simplex}
+For any invertible $P$ let
+\[
+Q=P^\top P,\quad \lambda=\operatorname{tr}Q/24,\quad
+ A=Q-\lambda I,\qquad u=\|A\|_F.
+\]
+If $u\le\lambda/175$, then
+\[
+R(P\Lambda)^2\ge2\lambda+.0161u.
+\tag{F5}\label{eq:F5}
+\]
+The inequality is strict for $u>0$. Under the same bound on $u$,
+if $P\Lambda$ has minimum distance at least $2$ and $H=Q-I\ne0$, then
+\[
+\boxed{\quad R(P\Lambda)^2>2+\|H\|_F/12.\quad}
+\tag{F6}\label{eq:F6}
+\]
+\end{proposition}
+
+\appsub{F.5.1}{Keeping twenty-five points equidistant}
+
+Let $c$ be the center of this hole and $y_i$ the $25$ nearest points
+relative to $c$, indexed modulo $25$. We may act on the full
+configuration by a lattice automorphism. Its Gram matrix
+$G=(\langle y_i,y_j\rangle)$ is the cycle Laplacian. Define
+\[
+B=\frac1{25}\sum_i y_i y_i^\top-I/12,\qquad
+ d_i=A[y_i],\qquad \bar d=\frac1{25}\sum_i d_i=\operatorname{tr}(AB).
+\]
+Then $\tr B=0$ and $\|B\|_F^2=11/150<.271^2$, so $|\bar d|\le.271u$.
+
+For $0\le j\le24$ put $g_j=52/25-j(25-j)/50$.
+Direct calculation gives $\sum_jg_j=0$ and
+$2g_j-g_{j+1}-g_{j-1}=\mathbf1_{j=0}-1/25$. Put
+\[
+a_i=\sum_j g_{i-j}d_j,\quad 2b=\sum_i a_i y_i.
+\]
+Then $\sum a_i=0$ and $Ga=d-\bar d\,\one$. Since
+$2\langle y_i,b\rangle=d_i-\bar d$, the images of all $25$ points
+have the same squared distance from $P(c+Q^{-1}b)$, namely
+\[
+2\lambda+\bar d+b^\top Q^{-1}b.
+\tag{F7}\label{eq:F7}
+\]
+To handle the other points, the sparsity of $G$ gives
+\[
+\left\|\sum_jg_{i-j}y_j y_j^\top\right\|_F^2
+   =\sum_j(4g_j^2+2g_jg_{j-1})=\frac{16276}{125}<11.42^2.
+\]
+Thus $|a_i|\le11.42u$. For any other lattice point relative to $c$,
+the proof of \eqref{eq:C1} for a single cycle gives $q(x)=2+2k/25$ and
+$\langle x,y_i\rangle=k/25-m_i$, where $k\ge1$ and the nonnegative
+integers $m_i$ sum to $k$. Hence
+$-2\langle b,x\rangle=\sum_i a_i m_i\ge-11.42ku$.
+Its new squared distance minus \eqref{eq:F7} is at least
+\[
+\begin{aligned}
+ &\frac{2k}{25}\lambda-(2+2k/25)u-11.42ku-.271u\\
+ &\qquad\ge k\left(\frac{2}{25}\lambda-(2.08+11.42+.271)u\right)>0.
+\end{aligned}
+\]
+Each automorphism therefore gives a genuine empty ball.
+For \eqref{eq:F5} we need an orientation with $\bar d\ge.0161u$.
+
+\appsub{F.5.2}{Choosing an automorphism by a quartic moment}
+
+The case $u=0$ is immediate. For $u>0$, fix $B$ in the original
+coordinates and for a uniform automorphism $U$ let
+\[
+X=\operatorname{tr}(U^\top (A/u) U B).
+\]
+Then $uX$ is $\bar d$ for the corresponding orientation.
+The calculation of \eqref{eq:C6} applies to any two real symmetric trace-free
+matrices. For $p_j=\tr(B^j)$ we have
+\[
+p_2=11/150,\qquad p_3=-1/4500,\qquad p_4=307/900000.
+\]
+Indeed $\tr(G^j)=25\binom{2j}{j}$ for $1\le j\le4$ by taking the
+constant term of $(2-z-z^{-1})^j$, since no other multiple of $25$
+occurs among the powers. Use $\tr((A/u)^2)=1$,
+$|\tr((A/u)^3)|\le1$ and $\tr((A/u)^4)\le1$.
+Since $p_4-\alpha p_2^2<0$ in \eqref{eq:C6}, we get
+\[
+\mathbb EX=0,\quad \mathbb EX^2=\frac{11}{44850},\qquad
+ \mathbb EX^3\ge-\frac1{8633625},\qquad
+ \mathbb EX^4\ge\frac{901}{5396015625}.
+\]
+Put $a=.0161$, $b_0=.271$. If $X\le a$ always, then
+$|X|\le\|B\|_F<b_0$ and the preceding fractions give
+\[
+\begin{aligned}
+ 0&\le\mathbb E\big[(a-X)(X+b_0)(X+a)^2\big]\\
+  &=b_0 a^3+(a^2-b_0a)\mathbb EX^2
+               -(b_0+a)\mathbb EX^3-\mathbb EX^4<-9\cdot10^{-9}.
+\end{aligned}
+\]
+Thus $X>.0161$ for some automorphism. Now \eqref{eq:F7} proves \eqref{eq:F5}.
+
+\appsub{F.5.3}{Controlling the full deformation by frame directions}
+
+Restore the minimum condition and assume $H\ne0$.
+Write $S=\|H\|_F$. Then $\lambda=1+\mu$, $\mu>0$ and $A=\mu D$.
+First note what \eqref{eq:F5} gives alone. By \S\ref{s:F.1}, $S\le36\mu$ and
+$u^2=S^2-24\mu^2$. With $x=\mu/S$ this yields
+\[
+\frac{R(P\Lambda)^2-2}{S}\ge
+       2x+.0161\sqrt{1-24x^2},\qquad 1/36\le x\le1/\sqrt{24}.
+\]
+The right side is concave and exceeds $1/14$ at both endpoints.
+
+For \eqref{eq:F6} we can start directly from \S\ref{s:F.5.1}. Pair the $A_{24}$ hole
+of \S\ref{s:D.6} with the following vector of squared length eight.
+\[
+\begin{aligned}
+ \sqrt8\,w={}&(2,0,0,2,0,0,0,0,0,0,0,2,\\
+             &\qquad 4,0,2,2,0,-4,-2,0,-2,0,2,0),\\
+ e_*={}&w/\sqrt8,\qquad
+ \frac1{25}\sum_i\langle y_i,e_*\rangle^2=\frac{92}{625}.
+\end{aligned}
+\tag{F8}\label{eq:F8}
+\]
+Membership follows from \eqref{eq:D2}. The sum of the squared inner products
+of $25\sqrt8\,y_i$ with $\sqrt8\,w$ is $1177600$.
+Dividing by $25\cdot8\cdot200^2$ gives the last value in \eqref{eq:F8}.
+
+\step{Transitivity on frames}
+Every line of squared length eight belongs to an orthogonal frame
+by \S\ref{s:E.1}. Normalize the $24$ directions as coordinate axes.
+In these coordinates $N=\Lambda/\sqrt2$ contains $D_{24}$ with index
+$8192$, and $N\cap\zz^{24}=D_{24}$. Integrality of $\Lambda$ gives
+$2(z_i\pm z_j)\in\zz$ for every $z\in N$. Either all coordinates
+are integral or half-integral, or all have odd numerator over four.
+In the latter case doubling gives the all-ones word.
+
+The dimension bound $12$ follows from the ordinary minimum $2$ in
+squared length and the weight argument of \S\ref{s:B.1}. A nearest representative
+of an order-four element has squared length $3/2$, so is inadmissible.
+Choose signs as at the end of \S\ref{s:B.6} to make $e(c)=0$ identically.
+Sections~\ref{s:D.1} and~\ref{s:D.2} now identify any frame with
+the coordinate frame of \eqref{eq:D2} up to signs and permutations.
+Coordinate transitivity puts all lines of squared length eight in
+one automorphism orbit.
+
+\step{Averaging with a line fixed}
+Given a unit direction $e$ of such a line, first move the line of
+$e_*$ to it and transform $B$ at the same time. Average over the
+stabilizer of that line. In the corresponding coordinates, sign changes
+on codeword supports annihilate off-diagonal entries since the dual
+has no word of weight two. The coordinate stabilizer is transitive on
+the remaining $23$ positions. Trace zero and \eqref{eq:F8} therefore give the
+average
+\[
+c_0(ee^\top-I/24),\qquad
+       c_0=\frac{24}{23}\left(\frac{92}{625}-\frac1{12}\right)>.0666.
+\]
+For any such $e$ we can choose an orientation in \eqref{eq:F7} with
+$\bar d\ge\mu c_0D[e]$.
+
+Let $K=\delta_1$. By \S\ref{s:C.5.2} some axis has squared inner product
+at least $1/2$ with a top unit eigenvector of $D$.
+Since $\delta_{24}>-3.3$, it has $D[e]\ge(K-3.3)/2$.
+If this bound is negative, trace zero gives an axis in any frame
+with $D[e]\ge0$. Hence
+\[
+\frac{R(P\Lambda)^2-2}{\mu}\ge 2+.0333(K-3.3)=:V(K).
+\]
+On the other hand \eqref{eq:C8} gives $K<34.4$ and sum of positive eigenvalues
+at most $34.6$. Their squared sum is at most $34.6K$.
+The negative eigenvalues have magnitudes at most $3.3$ summing to
+at most $34.6$. Their squared sum is bounded by
+$10(3.3)^2+1.6^2=111.46$, by moving mass toward the larger of two
+entries until an endpoint is reached. Therefore
+\[
+S^2/\mu^2\le135.46+34.6K<144 V(K)^2.
+\]
+The difference between the rightmost and middle expressions is a
+convex quadratic, greater than one at $K=34.4$ with negative
+derivative there. This proves \eqref{eq:F6} and Proposition~\ref{prop:simplex}.
+\hfill$\square$
+
+The routine \code{simplex} in \program{verify_margin} checks the cycle
+inverse, the quartic expectation and both slopes. The routine
+\code{holes} in \program{verify_model} checks the coordinates in
+\S\ref{s:D.6} and \eqref{eq:F8}.
+
+\appsection{F.6}{The exact outer-shell bound for the simplex}
+
+Fix the $25$ points of \S\ref{s:F.5} and choose the new center to keep them
+equidistant. Retain $\lambda=\tr(Q)/24$, $A=Q-\lambda I$ and
+$u=\|A\|_F$.
+
+\begin{proposition}\label{prop:sharp}
+The largest uniform bound ensuring that no other lattice point lies
+inside the deformed circumsphere is
+\[
+\boxed{\qquad u/\lambda\le \sqrt{24/519467}.\qquad}
+\tag{F9}\label{eq:F9}
+\]
+Below the threshold exactly the original $25$ points lie on the
+sphere. At the threshold at least one more point can lie on it.
+\end{proposition}
+
+The quantifier is over all positive definite $Q$ in the indicated
+range. A particular matrix beyond the range may still preserve
+emptiness. We may replace $1/175$ in \eqref{eq:F5} and \eqref{eq:F6} by the endpoint in \eqref{eq:F9}.
+
+\appsub{F.6.1}{A linear functional for the distance difference}
+
+Let $Y$ be the $24\times25$ matrix of columns $y_i$ and $G=Y^\top Y$.
+With $g$ as in \S\ref{s:F.5.1} put $R_{ij}=g_{i-j}$. Then
+$GR=RG=I-\one\one^\top/25$, and $R$ kills constants and is positive
+definite on their orthogonal complement. For any outer point, \eqref{eq:C1} gives
+\[
+Y^\top x=k\mathbf1/25-m,\qquad x=-YRm,\qquad
+ q(x)=m^\top Rm=2+2k/25,\qquad \mathbf1^\top m=k.
+\]
+The second identity follows by pairing with all $y_i$, and the third
+uses $RGR=R$. Put
+\[
+\begin{aligned}
+ M&=YY^\top/25,& T(m)&=Y\operatorname{diag}(Rm)Y^\top,\\
+ C_x&=xx^\top-M+T(m),& C_x^0&=C_x-\frac{2k}{25\cdot24}I.
+\end{aligned}
+\]
+Since $R\one=0$, the matrices $T(m)$ and $C_x^0$ are trace-free.
+Subtract \eqref{eq:F7} from the squared distance to the deformed outer point
+and denote the result by $\Delta_x$. The quadratic displacement term
+cancels. Since $a=Rd$ and $-2\langle b,x\rangle=a^\top m$,
+\[
+\Delta_x=\frac{2k}{25}\lambda+\langle A,C_x^0\rangle_F
+        \ge \frac{2k}{25}\lambda-u\|C_x^0\|_F.
+\tag{F10}\label{eq:F10}
+\]
+It remains to maximize $\|C_x^0\|_F/k$.
+
+\appsub{F.6.2}{Separation of the first shell from all higher shells}
+
+Squaring $G$ entrywise gives $6I-G$. Hence
+\[
+\|T(m)\|_F^2=(Rm)^\top(6I-G)(Rm)=6\|Rm\|^2-q(x).
+\]
+The absolute row sums of $R$ are $504/25$, so
+$\|Rm\|^2\le(504/25)q(x)$. Also $\|M\|_F^2=6/25$.
+For $k\ge2$, taking the trace-free part is an orthogonal projection,
+giving
+\[
+\frac{\|C_x^0\|_F}{k}\le
+ \frac{\sqrt{(6\cdot504/25-1)(2+2k/25)}}k+
+ \frac{2+2k/25+1/2}{k}<10.
+\]
+Both terms decrease with $k$. At $k=2$ the first is below $8.1$
+and the second is $1.33$. This bounds the entire infinite tail.
+
+For $k=1$, $m=e_i$. Since $Y^\top x=\one/25-e_i$ and the rows
+of $G$ have equal squared lengths,
+\[
+\begin{aligned}
+ q(x)&=52/25,\quad \|T(e_i)\|_F^2=16276/125,\quad
+                  \langle T(e_i),M\rangle_F=0,\\
+ M[x]&=24/625,\qquad T(e_i)[x]=(52/25)(23/25).
+\end{aligned}
+\]
+Consequently every first-shell point gives
+\[
+\begin{aligned}
+ \|C_x^0\|_F^2
+ &=(52/25)^2+6/25+16276/125-48/625\\
+ &\quad +2(52/25)(23/25)-(2/25)^2/24\\
+ &=519467/3750>100.
+\end{aligned}
+\]
+Substitution in \eqref{eq:F10} proves sufficiency of \eqref{eq:F9}.
+Even when an outer point reaches the sphere, \eqref{eq:F7} is still the squared
+distance to the lattice, so \S\ref{s:F.5.2} and \S\ref{s:F.5.3} retain their conclusions.
+
+\appsub{F.6.3}{Attaining and crossing the threshold}
+
+Use $c_{25}$ of \S\ref{s:D.6} and take
+\[
+\begin{aligned}
+ \sqrt8\,z={}&(2,2,2,0,2,-2,-2,0,-2,-2,-2,0,\\
+             &\quad 0,0,2,2,2,2,0,0,0,-2,-2,-2).
+\end{aligned}
+\]
+By \eqref{eq:D2}, $z\in\Lambda$ and $x=z-c_{25}$ has squared length $52/25$.
+The codeword is supported on the sixteen nonzero positions, eight
+of which have negative numerator. For $t$ near one set
+\[
+Q_t=I-t(300/519467)\,C_x^0,\qquad
+ \lambda=1,\qquad \|Q_t-I\|_F=t\sqrt{24/519467}.
+\]
+For $0<t\le10001/10000$ the norm is below $1/147$, so $Q_t$ is
+positive definite. By \eqref{eq:F10}, $\Delta_x=(2/25)(1-t)$. An extra point
+reaches the sphere at $t=1$ and enters it for arbitrarily close
+$t>1$. This proves sharpness.
+\hfill$\square$
+
+The program \program{audit_exterior} also solves the $24$ equidistance
+equations directly for $t=9999/10000,1,10001/10000$. The squared
+distance differences are $1/125000,0,-1/125000$.
+The threshold concerns the emptiness of one specified circumsphere.
+It need not signal a transition in the covering radius of the lattice.
+
+\appsection{F.7}{Sharp bounds for three holes and the effect of changing the center}
+
+For several cycles there need not be a center equidistant from all
+the deformed points. Choose the unique center making the distances
+equal \emph{within each cycle}, allowing the radii of distinct
+cycles to differ. Section~\ref{s:F.6} covers the one-cycle case.
+
+\appsub{F.7.1}{Two comparisons with the outer points}
+
+Take one of the configurations of \S\ref{s:D.6} with $n=7,9,25$ and $r=24/(n-1)$.
+Write $Y_j$ for the matrix of the $y_{ji}$ on cycle $j$.
+Let $\rho_j$ denote the \emph{squared} radius on that cycle, and
+$D_x$ the squared distance of an outer point. Retain $Q,\lambda,A,u$
+as above.
+
+\begin{proposition}\label{prop:cycles}
+For positive definite $Q$, Table~\ref{tab:F1} gives the largest uniform upper
+bounds on $u^2/\lambda^2$ guaranteeing the indicated inequalities,
+including equality at the endpoint. The first comparison also guarantees
+$D_x\ge r^{-1}\sum_j\rho_j$. Below each threshold the corresponding
+inequality is strict for every outer point.
+\end{proposition}
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{6pt}
+\caption{Sharp thresholds for the squared ratio $u^2/\lambda^2$.}\label{tab:F1}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+Hole type & $D_x\ge\min_j\rho_j$ & $D_x\ge\max_j\rho_j$ \\
+\midrule
+$4A_6$ & $12/2923$ & $24/6035$ \\
+$3A_8$ & $24/12947$ & $24/13163$ \\
+$A_{24}$ & $24/519467$ & $24/519467$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Let $G$ be the cycle Laplacian, $R_{il}=g_{i-l}$ with
+\[
+g_a=\frac{n^2-1}{12n}-\frac{a(n-a)}{2n},\qquad 0\le a<n.
+\]
+Then $GR=I-\one\one^\top/n$ and $R\one=0$.
+Write $d_{ji}=A[y_{ji}]$ and $M_j=Y_jY_j^\top/n$. Take
+\[
+2b_0=\sum_j Y_jR d_j,\qquad
+ \rho_j=2\lambda+\langle A,M_j\rangle_F+b_0^\top Q^{-1}b_0.
+\tag{F11}\label{eq:F11}
+\]
+The center is $P(c+Q^{-1}b_0)$. Orthogonality of different cycles
+gives $2Y_j^\top b_0=d_j-\overline d_j\one$, proving the radius
+formula. Differences within the cycles span the whole space, since
+each cycle has column sum zero and rank $n-1$. The difference of any
+two solutions is orthogonal to all these differences, proving uniqueness.
+
+\appsub{F.7.2}{Eliminating the translation}
+
+For any $\theta_j\ge0$ with $\sum_j\theta_j=1$, write by \eqref{eq:C1}
+\[
+x=-\sum_j Y_jR m_j,\qquad q=q(x)=\sum_j m_j^\top R m_j=2+2k/n.
+\]
+The coefficients $\beta_j=(\theta_j/n)\one-Rm_j$ satisfy
+$\sum_i\beta_{ji}=\theta_j$ and $\sum_jY_j\beta_j=x$.
+These affine coefficients may be negative. Put
+\[
+\begin{aligned}
+ T_j(m)&=Y_j\operatorname{diag}(Rm)Y_j^\top,\\
+ C_x^\theta&=xx^\top+\sum_j T_j(m_j)-\sum_j\theta_j M_j
+                          -\frac{2k}{24n}I .
+\end{aligned}
+\]
+Then $C_x^\theta$ is trace-free. The affine combination of the inner
+squared distances has the same constant and linear displacement terms
+as the outer squared distance. Subtracting gives
+\[
+D_x-\sum_j\theta_j\rho_j
+  =\frac{2k}{n}\lambda+\langle A,C_x^\theta\rangle_F.
+\tag{F12}\label{eq:F12}
+\]
+
+\appsub{F.7.3}{The maximum occurs on the first outer shell}
+
+Let $g=(g_i)$, $q_1=2+2/n$ and $t_n=6\|g\|^2-g_0$.
+When $k=1$ each $m_j$ is a coordinate vector. By \eqref{eq:C1} and the
+entrywise square $6I-G$ of $G$,
+\[
+\begin{aligned}
+ q_1&=r g_0,\qquad \|M_j\|_F^2=6/n,\qquad \|T_j(m_j)\|_F^2=t_n,\\
+ \langle M_j,T_j(m_j)\rangle_F&=0,\qquad
+ M_j[x]=(n-1)/n^2,\qquad T_j(m_j)[x]=g_0(1-2/n).
+\end{aligned}
+\]
+For example, the last term is the inner product of a cyclic shift of
+$g$ with the entrywise square of $\one/n-m_j$.
+Matrices supported on different cycles are orthogonal. Consequently
+\[
+\begin{aligned}
+ L_n(\theta)^2:=\|C_x^\theta\|_F^2
+ ={}&q_1^2+r t_n+(6/n)\|\theta\|^2+2q_1(1-2/n)\\
+    &-2(n-1)/n^2-(2/n)^2/24.
+\end{aligned}
+\tag{F13}\label{eq:F13}
+\]
+Here $L_n(\theta)$ is a matrix norm, distinct from the scalar $L_n$
+of Appendix~\ref{s:C}. Put $\theta_*=\one/r$ and $B_n=\sum_i|g_i|$.
+The constants are recorded in Table~\ref{tab:F2}.
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{6pt}
+\caption{Constants in the uniform shell estimates.}\label{tab:F2}
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+$n$ & $B_n$ & $t_n$ & $L_n(\theta_*)^2$ & $L_n(e_j)^2$ \\
+\midrule
+7 & $12/7$ & $20/7$ & $2923/147$ & $6035/294$ \\
+9 & $8/3$ & $164/27$ & $12947/486$ & $13163/486$ \\
+25 & $504/25$ & $16276/125$ & $519467/3750$ & $519467/3750$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For $k\ge2$, $R$ is positive semidefinite with largest eigenvalue at
+most $B_n$. Hence
+\[
+\left\|\sum_j T_j(m_j)\right\|_F^2
+  =6\sum_j\|Rm_j\|^2-q\le (6B_n-1)q.
+\]
+Taking the trace-free part is an orthogonal projection and
+$\|\sum_j\theta_jM_j\|_F\le\sqrt{6/n}$. Thus
+\[
+\frac{\|C_x^\theta\|_F}{k}
+ \le\frac{q+\sqrt{(6B_n-1)q}+\sqrt{6/n}}{k}<L_n(\theta_*)\le L_n(\theta).
+\]
+The middle upper bound decreases with $k$. At $k=2$ it is less than
+$4.20,4.67,9.38$, respectively, each below $L_n(\theta_*)$.
+Therefore for all shells simultaneously
+\[
+D_x-\sum_j\theta_j\rho_j\ge k\big(2\lambda/n-uL_n(\theta)\big).
+\tag{F14}\label{eq:F14}
+\]
+Take $\theta_*$ and then each $e_j$ to obtain the two comparisons.
+
+\appsub{F.7.4}{Sharpness and displacement error}
+
+Each hole has an actual first-shell point by \S\ref{s:C.2.3} and \S\ref{s:F.6.3}.
+Fix one and take
+\[
+Q_s=I-s\,\frac{2}{n L_n(\theta)^2}C_x^\theta,\qquad
+ 0<s\le10001/10000.
+\]
+We have $\lambda=1$ and $u=2s/(nL_n(\theta))<.071$, so $Q_s$ is
+positive definite. The left side of \eqref{eq:F12} equals $2(1-s)/n$. Also,
+\[
+\langle C_x^\theta,M_j-M_l\rangle_F=-6(\theta_j-\theta_l)/n.
+\]
+For $\theta=\theta_*$ all cycle radii agree and at $s>1$ the selected
+point is closer than every old nearest point. For $\theta=e_j$ the
+$j$th radius is maximal and at $s>1$ the point is closer than that
+cycle. These prove sharpness in the two columns of Table~\ref{tab:F1}.
+Rescaling $P$ to restore minimum distance $2$ preserves the norm ratio
+and the signs of the differences.
+\hfill$\square$
+
+Now take any center $P(c+Q^{-1}b)$. Denote the outer squared distance
+by $D_x(b)$ and the mean squared distance on cycle $j$ by
+$\bar\rho_j(b)$. As the cycle sums vanish, the right side of \eqref{eq:F12}
+acquires only the term $-2\langle b-b_0,x\rangle$.
+Since $\sqrt q/k\le\sqrt{q_1}$,
+\[
+D_x(b)-\sum_j\theta_j\bar\rho_j(b)\ \ge\
+ k\left(2\lambda/n-u L_n(\theta)-2\sqrt{2+2/n}\,\|b-b_0\|\right).
+\tag{F15}\label{eq:F15}
+\]
+For given $u<\lambda$ and $\|b-b_0\|$, both norm bounds are attained
+on a first-shell point by taking $A=-uC_x^\theta/L_n(\theta)$ and
+$b-b_0$ in the positive direction of $x$. This compares cycle means.
+For arbitrary displacements in Appendix~\ref{s:C} one must still impose the individual
+near-point conditions and use \eqref{eq:C2a}.
+
+The program \program{audit_rings} solves augmented systems in the
+original coordinates for the $49,27,5$ first-shell points and their
+affine coefficients. It checks $245,108,5$ trace-free matrix norms.
+For the five distinct thresholds it solves the equidistance equations
+at $s=9999/10000,1,10001/10000$ and substitutes in the original
+coordinates. The fifteen comparisons give squared differences
+$1/(5000n),0,-1/(5000n)$ in each triple.
+
+\appsection{F.8}{Why a finite list of inner shells can miss a point}
+
+The sharp thresholds of \S\ref{s:F.7} concern centers that preserve equal
+distances within each cycle. We now examine more general centers of
+the kind used in Appendix~\ref{s:C}. The examples preserve minimum distance $2$.
+They satisfy strict near-point inequalities but violate the total
+displacement bound in \eqref{eq:C2a}.
+
+\appsub{F.8.1}{Making one chosen point enter the ball}
+
+Take any center $c$ of \S\ref{s:F.7} and an actual outer point $c+x$ with
+$q(x)=2+2k/n$ and
+\[
+0<s=\frac{k}{2n+k}\le\frac18,\qquad
+ q(x)=\frac{2(1+s)}{1-s},\qquad m=\frac{k}{n}=\frac{2s}{1-s}.
+\]
+Choose
+\[
+\begin{aligned}
+ \delta&=2s^2,\qquad v=\delta(1-s)^2,\qquad t=s(1-s)(1-3s^2),\\
+ Q&=(1+\delta)I-vxx^\top,\qquad b=tx,\qquad
+ a=1-2s^2+4s^4.
+\end{aligned}
+\tag{F16}\label{eq:F16}
+\]
+The eigenvalue along $x$ is $a$ and the other eigenvalues are
+$1+\delta$. In particular $Q$ is positive definite and
+\[
+0<T=\operatorname{tr}(Q-I)=\delta(22+2s^2)\le705/1024<.735.
+\]
+If $z$ is a lattice vector of squared length four, then
+$c+x\pm z\in\Lambda$ gives $q(x\pm z)\ge2$, so
+\[
+|\langle x,z\rangle|\le 2+m=2/(1-s).
+\]
+Thus $Q[z]\ge4$. Since $k<n$, every cycle has a position with
+$m_{ji}=0$. Then $z=x-y_{ji}$ has squared length four and attains
+equality in the bound. All vectors originally of squared length at
+least six have new squared length at least $6a>4$. Hence the minimum
+distance remains exactly two.
+
+Let $D_y$ be the squared distance from $P(c+Q^{-1}b)$ to $P(c+y)$.
+We claim that for every lattice point with $y\ne x$,
+\[
+D_y-b^\top Q^{-1}b\ge2+4s^4,\qquad D_x<2.
+\tag{F17}\label{eq:F17}
+\]
+Put $l=q(y)\ge2$, $p=\langle x,y\rangle$. From $q(x-y)\ge4$ we have
+$p\le l/2-1+m$. For $2\le l\le4$ we have $|p|\le4$ and
+\[
+D_y-b^\top Q^{-1}b=(1+\delta)l-vp^2-2tp.
+\]
+The right side decreases strictly for $p\in[-4,4]$, since $t>4v$
+is equivalent to $1-8s+5s^2>0$. Substituting $l/2-1+m$ for $p$
+gives a function of $l$ with derivative at least $1+\delta-4v-t>0$.
+Set $l=2,p=m$ to get exactly $2+4s^4$.
+For $l\ge4$ use $|p|\le l$ and the lower bound
+$(a-2t)l\ge4(1-1/32-1/4)>2+4s^4$.
+
+At the specified point, $D_x=q(x)(a-t)^2/a$. Expanding gives
+\[
+\begin{aligned}
+ (1-s)a-(1+s)(a-t)^2
+ &=s^2(1-5s-s^2+7s^3+s^4-13s^5-7s^6-s^7)\\
+ &>.35s^2,
+\end{aligned}
+\]
+since the factor in parentheses is at least $1-5/8-1/64-21/8^5$.
+This proves \eqref{eq:F17} for all other points as well as the specified one.
+
+As the cycles span the full space, write $2b=\mu\sum w_{ji}y_{ji}$
+with $\mu=T/24$. Add a constant on each cycle to make the weights
+nonnegative with minimum zero. The first inequality of \eqref{eq:F17} gives
+$Gw_j<d_j$ entrywise, the strict near-point test in Appendix~\ref{s:C}.
+Since the specified point enters the ball, \eqref{eq:C2a} forces $W>L_n$.
+The displacement constraint has a separate role.
+
+\appsub{F.8.2}{Examples below the critical norm ratios}
+
+For $k=2$ we have $s=1/(n+1)$ and, in the notation of \S\ref{s:F.7},
+\[
+\frac{u}{\lambda}=\sqrt{\frac{23}{24}}\,
+       \frac{1+\delta-a}{1+T/24}<4s^2.
+\]
+For $n=7,9,25$ the three bounds $4s^2$ are $1/16,1/25,1/169$.
+Each lies strictly below the square root of the corresponding
+rightmost entry in Table~\ref{tab:F1}. With the same $Q$ and the center of \eqref{eq:F11},
+all outer points are farther away than every old nearest point.
+Moving the center as in \eqref{eq:F16} admits just the chosen point into the
+ball of squared radius two. Each target uses its own $Q,b$.
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{6pt}
+\caption{Deformations that single out one second-shell point.}\label{tab:F3}
+\begin{tabular}{@{}crrr@{}}
+\toprule
+$n$ & Possible targets & $T$ & $2-D_x$ \\
+\midrule
+7 & 196 & $705/1024$ & $260653/18980864$ \\
+9 & 81 & $1101/2500$ & $552181/49020000$ \\
+25 & 5 & $7437/114244$ & $2159519119/867546087200$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For $n=25$ the construction also allows $k=7$. For instance, take
+\[
+\begin{aligned}
+ \sqrt8(c_{25}+x)={}&(-2,0,2,2,2,0,0,0,-2,-2,-2,-2,\\
+                   &\quad 0,0,0,2,2,2,2,2,0,-2,-2,-2).
+\end{aligned}
+\]
+Direct substitution in \eqref{eq:D2} gives $q(x)=64/25$.
+At $s=7/57$ the deficit is
+\[
+2-D_x=\frac{36753473743574}{2704237127880075}>0.
+\]
+By \eqref{eq:F17} all $120$ points comprising the nearest shell and the first
+six outer shells pass the strict test. Thus even the counts of \S\ref{s:D.7}
+cannot replace an argument controlling every outer shell.
+
+\appsub{F.8.3}{A density bound still permits entry from the second shell}
+
+The main argument also gives $\rho=(\det Q)^{-1/2}>.85$.
+The preceding example for $n=25,k=2$ satisfies this bound since
+$a(1+\delta)^{23}<400/289$. For $n=7,9$ the same construction
+misses the density bound. We give a different one that preserves the
+density bound, the minimum distance and all tests on the nearest and
+first outer shells while admitting a specified second-shell point.
+Here we impose neither uniqueness of the entering point nor the norm
+bound of \S\ref{s:F.7}.
+
+Fix $n=7,9$ and any second-shell point $x$. Each cycle has two marked
+positions, allowing repetition. If $l_j$ is their cyclic separation,
+\S\ref{s:D.7} gives
+\[
+\sum_j l_j(n-l_j)=6n+4.
+\]
+For $n=7$ the four terms sum to $46$ with maximum $12$, so they are
+$12,12,12,10$. For $n=9$ the three terms sum to $58$ with maximum
+$20$, so they are $20,20,18$. Thus one cycle has four consecutive
+unmarked positions. Write their vectors in order as $y_1,\ldots,y_4$
+and set
+\[
+v=5y_1+9y_2+9y_3+5y_4,\qquad
+              w=y_1-3y_2+3y_3-y_4.
+\]
+The cycle Gram matrix gives $q(v)=82$, $q(w)=70$ and
+$\langle v,w\rangle=0$. In two other distinct cycles take the differences
+of the vectors at indices zero and two, writing them as $2f,2g$.
+For $z=f+g$ we have $q(z)=2$, $z\perp v,w$, and $2z$ is a lattice
+vector of squared length eight.
+
+Take $\epsilon=1/1000$ and $B=1/20,3/50$ for $n=7,9$, respectively.
+Put
+\[
+Q=(1+\epsilon)I-\epsilon zz^\top+(2B/25)ww^\top,\qquad b=Bv.
+\]
+For any vector $p$ in the minimal shell, applying the minimum to
+$p\pm2z$ gives $|\langle p,z\rangle|\le2$. Thus $Q[p]\ge4$, with
+equality at $p=2f$. Higher shells are handled by $Q\succeq(1-\epsilon)I$.
+Here $T=22\epsilon+28B/5$ is $.302$ or $.358$, and in both cases
+\[
+\det Q=(1-\epsilon)(1+\epsilon)^{22}
+                           (1+\epsilon+28B/5)<400/289.
+\]
+
+For any old nearest point $y$, $|\langle z,y\rangle|\le1$.
+At the four selected positions the inner products with $v$ are
+$1,4,4,1$, and those with $w$ are $5,-10,10,-5$.
+Elsewhere $\langle v,y\rangle\le0$. Thus
+\[
+Q[y]-2\langle b,y\rangle\ge2+\epsilon.
+\]
+For a first-shell point $y$, \eqref{eq:C1} gives $\langle v,y\rangle\le28/n$.
+At the specified second-shell point $x$, all four positions are
+unmarked, so $\langle v,x\rangle=56/n$ and $\langle w,x\rangle=0$.
+The quadratic displacement term is $82B^2/(1+\epsilon)$. Hence
+\[
+\begin{aligned}
+ D_y-2&\ge (1-\epsilon)(2+2/n)-56B/n+82B^2/(1+\epsilon)-2,\\
+ D_x-2&\le (1+\epsilon)(2+4/n)-112B/n+82B^2/(1+\epsilon)-2.
+\end{aligned}
+\]
+For $n=7$ these bounds are $1577/17875$ and $-10613/500500$,
+respectively. For $n=9$ they are $21257/150150$ and $-21949/4504500$.
+Thus the density constraint still does not justify stopping at the
+first outer shell.
+
+The program \program{audit_intrusion} enumerates points directly from
+coordinate cosets, checks the Gram matrices and recovers nonnegative
+weights by two cyclic differences to test $W>L_n$. It applies \eqref{eq:F16}
+to the second shell for $n=7,9$ and to shells two through seven for
+$n=25$. The $422$ targets require $31716$ earlier-shell comparisons.
+A separate test covers all $282$ second-shell targets under the
+density bound. These examples concern the feasibility of a specified
+center. The covering radius involves a supremum over all centers.
+
+\appsub{F.8.4}{When a finite cutoff is valid}
+
+If only the actual distances are tested and the displacement is
+unrestricted, no outer point can be discarded in advance in the
+original coordinates. Even $Q=I$ suffices. Given $q(x)>2$ choose
+$1-2/q(x)<t<1$ and move the center to $c+tx$. For $y\ne x$,
+\[
+\begin{aligned}
+ q(y-tx)&=(1-t)q(y)+tq(y-x)-t(1-t)q(x)\\
+ &\ge2+t\big(2-(1-t)q(x)\big)>2.
+\end{aligned}
+\]
+Yet $q(x-tx)<4/q(x)<2$. Translating the center back into a fundamental
+domain would relabel the points to be tested. The stronger construction
+in \S\ref{s:F.8.1} also meets the strict linear near-point conditions.
+
+Conversely, the triangle inequality excludes all sufficiently distant
+points. If $Q\succeq aI$ with $a>0$, put $M^2=b^\top Q^{-1}b$.
+At target radius $R_0$, the bound $\sqrt{D_y}\ge\sqrt{a\,q(y)}-M$
+leaves only
+\[
+q(y)\le (R_0+M)^2/a
+\]
+to check. Under the condition $W<L_n-\epsilon$ of Appendix~\ref{s:C} set
+$u=h\mu$, $v=\epsilon\mu/2$, $a=1-u$, $R_0=\sqrt{2(1+v)}$.
+Since $W\ge0$ we have $a>0$. Subtract the minimum weight on each
+cycle to get
+\[
+M\le\frac{\mu nW}{\sqrt{2a}}<
+ \sqrt{\frac2a}\big(1-(n+1)u-nv\big).
+\]
+Now $\sqrt{(1-u)(1+v)}\le1+(v-u)/2$ gives $(R_0+M)/\sqrt a<2\sqrt2$.
+All points with $q(y)\ge8$, equivalently $k\ge3n$, are strictly
+outside. This check uses no individual integer vectors $m_j$.
+The nearer layers $1\le k<3n$ and the whole tail are controlled
+together by \eqref{eq:C2a}.

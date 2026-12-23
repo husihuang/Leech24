@@ -1,0 +1,557 @@
+\apstart{H}{Geometry and numerical certificates}{From geometric estimates to numerical certificates}
+
+We check how the geometry of Appendix~\ref{s:A} enters \S\S\ref{s:1}--\ref{s:6}
+and Appendix~\ref{s:G}. The first two sections recombine the angle estimates and
+give a slight strengthening of \eqref{eq:A7}. The next three check endpoints
+and multiplicities. The last section compares the required formulas
+with the expressions actually assembled by three implementations.
+Only the stated rational data are used as exact inputs.
+
+\appsection{H.1}{Vertex and edge weights}
+
+Retain the notation of Appendix~\ref{s:A}. Write $\langle\,\rangle_v$ and
+$\langle\,\rangle_e$ for averages over $25$ vertices and $600$
+oriented edges, respectively, and set
+$Z_2=\langle\delta_{ij}^2\rangle_e$.
+
+\appsub{H.1.1}{The weighted off-diagonal terms}
+
+Use $y=kb-kby$ to rewrite the linear term in \eqref{eq:A3}. Denoting its
+right side by $R_i$, we have the identity
+\[
+\begin{aligned}
+ R_i={}&-c(1-m+\xi)h_i-\tfrac{25}2c\xi d
+          +\sum_{j\ne i}\Phi(b_{ij})\\
+       &+\xi\left[(\lambda-13/25)s_i^2-c\sum_jy_{ij}h_j\right]
+          +\frac{\xi c}{2}y^\top(I+X)y.
+\end{aligned}
+\tag{H1}\label{eq:H1}
+\]
+Here $c,k,\lambda,m,\xi$ are as in \S\ref{s:A.2}, $y_i=0$ and $y_j=y_{ij}$
+for $j\ne i$. The last term results from summing the
+$b_{jl}y_jy_l$ terms. We can discard it because $X\succeq-I$.
+Substitution of $\Phi(b_{ij})\ge E(x_{ij})/24$ gives \eqref{eq:A5}.
+
+For $w_i=1-\theta(h_i+d)$, pairing terms by $y_{ij}=y_{ji}$ gives
+\[
+\left\langle w_i\sum_jy_{ij}(h_j-h_i)\right\rangle_v
+       =\frac{\theta}{25}\sum_{i<j}y_{ij}(h_i-h_j)^2.
+\tag{H2}\label{eq:H2}
+\]
+Without the weights the left side vanishes. With the weights,
+$y_{ij}$ can have either sign. The operator norm estimate for
+$Y=(y_{ij})$ in Appendix~\ref{s:A} retains the effect of this term.
+
+\step{A Delaunay simplex testing the sign}
+Let $X$ have only the nonzero entries $x_{0j}=x_{j0}=1/6$ for
+$1\le j\le24$. Its operator norm is $\sqrt{24}/6<1$.
+Take $25$ vectors with positive definite Gram matrix $I-X$ and
+consider their simplex in their $24$-dimensional affine hull.
+The difference lattice has minimum squared length $2$, since for
+integral coefficients with $\sum a_i=0$ the squared length is
+$\sum a_i^2+a_0^2/3$. When $\sum a_i=1$ it is
+\[
+\sum a_i^2+(a_0^2-a_0)/3\ge1,
+\]
+with equality only for a single unit coefficient. Projecting the
+origin onto the affine hull reduces every such squared distance by
+$1/99$, since $(I-X)^{-1}\one=(15,7/2,\ldots,7/2)^\top$.
+Translating one vertex to the origin thus gives a Delaunay simplex
+of squared circumradius $98/99$.
+
+Here $h_0=3$, $h_j=-5/6$ and $y_{0j}=51/551$. Both sides of \eqref{eq:H2}
+are $80937/344375>0$. Replacing $h_j$ by $h_i$ inside the weighted
+sum would increase the lower bound from \eqref{eq:H1} by this difference
+times $\xi c$. On the edge $0j$ the squared distance of any barycentric
+combination of the remaining vertices to the midpoint exceeds its
+squared distance to the line by exactly $1/84$. The squared
+projection removed is $(1/6)^2/(2+2/6)$. Thus the negative sign
+of $-pU$ in \eqref{eq:A6} is essential when bounding the distance by the
+midpoint distance. This example tests the local simplex calculation
+and assumes no covering bound for the whole lattice.
+
+\appsub{H.1.2}{Signs before squaring}
+
+Return to the constants of \S\ref{s:A.4}, in particular $m=.7435$ and
+$\lambda=.07$. Let $Z=96\lambda w(1+.56x)^2$.
+On each of $[0,1/12]$ and $[1/12,1]$ the products $ZV,ZU$ are
+polynomials of degree at most seven. Map each interval affinely to
+$0\le t\le1$ and write
+\[
+B_i(t)=\binom7i t^i(1-t)^{7-i}\quad(0\le i\le7).
+\]
+For $P=Z(V-.056)$ and $Q=Z(1.06U-V)$, Table~\ref{tab:H1} gives the coefficients
+in this basis, multiplied by $10^7$ and rounded down.
+Subscripts $-$ and $+$ denote the first and second intervals.
+\begin{table}[!htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+\caption{Lower bounds for the Bernstein coefficients, with the indicated common scale.}\label{tab:H1}
+\begin{tabular}{@{}l*{8}{r}@{}}
+\toprule
+Piece & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 \\
+\midrule
+$P_-$ & 2 & 148007 & 296409 & 459741 & 652667 & 889858 & 1185844 & 1554872 \\
+$Q_-$ & 2349 & 125 & 2095 & 8368 & 20280 & 40578 & 73611 & 125535 \\
+$P_+$ & 1554872 & 5614174 & 18485892 & 58905450 & 139948226 & 244556783 & 284050825 & 43813128 \\
+$Q_+$ & 125535 & 696699 & 3579201 & 17190892 & 77850985 & 282772724 & 840073326 & 2131607941 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Since $\sum B_i=1$, the four rows and $x\ge0$ prove
+\[
+U\ge.056,\qquad .056<V<1.06U.
+\tag{H3}\label{eq:H3}
+\]
+For the lower bound on $U$, $x\ge0$ alone suffices.
+One can evaluate the original rational functions of Appendix~\ref{s:A} at $t=j/7$
+for $0\le j\le7$, multiply by $Z$ and solve the rational system.
+The degree bound makes the interpolation exact.
+Before squaring the comparison involving $V$, we must still verify
+the sign of the difference to be squared, as well as positivity
+of the other factors and denominators.
+
+\appsection{H.2}{An identity with nonnegative remainders}
+
+The strengthened estimate below avoids a case split on the vertex
+term. Write
+\[
+a_P=\tau\log(A/A_0),\qquad b_P=B/B_0.
+\]
+Under the hypotheses of \S\S\ref{s:A.1}--\ref{s:A.4},
+\[
+a_P+b_P>1+.00982d+.01 Z_2.
+\tag{H4}\label{eq:H4}
+\]
+
+\begin{proof}
+Let $a_1,a_2$ be the right sides of \eqref{eq:A4a} and \eqref{eq:A4b}, respectively,
+multiplied by $\tau$, and let $b_1$ be the oriented-edge average of
+the right side of \eqref{eq:A6}. Take
+\[
+\mathcal T=b_1+a_2+\theta d(a_1-1).
+\]
+This cancels $-\tau\theta d\langle E\rangle_e$ exactly.
+Use $k,c,j_0$ for the three edge integral coefficients of \S\ref{s:A.3}.
+Put $k_*=.9787$, $c_*=.0781$, $j_*=.0753$ and define
+\[
+\begin{aligned}
+ M_{ij}&=\sum_{l\ne i,j}\left[(x_{il}+x_{jl}-1/12)^2-L_1(x_{il})-L_1(x_{jl})\right],\\
+ R_1&=\frac{a}{12}
+       (4.9H_2-\langle h_i^3\rangle_v-h^\top Xh/25)+\frac{u_0}{12}H_2,\\
+ R_2&=\frac{a}{192}dH_2+\frac1{100}\langle U h_i^2\rangle_e,\\
+ R_3&=\left\langle\frac{(48\lambda w h_i+J)^2}{96\lambda w}\right\rangle_e
+              +\lambda(H_2-24\langle w h_i^2\rangle_e).
+\end{aligned}
+\]
+Here $h=(h_i)$ and $w=w(x_{ij})$ is the edge function, distinct
+from the vertex weights $w_i$. We have $M_{ij}\ge0$ since
+$x_{il},x_{jl}\ge0$. The bounds $h_i\le3.9$ and $X\preceq I$
+give $R_1\ge0$. Clearly $R_2\ge0$, and $R_3\ge0$ follows from
+$\sum_{j\ne i}w(x_{ij})\le1$.
+
+With $C_d,C_h,C_2$ of \S\ref{s:A.4.2} the exact decomposition is
+\[
+\begin{aligned}
+ \mathcal T={}&1+C_d d+C_h H_2+C_2d^2\\
+ &+pa\left[(k-k_*)Z_2+\frac{c_*-c}{12}H_2+\frac{j_0-j_*}{24}d^2\right]\\
+ &+\zeta\langle U M_{ij}\rangle_e+\frac{\zeta}{23}R_1+R_2+R_3.
+\end{aligned}
+\tag{H5}\label{eq:H5}
+\]
+For a check of the averages write $H_{ij}=h_i+h_j$ temporarily.
+Then
+\[
+\begin{aligned}
+ \langle U(H_{ij}-2\delta)^2\rangle_e
+  ={}&(5m/3+2a\cdot4.9/24)H_2+(25u_0/12)d^2\\
+      &+\langle4U\delta^2-8a h_i\delta^2\rangle_e-R_1,\\
+ .005\left\langle U\sum_{l\ne i,j}h_l^2\right\rangle_e
+  ={}&mH_2/8-R_2,\\
+ \langle h_i J\rangle_e
+  ={}&-\lambda H_2-\langle J^2/(96\lambda w)\rangle_e+R_3.
+\end{aligned}
+\]
+In the first line use
+$\langle U h_i^2\rangle_e=mH_2+a\langle h_i^3\rangle_v/24$
+and $\langle\delta h_i\rangle_e=H_2/24$.
+The second uses $\langle U\rangle_e=m-ad/24$.
+The denominator $96$ in the third comes from $4\cdot24$ on completing
+the square. Expand $\sum l_k^2$ as in \S\ref{s:A.4.1}, retaining $M_{ij}$,
+and use $k-48c+24j_0=-24/25$ to obtain \eqref{eq:H5}.
+
+The integral enclosures give $b_0>.06935772$.
+Since $R=\E z_*^{-p-1}/B_0=16/25+44b_0/3$,
+\[
+k=27R/46+22b_0/253,\qquad pa(k-k_*)>.011913.
+\]
+Using $C_h<0$, $H_2\le2d$ and the constants of Appendix~\ref{s:A} in \eqref{eq:H5} gives
+\[
+(1+\theta d)(a_P+b_P-1)
+ \ \ge\ \mathcal T-1
+ \ \ge\ .00982 d+.31d^2+.011913 Z_2.
+\]
+The first step also uses $b_P\ge0$.
+Since $0\le d\le1$, for $d+Z_2>0$ the right side strictly exceeds
+$(1+\theta d)(.00982d+.01Z_2)$. When $Z_2=d=0$ the simplex is
+regular, $a_P=0$ and $b_P=F(1/24)>1$. The last inequality is
+equivalent to $((1+pm)/(p+1))^{25}>m^{23}$. This proves \eqref{eq:H4}.
+\end{proof}
+
+The program \program{audit_geometry} treats $\delta_{ij},L_1(x_{ij})$,
+$E(x_{ij})$ and $J^2/(96\lambda w)$ as independent symmetric edge
+variables. Expand the original second moments and \eqref{eq:A6}. Each monomial
+involves at most three edges, allowing repetitions. Relabel all
+vertices together, retaining variable types and multiplicities.
+Monomials in one orbit have the same permutation average, so it
+suffices to check that the coefficients of the difference sum to
+zero on each orbit. For a marked vertex or ordered edge this average
+is exactly the required vertex or edge average. For \eqref{eq:H1} the program
+compares every coefficient at a fixed vertex. After eliminating $k$
+by the linear identity, the dependence on $c,j_0$ is affine.
+Three affinely independent tests suffice. The integral enclosures
+use the moments in \program{review_angles}.
+
+\appsection{H.3}{One weight for parity classes, edges and sublattices}
+
+Let $2L\subseteq E\subseteq L$ and $[L:E]=2^j$.
+For a nonzero parity class $C$ let $m(C)$ be its minimum squared
+length and $a(C)$ the number of lines attaining it. Distribute the
+weight chosen in Appendix~\ref{s:G} equally among the tied shortest lines,
+\[
+I^\#(v)=
+ \begin{cases}
+ 1/a(C)&v\in C\ne0\ \text{ and }q(v)=m(C),\\
+ 0&\text{otherwise}.
+ \end{cases}
+\]
+For every radial factor $F_0$,
+\[
+\sum_{0\ne v\in E}I^\#(v)F_0(q(v))
+   =2\sum_{0\ne C\in E/2L} F_0\left(\min_{v\in C}q(v)\right)
+   =\sum_{0\ne v\in E}I'(v)F_0(q(v)).
+\tag{H6}\label{eq:H6}
+\]
+Only finitely many terms contribute. Taking $F_0=1$ gives
+$2(2^{24-j}-1)$. The identity also applies to the window factors
+and the remaining part of the edge weight. To use $I^\#$ in
+pointwise comparisons, first prove the \emph{unsquared} inequalities
+for the admissible choices $I'=0,1$. Then take their convex
+combination. This step does not require interpolation between the
+squared expressions.
+
+Two nonparallel edges of the same class would violate compatibility
+of the triangulation after a translation identifying their midpoints.
+The empty sphere through the endpoints makes each edge shortest in
+its class. Thus every class gives at most one unoriented edge orbit
+and the factor two in \eqref{eq:H6} suffices to bound the edge sum.
+Scaling to $M=L/\sqrt2$ gives fundamental volume $D/4096$ and edge
+length $\sqrt{q(v)/2}$. Expanding the simplex determinant along its
+first column gives
+$24!\operatorname{vol}P=\ell_{ij}\,23!\operatorname{vol}P_{\rm proj}$,
+hence a factor $1/24$ in the normal section. Average first over
+$\binom{25}{2}=300$ unoriented edges and divide by two when converting
+lines to vectors. Thus
+\[
+\langle B^\#\rangle\le
+ \frac{4096\kappa_{23}}{24\cdot600D}
+ \sum_{v\ne0} I^\#(v)\sqrt{q(v)/2}\,
+                       F\left(\frac{q(v)/4-1}{f}\right).
+\]
+Here $B^\#$ uses the original angles and modified edge function.
+The denominator $24$ is independent of the multiplicity $a(C)$.
+
+For $R(L)^2\le2$, \S\ref{s:1} gives $a(C)=1$ or $24$, and $I^\#=I$.
+For $R(L)^2\le2+\eta$ use \eqref{eq:H6} or the selection in Appendix~\ref{s:G}.
+Here $f=1+25\eta/2$. With coefficients summing to zero the squared
+length for the original simplex is at most $f$ times the new one.
+This holds for the distance to each point on an affine line, so
+we may take the infimum over the line parameter. The angle integral
+exponents give factors $f^{12},f^{23/2}$. Use the larger $f^{12}$
+and average with the original volumes. Dividing by $1+1000\eta$
+gives \eqref{eq:G4}.
+
+\step{Lattice examples just beyond the threshold}
+In \eqref{eq:D2} the $24$ lines represented by $v_i=8e_i/\sqrt8$ belong to a
+single class since $(v_i\pm v_j)/2\in\Lambda$. None is longer than
+a shortest representative, by the sum bound $16$. By orthogonality
+and evenness the other lines have squared length at least $10$.
+Fix $0\le r\le23$. Let $U$ be spanned by the first $r$ coordinate
+axes, adjoining $e_{r+1}-e_{r+2}$ if $r<2$. Let $\Pi$ be orthogonal
+projection onto $U^\perp$ and take
+\[
+P^\top P=I+(\eta/2)\Pi,\qquad L=P\Lambda.
+\]
+A minimal vector $4(e_i-e_j)/\sqrt8$ is unchanged in length.
+Thus $L$ has minimum distance $2$ and $R(L)^2\le2+\eta$.
+Exactly $r$ of the indicated lines still have squared length $8$.
+When $r=0$ the minimum squared length in the class is $8+2\eta$.
+The old weight $I$ would give $2r/24$ in place of $2$.
+This also explains the need for selected vectors on $[8,8+4\eta]$.
+
+\appsection{H.4}{Reverse multiplicity of the quadruple switch}
+
+Use this section only for $g>0$. Measure deviations in units of
+$\sigma=g/8$ and denote the rescaled $s'$ of \S\ref{s:2.2} by $s_0$.
+Here $T=\sum t_i$ is the total deviation of the four input lines,
+all positive.
+
+Take the four lines $2e_i$ as one group. The sign vectors in four
+coordinates, up to overall sign, form two further groups according
+to their sign product. Taking half-sums of any one group in any
+order and orientation gives exactly the other two groups.
+For the first group this is immediate. Within each sign group
+distinct lines are orthogonal, and lines from different sign groups
+have inner product $\pm2$. Thus after division by two each group
+is an orthonormal basis, and the other eight lines have all coordinates
+$\pm1/2$ in that basis. Orthogonality within each group forces the
+sign product to be constant. Mapping the coefficients to the actual
+vectors still gives at most two reverse inputs even if the map is
+not injective. Distinctness within a group follows from the half-sum
+and half-difference argument of \S\ref{s:2.2}. Once the output short line and
+the other three lines are fixed, changes of order or orientation
+produce no further inputs.
+
+We check the strict inequalities used in the two switches.
+Let $P$ be the total deviation of a triple and the short line.
+If both switched groups have a negative line, let $F\ge0$ be the
+mean slack in the two inequalities preceding \eqref{eq:4}.
+If the sign triples differ only at $i$, with remaining positions
+$j,k$, then
+\[
+\begin{aligned}
+ P-6={}&F+(t_j-s_0+\alpha_j U_j)+(t_k-s_0+\alpha_k U_k)\\
+       &+(t_j+t_k+\alpha_j\alpha_k V_{jk})+2(t_i-1)\ge0.
+\end{aligned}
+\]
+Thus for $P<6$ all signs must reverse. Subtracting the upper bounds
+for the other two edges gives \eqref{eq:4}. The two signed lower bounds on
+an edge $jk$ shared by two triples sum to
+\[
+(8-T)+(t_j-s_0)+(t_k-s_0)>0.
+\]
+Hence the orientations on the common edge agree. Each of the four
+triangles has four sign patterns. Of the $4^4$ assignments exactly
+eight are compatible, corresponding to the $2^3$ orientations of
+the representatives modulo simultaneous reversal.
+
+After consistent orientation put
+$B_{ij}=|V_{ij}|$, $D_{ij}=t_i+t_j-B_{ij}$ and
+$r=(\sum_{i<j}B_{ij}-T)/4$.
+For each of the four triples $I$ we have
+$F_I=\sum_{\{i,j\}\subset I}B_{ij}-\sum_{i\in I}t_i+s_0-4\ge0$.
+If $u_i$ is the deviation after reversing just sign $i$, addition gives
+\[
+\begin{aligned}
+ 8(r-2)&=\sum_I F_I+\sum_i(t_i-s_0),\\
+ 4(u_i+1)&=4(t_i-1)+2(8-T)+4(r-2)
+                   +2\sum_{j<k,\ j,k\ne i}D_{jk}.
+\end{aligned}
+\tag{H7}\label{eq:H7}
+\]
+Thus $r\ge2$ and $u_i>-1$. The gap forces all $u_i$ to be positive.
+The three other lines in the group of the negative line have
+deviations at least $r$, so $r\le T/2$.
+For $T<6$ the condition $P<4$ guarantees the two negative lines
+needed above. For $T<8$ we have $s_0<2$, $P<6$. If one switched
+group were entirely positive, apply the already proved $T<6$ case
+in reverse from that group. The original group contains the short
+line, whose absolute deviation would have to be at least two.
+This contradicts $s_0<2$ and avoids circularity.
+
+Each of the three positive output deviations is strictly below
+$8-r\le6$. The rank bound gives at most $24$ choices of lines, so
+the required upper bound for reverse multiplicity is
+$2\binom{24}{3}=4048$. For \eqref{eq:8} intersect triples of the eight planes
+$d=1$, $u=0$, $d+u=2$, $v=0$, $v=3$, $v=u/3,u,3u$.
+The closed prism contains eight distinct resulting vertices.
+There are $18$ rows with $g>0$, $25$ values of $n$ and eight vertices,
+giving $3600$ exact nonnegativity tests in \program{audit_switch}.
+
+\appsection{H.5}{Two lattice tests of switching}
+
+These examples test only local hypotheses. The last orthogonal
+summand makes the covering radius greater than one.
+Use the scale of $M$ and take $\sigma=1/100$. In $D_4^*/D_4$
+write the three nonzero classes as
+\[
+v=e_1,\qquad s=\tfrac12(1,1,1,1),\qquad
+ c=\tfrac12(1,1,1,-1),\qquad v+c=s\pmod {D_4}.
+\]
+In $\rr^4\oplus\rr^m$ take all $(y,z)$ with $z\in\zz^m$ and
+\[
+y\in D_4+\sum_{\nu=1}^m z_\nu a_\nu.
+\]
+This is a full-rank lattice, with $2a_\nu\in D_4$.
+Take its orthogonal sum with $3\zz^{20-m}$. On the last summand
+use the ordinary squared norm. On the first two use the positive
+definite forms below.
+
+\step{Example 1}
+For $m=3$ and $(a_1,a_2,a_3)=(v,c,s)$ take
+$(1+2\sigma)q(y)+(1-2\sigma)q(z)$.
+
+\step{Example 2}
+For $m=2$ and $(a_1,a_2)=(v,c)$ take
+$(1+2\sigma)q(y)-\sigma(\sum_{i=1}^4 y_i)^2+(1-\sigma)q(z)$.
+
+In both cases $q(y)+q(z)$ is initially integral, and the deformed
+squared length is at least $1-2\sigma$ times the original one.
+For the minimum and the half-lattice gap about one it therefore
+suffices to enumerate original squared lengths at most four.
+Choose the $y$-coset by the parity of $z$ and check
+$-2\le z_i\le2$, $-4\le2y_i\le4$. The two counts of nonzero points
+are $398,244$. Both minimum squared lengths are two and every
+$u\in\tfrac12 M$ satisfies $|q_M(u)-1|\ge\sigma$, where $q_M$
+denotes the deformed form.
+
+Take the four coordinate lines in the first block and their two
+groups of signed half-sums. Table~\ref{tab:H2} gives their deformed
+deviations in units of $\sigma$.
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{6pt}
+\caption{Two tests of the switching rule.}\label{tab:H2}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Example & Axes & Even half-sums & Odd half-sums \\
+\midrule
+1 & $2,2,2,2$ & $2,2,2,2$ & $2,2,2,2$ \\
+2 & $1,1,1,1$ & $-2,2,2,2$ & $1,1,1,1$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Every line belongs to $\tfrac12 M$. Each entirely positive group
+has a negative representative in its coset, namely the unit vector
+of the $z$-block with the corresponding label. By the choice of
+$a_\nu$, the difference from any member of that group belongs to $M$.
+Example~1 shows that the strict inequality $T<8$ is needed under
+these local assumptions. In Example~2 two input classes with $d<2$
+give the same output containing a negative line. Thus the factor two
+in the reverse count cannot be replaced by one using the four-line
+switch alone. This does not assert optimality of $4048$.
+
+\step{Another strict endpoint}
+Equation \eqref{eq:27} requires $q<16/3$. Take mutually orthogonal $a,b,c$
+of squared length $16/3$, adjoin $(a+b+c)/2$ to the lattice they
+generate and take the orthogonal sum with $2\zz^{21}$. The minimum
+distance is two, and the three distinct parity labels sum to zero.
+No signed sum vanishes, since each $\pm a\pm b\pm c$ has squared
+length $16$. This explains the open endpoint in the triple relation.
+
+\appsection{H.6}{The expressions submitted for positivity tests}
+
+The program \program{audit_bridge} checks the symbolic expressions
+of \program{verify_analytic}, \program{crosscheck_radial} and
+\program{review_fourier}. It supplies the same parameters to the
+original routines that assemble the inequalities, replacing numerical
+operations and terminal tests in memory. Each
+$\Re\exp((a+ib)q+i\varphi)$ is retained as a formal variable labeled
+by $(a,b,\varphi)$. Powers are identified by their full bases and
+exponents. An independently written target is compared term by term
+without approximating exponentials. The original interval computations
+run separately to prove positivity.
+
+\appsub{H.6.1}{The original lattice and the intermediate lattice}
+
+Set $D_1=1+2(q/8-1)$ on pieces in $6\le q\le10$ and $D_1=1$
+elsewhere. At an endpoint with different denominators the two pieces
+certify the same inequality before multiplication.
+The first comparison in each implementation requires positivity of
+\[
+B=D_1 e^{a q}\left(g_*(q)-e^{-p_0 q}P_a(q)-D_g(q)\right).
+\]
+The exponent parameter $a$ is $p_0$ in the first two programs and
+zero in the third. It is unrelated to the coefficient subscript $a$.
+For an upper density bound alone put $g_*=0$. Positions $0$ through
+$69$ store Laguerre coefficients, position $70$ stores $\kappa$,
+and positions $70+i$ store $-10^8u_i$. For $g>0$ positions $91$
+through $96$ store the six $c_i$, also scaled by $10^{-8}$ in \eqref{eq:10}.
+The last entry when an edge weight is used is $\lambda$.
+
+On a selected interval compute $U,Z,V$ at $x=(q/4-1)/f$,
+using $f=1$ when $\eta=0$ and the value in Appendix~\ref{s:G} otherwise. Set
+\[
+\beta=\frac{.650353\lambda f^{12}}{600\cdot321.1342(1+1000\eta)}.
+\]
+Having proved $B>0$, check
+\[
+B^2 U^{23}Z^{25}>
+          \frac q2 D_1^2\beta^2 (ZV)^{25}e^{2a q}.
+\tag{H8}\label{eq:H8}
+\]
+This is the squared comparison after clearing denominators, since
+$F^2=V^{25}/U^{23}$. The primary test uses a lower bound for $B$
+and an upper bound for the exponential on the right.
+The audit introduces a distinct nonnegative variable for each
+one-sided rounding error. In the first comparison its coefficient
+must be nonpositive on the corresponding closed rational interval,
+which is checked in the Bernstein basis. The second comparison must
+keep the same lower bound for $B$ and use the correct direction
+for the exponential bound. The other two programs enclose the full
+expression on both sides. For the lower density bound of Appendix~\ref{s:A} check
+$-P_a>0$ separately and use $B=-P_a$, $\lambda=D_1=1$ and $a=p_0$
+in \eqref{eq:H8}, or move the exponential factor back to the left.
+
+On $E$ use $x=q/b$ with the same rule for $a$. The required test is
+\[
+-P_c(x)e^{(a-p_0)x}
+            -e^{a x}\left(z I+v\mathbf1_{bx<16/3}+\Psi(x)\right)>0.
+\]
+The rows \code{E0} and \code{E8} have no $v$-term and need no split
+at $16/3$. Every row using $v$ checks the strict endpoint.
+The dual polynomials for the original and intermediate lattices are
+tested from $2.56$ and $.64b$, respectively. For the tail on $E$,
+check $-P_c>1$ from $x=38$ and use $b\tau>p_0$.
+The upper density tail on $L$ starts at $q=10$ and the complex
+Gaussian tail at $q=48$, the latter still requiring the deduction \eqref{eq:33}.
+
+\appsub{H.6.2}{Coverage and sign tests}
+
+\step{Closed pieces}
+For each row collect the initial closed intervals actually submitted
+and check that adjacent pieces meet. For $g>0$ only the open gap
+$(8-g,8+g)$ may be omitted. Both endpoints must remain.
+For $g=0$ check both selections at $q=8$. In Appendix~\ref{s:G} also check the
+selected case on $8\le q\le8+4\eta$.
+
+\step{Breakpoints}
+The windows, the split $q=4+f/3$ and the definition of $V_g$
+specify all internal breakpoints. For each coordinate of $V_g$,
+recover the affine extension from the two trisection points of the
+open piece and compare it with the actual endpoint definition.
+This checks the jumps at $d=2,4$ and $t=2$ separately.
+On $E$ first convert the intervals back to $q=bx$.
+
+\step{Polynomial coefficients}
+If $L_m^{11}(2p_0q)=\sum_j b_j q^j$, the Laguerre differential
+equation gives $(j+1)(j+12)b_{j+1}=-2p_0(m-j)b_j$ with
+$b_0=\binom{m+11}{11}$. This gives a third construction in addition
+to the binomial expansion and three-term recurrence. Check both
+the direct and transformed polynomials.
+
+\step{Manuscript tables}
+Read the six tables of the main text from the English \LaTeX{}
+source. Check the bounds on density, trace and sum of squares,
+the auxiliary sublattice estimates, tangents, and the inputs and
+coverage for each $j$ in the final fifteen rows. The numerical
+inequalities and tangent values are recomputed in the original
+programs.
+
+The implementations use $36$ pairs of Laguerre polynomials.
+The initial intervals in the three checks number $3526,8184,3013$,
+or $14723$ in total, with $14638$ unsquared identity checks, $3354$
+squared edge-weight comparisons and $19247$ checks of signed error
+coefficients. Five tests deliberately double the edge weight, enlarge
+six coefficients by a factor of ten, reverse the exponential error,
+reverse the constant phase, or omit the selected state of a window
+on the extended interval. Each must fail at the designated comparison.
+No source file is modified.
+
+These checks can detect errors in coefficients, subdivisions and
+inequality directions. Their targets are mathematical expressions
+entered by hand. The geometric deductions, Poisson transformations,
+classification arguments and validity of the enclosure algorithms
+require their own proofs.

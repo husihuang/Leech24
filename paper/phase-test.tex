@@ -1,0 +1,58 @@
+\appsection{I.3}{A test that detects phase errors}
+
+The absolute value in \eqref{eq:22} could conceal errors in \eqref{eq:21}.
+The program \program{review_phase} tests the identity before taking
+absolute values. With indices starting at $0$, adjoin to $D_{24}$
+the vectors
+\[
+\frac{e_0+e_1}2+e_{23},\qquad \frac{e_1+e_2}2,\qquad
+ \frac{e_3+e_4}4+\frac{e_{23}}2,\qquad \frac{e_3+e_5}3.
+\]
+The quotient of this test lattice is $C_2\times C_2\times C_4\times C_3$,
+where $C_i$ denotes the cyclic group of order $i$. Reduction modulo
+$\zz^{24}$ separates all $48$ representatives, and multiplying each
+generator by its stated order gives an element of $D$. Here $d=3$,
+$\ell=1$. The nonzero radical element lifts to
+$r=-(e_3+e_4)/2+e_{23}$ and we may take $k_0=e_3$. The example tests
+the transformation formula alone and imposes no minimum-distance
+condition.
+
+Set $a=\pi$, $f=7\pi/4$, and let $Q$ be diagonal with the triple
+$7/8,1,9/8$ repeated eight times. Taking square roots eigenvalue by
+eigenvalue gives
+\[
+w=\pi^{-12}\sqrt{\det Z}
+             =\prod_{\lambda=7/8,1,9/8}
+                         \big(\lambda+i(2-7\lambda/4)\big)^4.
+\]
+Its real part is less than $-1$, so taking the principal square root
+of the full determinant gives the opposite sign. Split the sum on
+$D$ by the indicator $(1+(-1)^{\sum m_i})/2$. On the dual side use
+$D^*=\zz^{24}\cup(\zz^{24}+\one/2)$. Both sums now separate into
+products of one-dimensional series. The program compares $2w\Theta$
+with the double sum in \eqref{eq:21}, checks the average over the eight
+translations and compares the real sums before and after the
+second Poisson summation.
+
+Use units of $2^{-640}$, enclosing $\pi$ by the alternating series
+for $\pi/4=2\arctan(1/3)+\arctan(1/7)$. In $e^{\pi(u+iv)}$ with
+$u\le0$, reduce $v$ modulo $2$ and replace the exponential by zero
+for $u\le-216$. Otherwise divide the exponent by $1024$ and round
+down in each coordinate. Its modulus is below $1$, the error below
+three units, and the real part stays nonpositive. On the intervening
+segment the exponential has derivative of modulus at most $1$.
+Evaluate the degree-$125$ Taylor polynomial by nested multiplication.
+Each complex rounding loses less than two units, with propagated
+error below $2\sum_{j\ge0}1/j!<6$ units and tail below one unit.
+Starting at ten units, ten squarings with error update $E\mapsto3E+2$
+give error below $2^{-620}$ per term.
+
+Keep $|m|\le20$ in each series. The quadratic decay coefficient is
+at least $\pi/2$ and the real shift has magnitude at most $5/2$.
+The two tails sum to less than $4\cdot2^{-512}$. Each series has
+error below $2^{-509}$ and modulus below $42$. Multiply without
+further rounding. For at most $1024$ products the error is below
+$1024\cdot24\cdot42^{23}2^{-509}<2^{-370}$. Computed discrepancies
+are below $2^{-365}$ and stay below $2^{-360}$ after factors of at
+most $8$ and the errors are included. Reversing the shift or the
+constant phase, or changing the square-root branch, fails the test.

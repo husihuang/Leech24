@@ -1,0 +1,1060 @@
+\apstart{C}{Rigidity by displacement of deep holes}{Rigidity by displacement of deep holes}
+
+We prove the deformation theorem used in \S\ref{s:7}. All notation in this
+appendix is local. Let $\Lambda$ be the Leech lattice in \eqref{eq:D2}, with
+minimum squared length $4$ and covering radius $\sqrt2$ (Appendix~\ref{s:E}).
+Write $q(x)=\|x\|^2$ and $H[x]=x^\top Hx$.
+
+\begin{theorem}\label{th:rigid}
+Let $P$ be an invertible real matrix. Suppose that $P\Lambda$ has
+minimum distance at least $2$ and that
+\[
+\boxed{\qquad \operatorname{tr}(P^\top P)<126/5=25.2\qquad}.
+\]
+Then $P$ is orthogonal or $R(P\Lambda)>\sqrt2$.
+\end{theorem}
+
+By the second moment of the minimal shell, the trace condition says
+that the images of its vectors have mean squared length less than
+$4.2$. The numerical certificates are included in
+\program{verify_rigidity}.
+
+\appsection{C.1}{Outline of the argument}
+Suppose that $R(P\Lambda)\le\sqrt2$. To contradict this assumption
+it suffices to find a deep hole, an automorphism of $\Lambda$ and
+a small displacement of the transformed center that leaves every
+point of $P\Lambda$ at distance greater than $\sqrt2$.
+
+A displacement that works for the nearest points may bring a more
+distant point inside the ball. For holes of types $4A_6$ and $3A_8$
+we can quantify this risk exactly. On each cycle the inner products
+of an exterior point with the nearest points, measured from the
+center, form a constant vector minus a nonnegative integral vector.
+The sum of the entries subtracted is the same on every cycle.
+Thus a single sum of means of nonnegative weights controls the
+loss for \emph{all} exterior points. In \S\ref{s:C.2} we minimize this sum
+by linear programming. In \S\ref{s:C.3} we bound it by polynomials that
+can be averaged over the automorphism group. Sections
+\ref{s:C.4}--\ref{s:C.7} show that the average lies strictly below
+the permitted value. With the density bound available in \S\ref{s:7}, one
+can replace \S\S\ref{s:C.6}--\ref{s:C.7} by \S\ref{s:C.8}.
+
+\appsection{C.2}{A simultaneous bound for every exterior point}
+
+Write
+\[
+Q=P^\top P=I_{24}+H,\qquad \mu=\operatorname{tr}H/24.
+\]
+Since $P$ preserves the minimum distance bound, $H[x]\ge0$ for
+$x\in\Lambda$ with $q(x)=4$. Dividing this shell by $2$ gives a
+spherical $11$-design (see \S\ref{s:D.3} and \cite{ck}).
+The second moment gives $\mu\ge0$. If $\mu=0$, all the values on
+the shell vanish and the fourth moment gives $\tr(H^2)=0$.
+Henceforth take $\mu>0$ and put
+\[
+J=1/\mu,\qquad D=H/\mu-I_{24},\qquad
+h=\max(0,-\lambda_{\min}(H)/\mu).
+\]
+We shall prove $J\ge23$ and $0<h\le2.3$ in \S\ref{s:C.5}.
+
+Let $n=7$ or $9$ and $r=24/(n-1)$. For the hole $c$ of type
+$rA_{n-1}$ constructed in \S\ref{s:D.6}, write the vectors from $c$ to its
+nearest points as $y_{ji}$, with $1\le j\le r$ and
+$i\in\zz/n\zz$. The squared distances are $4$ between components,
+$6$ between neighbors on a cycle, and $4$ for all other distinct
+pairs. The components are therefore mutually orthogonal, each with
+Gram matrix the cycle Laplacian $G$, whose diagonal entries are $2$
+and whose entries on edges are $-1$. In particular $\sum_i y_{ji}=0$
+and $nc\in\Lambda$. We may apply any common lattice automorphism to
+the center and the configuration.
+
+For $x\in\Lambda-c$ we have
+\[
+q(x)=2+2k/n,\qquad k\in\mathbb Z_{\ge0}.
+\]
+Indeed, compare $q(x)$ with the squared distance of a nearest point
+and use evenness, integrality and $nc\in\Lambda$. If $k\ge1$, every
+$x-y_{ji}$ is a nonzero lattice vector. Putting
+$m_{ji}=q(x-y_{ji})/2-2$ gives, for every component,
+\[
+\boxed{\quad \langle x,y_{ji}\rangle=k/n-m_{ji},\qquad
+m_{ji}\in\mathbb Z_{\ge0},\qquad \sum_i m_{ji}=k \quad}.
+\tag{C1}\label{eq:C1}
+\]
+
+Set $d_{ji}=H[y_{ji}]/\mu$ and $z_j=n^{-1}\sum_i d_{ji}$.
+We seek vectors $w_j\ge0$ such that
+\[
+G w_j<d_j\quad\text{entrywise},\qquad
+ \sum_j\overline w_j<L_n:=\frac{2}{n}(J-(n+1)h),\qquad
+ \overline w_j=\frac1n\sum_i w_{ji}.
+\tag{C2}\label{eq:C2}
+\]
+Given such weights, set $2b=\mu\sum_{ji}w_{ji}y_{ji}$ and move the
+center to $P(c+Q^{-1}b)$. Its squared distance from $P(c+x)$ is
+\[
+Q[x]-2\langle b,x\rangle+b^\top Q^{-1} b.
+\]
+For $k=0$ the first two terms sum to more than $2$ by the first
+condition in \eqref{eq:C2}, since the list contains all nearest points.
+For $k\ge1$, \eqref{eq:C1} gives
+$2\langle b,x\rangle\le\mu k\sum_j\overline w_j$.
+Thus the first two terms sum to at least
+\[
+(1-h\mu)(2+2k/n)-\mu k\sum_j\overline w_j
+ \ge 2+\mu k\left(L_n-\sum_j\overline w_j\right)>2,
+\]
+where the second inequality uses $k\ge1$. This proves sufficiency
+of \eqref{eq:C2}.
+
+\step{An exact identity for the exterior}
+We give a second derivation that checks the sign of the displacement
+and completeness of the list. Put $a=(q(x)-2)/2$ without assuming
+a sign. If $x$ is outside the list, then for every listed point
+\[
+m_{ji}=\tfrac12q(x-y_{ji})-2\in\mathbb Z_{\ge0},
+ \qquad \langle x,y_{ji}\rangle=a-m_{ji}.
+\]
+Summation around a cycle gives $na=\sum_i m_{ji}=k$, the same integer
+for every cycle. If $k=0$, all the inner products vanish. The
+cycles together span the ambient space, so $x=0$, contradicting
+$q(x-y_{ji})\ge4$. This also proves $k\ge1$ without using $nc\in\Lambda$.
+
+Allow a target squared radius $2+\epsilon\mu$, with $\epsilon\ge0$.
+Write $D_x$ for the squared distance from the new center to $P(c+x)$.
+For arbitrary real weights put
+\[
+v_{ji}=w_{ji}-\min_i w_{ji},\qquad W=\sum_j\overline v_j,\qquad
+ H_+=H+h\mu I\succeq0.
+\]
+Subtracting constants on individual cycles leaves both $b$ and $Gw_j$
+unchanged. For a nearest point,
+\[
+D_{y_{ji}}-2-\epsilon\mu
+   =b^\top Q^{-1}b+\mu\big(d_{ji}-(Gw_j)_i-\epsilon\big).
+\]
+For any other point, substitution of \eqref{eq:C1} gives the identity
+\[
+\begin{aligned}
+ D_x-2-\epsilon\mu={}&b^\top Q^{-1}b+H_+[x]\\
+ &+\mu\left[k(L_n-W-\epsilon)+(k-1)(2h+\epsilon)
+                         +\sum_{ji}v_{ji}m_{ji}\right].
+\end{aligned}
+\tag{C2a}\label{eq:C2a}
+\]
+Indeed, $-2\langle b,x\rangle=-\mu kW+\mu\sum v_{ji}m_{ji}$.
+Thus $W<L_n-\epsilon$ gives a positive margin of at least
+$\mu k(L_n-W-\epsilon)$ at every exterior point.
+For the nonnegative weights in \eqref{eq:C2}, $W\le\sum_j\overline w_j$.
+The same identity applies to \eqref{eq:F2} with $\epsilon>0$. In particular
+the estimate is uniform over the infinitely many exterior points.
+
+\appsub{C.2.1}{The cost on one cycle}
+
+For $z=n^{-1}\sum_i d_i>0$, define
+\[
+\tau(d)=\min_{w\ge0,\ Gw\le d}\overline w
+ =\max_{\substack{p\ge0\\Gp\ge-\mathbf1}} -\frac1n p^\top d.
+\tag{C3}\label{eq:C3}
+\]
+The primal has a strictly feasible point. Solve
+$Gw=d-z\one$ and add a constant to make $w>0$. The equality in \eqref{eq:C3}
+is linear programming duality, with multiplier $p/n$ on $Gw\le d$.
+If every $z_j>0$ and $\sum_j\tau(d_j)<L_n$, mix an optimum on each
+cycle with a sufficiently small proportion of the strictly feasible
+point. The result satisfies \eqref{eq:C2}.
+
+The recession cone of the dual consists of nonnegative constant
+vectors, since $Gp\ge0$ implies $Gp=0$. For $z>0$ the objective
+strictly decreases in every nonzero recession direction.
+It is enough to test vertices. On a positive support $S$, set all
+other entries to zero and choose $|S|$ independent tight constraints
+$(Gp)_i=-1$. Enumerating the supports and choices of rows, solving
+the equations and checking feasibility gives Table~\ref{tab:C1}.
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{6pt}
+\caption{Vertices of the cycle polyhedron.}\label{tab:C1}
+\begin{tabular}{@{}crr@{}}
+\toprule
+Length $n$ & Vertices & Dihedral orbits \\
+\midrule
+7 & 92 & 12 \\
+9 & 355 & 31 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\appsub{C.2.2}{A second enumeration for odd cycles}
+
+To check the treatment of degenerate vertices, we give an enumeration
+that avoids choosing independent rows. Let $n$ be odd and
+$u=\one+Gp$. The origin is a vertex. Every other vertex has a zero
+coordinate, since otherwise a small constant could be added or
+subtracted. Fix the zeros and consider the intervening positive runs.
+Write one run as $p_0=p_d=0$, $p_i>0$ for $1\le i<d$, allowing the
+two boundary zeros to coincide on the cycle. With $s=p_1$ and
+$t=p_{d-1}$ we have $0<s,t\le1$. Taking successive differences
+and summing gives
+\[
+\begin{aligned}
+ p_i&=is+i(i-1)/2-\sum_{j<i}(i-j)u_j,\\
+ \sum_{j=1}^{d-1}u_j&=d-1+s+t.
+\end{aligned}
+\]
+The sum in the first line starts at $j=1$. On each run we can use the
+interior $u_j$ in place of the $p_j$ as coordinates. The Laplacian
+with zero boundary values is positive definite, since its quadratic
+form is the sum of squared successive differences.
+
+For any collection of runs, the number of strictly positive interior
+$u_j$ at a vertex cannot exceed the number of tight constraints
+$u_i\ge0$ at adjacent zeros. Otherwise there is a nonzero variation
+of those free coordinates preserving all tight constraints, and a
+sufficiently small perturbation in either direction is feasible.
+
+Every run has at least one positive interior $u_j$. If it has exactly
+one, the two recurrences from the ends meet at $j$ and give
+\[
+js+j(j-1)/2=(d-j)t+(d-j)(d-j-1)/2.
+\]
+The intervals $(k(k-1)/2,k(k+1)/2]$ for positive integers $k$ are
+disjoint. Hence $j=d-j$ and $s=t$. If the cycle has no consecutive
+zeros, it has as many runs as zeros. Each run then has exactly one
+positive $u_j$, so the even integers $d$ sum to the odd integer $n$,
+a contradiction.
+
+Group runs into clusters separated by at least two consecutive zeros.
+Suppose a cluster has $a\ge2$ runs, with $b$ tight constraints at
+its two outer boundary zeros. Each such constraint forces the
+adjacent end value to be $1$, while the opposite end of that run
+shares a zero with a neighboring run and is strictly less than $1$.
+Thus $b$ distinct runs each have at least two positive interior $u_j$.
+There are at least $a+b$ free coordinates and at most $a-1+b$ tight
+constraints, a contradiction.
+
+It follows that every two successive runs are separated by at least
+two zeros. A run has at most two positive interior $u_j$. If it has
+one, at least one boundary constraint is tight and $s=t=1$.
+If it has two, both are tight, again giving $s=t=1$. The recurrence
+now yields
+\[
+\sum_j u_j=d+1,\qquad \sum_j j u_j=d(d+1)/2.
+\]
+Enumerate a single index $j=d/2$ or a pair $j<d/2<k$, solve these
+two equations and recover $p_i$ by recurrence, retaining only positive
+interior solutions. Conversely, the zero coordinates, zero $u_j$ and
+tight boundary constraints uniquely determine each such solution,
+so it is a vertex. Starting with two consecutive zeros, successively
+adjoin a zero or a whole run and then restore all rotations.
+The implementation in \program{review_deformation} reproduces Table~\ref{tab:C1}.
+
+\appsub{C.2.3}{Two counterexamples without nonnegativity}
+
+It does not suffice to impose $Gw<d$ and a bound on the unadjusted
+means alone. Consider
+\[
+H=\frac3{220}(I-2e_3e_3^\top),\qquad
+ \mu=1/80,\qquad h=12/11,\qquad Q=I+H.
+\]
+Here $e_3$ is the third coordinate vector, counting from $1$.
+The minimum distance is still $2$. For $q(x)=4$ the numerators
+in \eqref{eq:D2} have absolute value at most $4$. In the odd case a larger
+entry gives a sum of squares at least $25+23>32$, and in the even
+case one entry already exceeds the budget. Thus $x_3^2\le2$, with
+equality for numerator $4(e_1+e_3)$. All other nonzero squared
+lengths are at least $6$ before deformation and remain greater than
+$4$ after multiplication by $217/220$.
+
+Use the cyclic order in \code{hole_witness.json}, starting at $0$.
+Dividing each of the following vectors by $\sqrt8$ gives a lattice
+point. Write $x$ for its difference from the corresponding center.
+\[
+\begin{aligned}
+ z_7={}&(7,-1,1,1,-1,-1,-3,-3,-1,-1,1,-1,\\
+        &\quad -1,1,-1,-1,3,1,-1,-1,1,-1,-1,-1),\\
+ z_9={}&(4,0,2,2,-2,-2,-2,0,-2,-2,0,2,\\
+        &\quad -2,-2,2,2,-2,2,-2,0,2,0,0,0).
+\end{aligned}
+\]
+Substitution in \eqref{eq:D2} and \eqref{eq:C1} gives $k=1$ in both cases.
+The positions $t_j$ of the unique $1$ on each cycle are $(0,0,2,0)$
+and $(0,1,1)$, respectively. Take
+\[
+g_i=\frac{n^2-1}{12n}-\frac{i(n-i)}{2n}\quad(0\le i<n),\qquad
+ w_{ji}=-\frac74 n g_{i-t_j}.
+\]
+Subscripts are cyclic. Since $Gg=e_0-\one/n$, the mean on each cycle
+is zero and $Gw_j=\tfrac74(\one-ne_{t_j})$.
+Taking inner products with all cycle generators gives
+$2b=(7/4)\mu n x$. In Table~\ref{tab:C2} the last column is the squared distance
+of $P(z_n/\sqrt8)$ from the displaced center.
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{4.1pt}
+\caption{A signed displacement can pass the inner tests and fail on the first outer shell.}\label{tab:C2}
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+$n$ & $\min(d-Gw)$ & $W$ & $L_n$ & $D_x$ \\
+\midrule
+7 & $163/2156$ & 28 & $224/11$ & $120878065593/61048537088$ \\
+9 & $113/1188$ & 35 & $1520/99$ & $15407505103/8409747456$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Every nearest point has squared distance greater than $2$, yet in
+both examples the exterior point has squared distance less than $2$.
+The adjusted cost $W$ exceeds the allowed value in each case.
+Thus one must retain nonnegativity in \eqref{eq:C2} or use $W$ as in \eqref{eq:C2a}.
+The same matrix with $w=0$ satisfies \eqref{eq:C2}, so the examples concern
+the relaxed test alone. See \program{audit_exterior} for the calculations.
+Section~\ref{s:F.8} gives examples with nonnegative weights and
+excessive cost, including one in which all the first six exterior
+shells pass and a specified point of the seventh shell enters the ball.
+
+\appsection{C.3}{Quartic bounds using adjacent directions}
+
+For $n=7,9$, choose a symmetric circulant matrix $C$ with row sums
+equal to $1$ as follows.
+\[
+(Cd)_i=
+ \begin{cases}
+ (2d_i+d_{i-1}+d_{i+1})/4,&n=7,\\
+ (5d_i+3d_{i-1}+3d_{i+1}+d_{i-2}+d_{i+2})/13,&n=9.
+ \end{cases}
+\]
+Each $d_i\ge-2h\ge-4.6$, and the same lower bound holds for $z$
+and $(Cd)_i$. Write $x^*=(x-2)/4$. Each certificate specifies a
+positive $L$ and three polynomials $P_0,P_1,P_2$ of degree at most
+four. The last two have no constant or linear term. Put
+\[
+\mathcal A(d)=P_0(z^*)+\frac1n\sum_i\left(P_1(d_i^*)+P_2(((Cd)_i)^*)\right).
+\]
+The required inequalities are
+\[
+z\le0\ \Longrightarrow\ \mathcal A(d)\ge L,\qquad
+ z>0\ \Longrightarrow\ \mathcal A(d)\ge\tau(d)\ge0.
+\tag{C4}\label{eq:C4}
+\]
+For $n=7$ we use $L=3,3.8,4.9,6.1$, and for $n=9$ we use
+$L=5,6.75,10,18$.
+
+\step{Certificates for \eqref{eq:C4}}
+For each vertex representative $p$, take a rational number $t$ and
+a rational vector $u$. The expression $\mathcal A(d)+p^\top d/n$
+is the sum of the first line below and the coordinate averages of
+the next two lines,
+\[
+\begin{aligned}
+ &P_0(z^*)+t z,\\
+ &P_1(d_i^*)+\big(p_i-t-(Cu)_i\big)d_i,\\
+ &P_2(((Cd)_i)^*)+u_i(Cd)_i.
+\end{aligned}
+\]
+This follows from symmetry of $C$ and $\sum d_i=nz$.
+Bound the first line below on $z\ge0$ and each of the other two
+on $[-4.6,\infty)$. If the resulting sum is nonnegative, we have
+the required bound for $p$. For $z\le0$ use $p=0$ with a separate
+choice of slopes, restrict the first line to $[-4.6,0]$ and require
+the sum to be at least $L$. Rotations and reflections preserve both
+$C$ and $G$, so it suffices to test one representative per orbit.
+
+On a bounded interval the verifier converts the quartic to the
+Bernstein basis and uses the least coefficient as a lower bound,
+bisecting when necessary. On an unbounded interval it splits at
+$x^*=16$ and checks nonnegativity of the translated coefficients
+to the right of the split. Each sum of lower bounds exceeds its
+target by at least $.00148$. An independent computation in
+\program{review_deformation} uses derivative signs and second-order
+remainders at stationary points and gives margins greater than
+$.0015$. Both tests use only rationals.
+
+Consequently, a contradiction follows as soon as some automorphism
+and some choice of hole and certificate give
+\[
+\sum_{j=1}^r\mathcal A(d_j)<\min(L,L_n).
+\tag{C5}\label{eq:C5}
+\]
+Indeed, every summand is nonnegative, so all $z_j$ must be positive
+and the total primal cost is less than $L_n$.
+
+\appsection{C.4}{Averaging over automorphisms}
+
+Set $s_m=\tr(D^m)$. We have $\tr D=0$. If $s_2=0$, the map is a
+uniform enlargement up to isometry and violates the covering bound
+already at $c$. We may therefore write
+\[
+V=s_2/312>0,\qquad g=s_3/(7s_2),\qquad W=s_4/s_2.
+\]
+Here $W$ denotes a trace ratio, independently of the displacement
+cost in \S\ref{s:C.2}. Draw $U$ uniformly from $\Aut(\Lambda)$ and transform
+the hole and its nearest points together. For a real traceless
+symmetric matrix $B$ set $\xi=\tr(U^\top DUB)$ and
+$p_m=\tr(B^m)$. We have
+\[
+\begin{aligned}
+ &\mathbb E\xi=0,\quad \mathbb E\xi^2=s_2 p_2/d_0,\quad
+ \mathbb E\xi^3=c_3s_3p_3,\\
+ &\mathbb E\xi^4=\frac{3s_2^2p_2^2}{d_0(d_0+2)}
+      +c_4(s_4-\alpha s_2^2)(p_4-\alpha p_2^2),\\
+ &d_0=299,\quad \alpha=\frac{(2d_0-1)/24+1/2}{d_0+2},\\
+ &c_3=\frac8{24\cdot26\cdot28}\frac{24^2}{23\cdot22},\qquad
+ c_4=\frac{48/(24\cdot26\cdot28\cdot30)}
+ {(23/24)^4+23/24^4-\alpha(23/24)^2}.
+\end{aligned}
+\tag{C6}\label{eq:C6}
+\]
+
+\step{Why finite averaging suffices}
+Section~\ref{s:D.5} proves that these moments coincide with those for
+the full orthogonal group. Two published results provide an alternative
+check. The complexified natural representation of $\Aut(\Lambda)$ is
+orthogonal, so its even trace moments are the dimensions of the
+corresponding spaces of invariant tensors. The row for $2\mathrm{Co}_1$
+in \cite[Table~I]{gt} gives the same dimensions as the orthogonal
+group through degree six and dimension $106$ in degree eight, where
+the orthogonal group gives $105$. There is a nonzero invariant
+alternating $8$-form \cite{ct}. Its orthogonal average vanishes, since
+each possibly nonzero coordinate changes sign under a coordinate
+reflection. It therefore spans the extra dimension. Contracting any
+pair of indices against a symmetric matrix kills this form. As group
+averaging is orthogonal projection, the extra dimension makes no
+contribution to \eqref{eq:C6}.
+
+\step{Determining the constants}
+Let $E_i$ be a Frobenius orthonormal basis of the traceless symmetric
+matrices. The orthogonal projection formula gives
+\[
+\sum_i E_i^2=(d_0/24)I_{24},\qquad
+ \sum_i E_i B E_i=(1/2-1/24)B.
+\]
+Hence $\Delta p_4=4((2d_0-1)/24+1/2)p_2$ and
+$p_4-\alpha p_2^2$ is harmonic. By orthogonal diagonalization the
+invariants in degrees two and three are spanned by $p_2$ and $p_3$,
+respectively, and those in degree four by $p_2^2$ and $p_4$.
+Summing over the basis determines the second moment.
+Taking the Laplacian of the fourth moment gives $12s_2\E\xi^2$
+and fixes the first term. The remainder is harmonic separately in
+$B$ and $D$, so it is proportional to the product of their harmonic
+quartics. To find $c_3,c_4$ take $D=vv^\top-I_{24}/24$ for a unit
+vector $v$. The third and fourth spherical moments of $v^\top Bv$
+have numerators $8p_3$ and $12p_2^2+48p_4$ and denominators
+$24\cdot26\cdot28$ and $24\cdot26\cdot28\cdot30$, respectively.
+These follow by dividing the corresponding moments for independent
+standard normal coordinates by the radial moments. Substitution gives
+the constants in \eqref{eq:C6}.
+
+On a component take weights $a_i$ with $\sum a_i=1$ and put
+\[
+B=\sum_i a_i y_i y_i^\top-I_{24}/12.
+\]
+After the transformation, $\sum_i a_i d_i=2+\xi$, so the starred
+variable is $\xi/4$. We compute
+\[
+p_j=\operatorname{tr}\big(\operatorname{diag}(a)G-I_n/12\big)^j
+             +(24-n)(-1/12)^j
+\]
+by equality of the traces of positive powers of $AB$ and $BA$ for
+rectangular factors of compatible sizes. Use successively uniform
+weights, a point mass, and a row of $C$. By \eqref{eq:C6} the expectation of
+the left side of \eqref{eq:C5} is
+\[
+a_0+V(a_2+a_{22}V+a_3 g+a_4 W),\qquad a_3<0,\quad a_4>0.
+\tag{C7}\label{eq:C7}
+\]
+The routine \code{mean_coeff} computes the five rational coefficients
+for each certificate. The computation uses only linearity of expectation
+and requires no independence between components.
+
+\appsub{C.4.1}{A check by averaging over two orthonormal vectors}
+
+Once the orthogonal average is justified, the fourth moment for fixed
+$B$ has the form $a s_2^2+b s_4$. Take a uniformly distributed ordered
+orthonormal pair $v,w$. Testing with $D=vv^\top-I/24$ gives
+\[
+(23/24)^2a+\big((23/24)^4+23/24^4\big)b
+         =M:=\frac{12p_2^2+48p_4}{24\cdot26\cdot28\cdot30}.
+\]
+Testing instead with $D=vw^\top+wv^\top$ gives
+\[
+4a+2b=\frac{48}{23\cdot25}
+  \left(\frac{p_2^2+2p_4}{24\cdot26}
+       -2\frac{2p_2^2+8p_4}{24\cdot26\cdot28}+M\right).
+\]
+Indeed the latter variable is $2v^\top Bw$, with fourth moment
+conditional on $v$ equal to
+\[
+ \frac{48}{23\cdot25}\big(v^\top B^2v-(v^\top Bv)^2\big)^2.
+\]
+Averaging over $v$ gives the stated formula. In particular, the
+numerator of $\E[(v^\top B^2v)(v^\top Bv)^2]$ is $2p_2^2+8p_4$.
+The two equations are linearly independent. The first choice of $D$
+alone suffices for degrees two and three. This method reproduces all
+five coefficients of \eqref{eq:C7} for each of the eight certificates.
+
+\appsection{C.5}{Constraints from the minimal shell and norm-eight frames}
+
+\appsub{C.5.1}{Partial sums of eigenvalues}
+
+Let $\delta_1\ge\cdots\ge\delta_{24}$ be the eigenvalues of $D$.
+Choose $x$ uniformly on the normalized minimal shell and set
+$Y=x^\top Dx$. Then $1+Y\ge0$. For $1\le k<24$ let $z$ be the
+squared length of the projection of $x$ onto the first $k$
+eigendirections, and put $S_k=\sum_{i\le k}\delta_i$.
+For every polynomial $p$ of degree at most two,
+\[
+0\le\mathbb E(1+Y)p(z)^2
+ =\mathbb E\left(1+S_k\,\frac{24z-k}{k(24-k)}\right)p(z)^2.
+\]
+Indeed the $11$-design property transfers the expectation to the
+continuous sphere, where we condition on $z$ and use rotational
+symmetry within each of the two summands. The moments of $z$ are
+$M_j=\prod_{i=0}^{j-1}(k+2i)/(24+2i)$.
+
+The verifier tests $S=34.4$ for $k=1$, $S=3.3$ for $k=23$ and
+$S=34.6$ for the other $k$. At each trial value the matrix of the
+quadratic form in the three coefficients of $p$ has a negative
+principal minor. At $S=0$ it is positive definite. Since it is
+affine in $S$ and positive semidefinite at $S_k$, the latter must
+be strictly below the trial value. In particular,
+\[
+\delta_1<34.4,\quad \delta_{24}>-3.3,\quad
+ \sum_{\delta_i>0}\delta_i=\sum_{\delta_i<0}|\delta_i|\le S:=34.6.
+\tag{C8}\label{eq:C8}
+\]
+
+\appsub{C.5.2}{Approximation by directions of squared length eight}
+
+Write $\Lambda_k=\{x\in\Lambda:q(x)=k\}$.
+\begin{proposition}\label{prop:directions}
+For every unit vector $v$,
+\[
+\boxed{\ \max_{u\in\Lambda_8}\langle v,u\rangle\ge2.\ }
+\]
+Equality holds precisely for $v\in\tfrac12\Lambda_4$.
+Thus the spherical covering angle of $\Lambda_8/\sqrt8$ is $\pi/4$.
+\end{proposition}
+
+\begin{proof}
+We use evenness and integrality, the minimum squared length $4$,
+the covering radius $\sqrt2$ and the $11$-design property of the
+minimal shell.
+
+\step{Three sections of the shell}
+Let $w\in\Lambda_q$. Project each $a\in\Lambda_4$ satisfying
+$\langle w,a\rangle=j$ onto $w^\perp$ and divide by
+$\sqrt{4-j^2/q}$. The resulting subsets of the unit sphere in
+dimension $23$ have the design strengths in Table~\ref{tab:C3}.
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{6pt}
+\caption{Antipodal pairs at a fixed angle to a minimal vector.}\label{tab:C3}
+\begin{tabular}{@{}ccrr@{}}
+\toprule
+$q$ & $j$ & Count & Design strength at least \\
+\midrule
+4 & 0 & 93150 & 7 \\
+6 & 1 & 48600 & 5 \\
+10 & 3 & 4050 & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the three rows the possible absolute values of the integer
+$b=\langle a,w\rangle$ are contained in $\{0,1,2,4\}$,
+$\{0,\ldots,3\}$ and $\{0,\ldots,5\}$, respectively, by
+$q(a\pm w)\ge4$ unless $a=\mp w$. Here $q$ without an argument
+denotes the given squared length. Interpolate the indicator of
+$b=j$ on these signed sets of values, using degrees at most
+$6,6,10$. Its expectation, computed from
+\[
+\mathbb E b^{2k}=(4q)^k\prod_{i=0}^{k-1}\frac{2i+1}{24+2i},\qquad \mathbb E b^{2k+1}=0
+\]
+and multiplied by $196560$, gives the counts.
+Multiply the indicator polynomial by any homogeneous harmonic
+polynomial of positive degree on $w^\perp$ evaluated at the
+projection. If the total degree is at most eleven, the mean is zero
+by rotation invariance on the orthogonal complement. In the first
+row the projections of $\pm w$ vanish, so for this last calculation
+the degree-four selector $(1-b^2)(1-b^2/4)$ suffices. This gives
+strength seven in that row.
+
+Choose $w\in\Lambda$ such that $\|2v-w\|\le\sqrt2$.
+Writing $q=\|w\|^2$ and now $b=\langle v,w\rangle$, we have
+\[
+q\in\{4,6,8,10\},\qquad (q+2)/4\le b\le\sqrt q.
+\]
+We examine the four possibilities.
+
+\step{Cases $q=8$ and $q=10$}
+For $q=8$ take $u=w$, since $b\ge5/2$. For $q=10$ the projections in
+the third row have mean zero. Hence some $u=w-a\in\Lambda_8$ satisfies
+$\langle v,u\rangle\ge7b/10\ge2.1$.
+
+\step{Case $q=4$}
+The first row is an antipodal $7$-design, so the largest projection
+in any direction is at least $\sqrt{5/27}$, by taking the square root
+of the ratio of the sixth and fourth moments. Thus some
+$u=w+a\in\Lambda_8$ satisfies
+\[
+\langle v,u\rangle\ge b+2\sqrt{5/27}\sqrt{1-b^2/4},\qquad 3/2\le b\le2.
+\]
+The right side is concave. Its value is greater than $2$ at the
+left endpoint and equal to $2$ at the right endpoint.
+
+\step{Case $q=6$}
+On the $5$-design of the second row the maximum projection in each
+direction is at least $c=\sqrt{3/25}$. Indeed, if $z$ denotes that
+projection, the first five moments give
+$\E[(z-c)z^2(z+c)^2]=0$ and $\E[z^2(z+c)^2]>0$.
+Choosing the opposite direction for the projected vector $a$ gives
+some $u=w-a\in\Lambda_8$ with
+\[
+\langle v,u\rangle\ge (5/6)b+\sqrt{23/50}\sqrt{1-b^2/6},\qquad 2\le b\le\sqrt6.
+\]
+The right side is again concave, this time exceeding $2$ at both
+endpoints.
+
+Equality is possible only if $w=2v\in\Lambda_4$. Conversely, in
+that case $\|w-u\|^2\ge4$ for every $u\in\Lambda_8$, whence
+$\langle v,u\rangle\le2$.
+\end{proof}
+
+For the weak inequality needed below we can use the covering
+hypothesis on the \emph{deformed} lattice alone. By \eqref{eq:C8} and
+$\mu<1/20$, $Q\succeq .885 I$. A nearest point $Pw$ to
+$P(1.95v)$ satisfies
+$\|1.95v-w\|^2\le2/.885<1.51^2$. Thus
+$0<q(w)\le(1.95+1.51)^2<12$. For $q=4,6,8,10$ we obtain
+$b>1.4,1.9,2.4,2.9$, respectively. The two concavity arguments
+remain valid with left endpoints $1.4$ and $1.9$, and the other
+two cases follow directly. This version of the deformation argument
+does not need the upper bound on $R(\Lambda)$.
+
+\appsub{C.5.3}{Complete frames when the covering bound allows equality}
+
+Let $T=\tr H<6/5$. By \eqref{eq:C8} we have
+$Q\succeq(1-2.3\mu)I_{24}$. Put $N_0=\Lambda/\sqrt2$.
+For $v\in\Lambda_8$, the vector $v/\sqrt8$ belongs to
+$\tfrac12 N_0$. The unit lines in its coset modulo $N_0$ form an
+orthonormal frame $e_0,\ldots,e_{23}$. Distinct lines are orthogonal
+since both signs of the sum have squared length at least $2$.
+The count of $24$ lines follows from the parity count in \S\ref{s:E.1}.
+The other representatives have squared lengths in $\tfrac12\zz$
+and at least $3/2$, as they have the form $(v+2x)/\sqrt8$ for
+$x\in\Lambda$ and the lattice is even and integral.
+
+These other representatives still have length greater than $1$
+after deformation. Since $R(PN_0)\le1$, at least one frame line
+must shorten or keep its length. If none shortens, the unchanged
+lines cannot span, as the sum of the deviations is $T>0$. Moving
+a little in a common perpendicular direction would leave all points
+at distance greater than $1$. The strict margins for the remaining
+points are uniform by discreteness. Thus at least one line shortens.
+Applying the minimum condition to $e_i\pm e_j$ shows that only one
+can shorten and, after renumbering,
+\[
+t_i=H[e_i],\qquad t_0=-s<0,\qquad
+ 2|e_i^\top H e_j|\le t_i+t_j\ (i\ne j),\qquad t_i\ge s\ (i>0).
+\]
+In particular $h>0$ and $22s\le T$.
+
+Every other representative $y$ satisfies $\|Py\|>1+\sqrt s$.
+For $q(y)\ge2$ this follows from \eqref{eq:C8} and $s<1/16$. For $q(y)=3/2$
+the minimum condition on $y\pm e_i$ gives $|y_i|\le1/4$ in frame
+coordinates, hence equality in every coordinate. Put $\eta_i=4y_i$.
+Since $H[y-\eta_0e_0]\ge0$,
+\[
+H[y]\ge s+2\eta_0 e_0^\top H y
+ \ge s/2-\tfrac14\sum_{i>0}(t_i-s)=6s-T/4.
+\]
+It follows that
+\[
+ q(Py)-(1+\sqrt s)^2\ge1/2-T/4+5s-2\sqrt s
+ \ge3/10-T/4>0.
+\]
+
+For each choice of signs there is consequently a $b\perp Pe_0$ with
+\[
+2\langle b,Pe_i\rangle=(t_i+s)\epsilon_i\quad(i>0),\qquad \|b\|^2\le s.
+\tag{C9}\label{eq:C9}
+\]
+The equations determine $b$ uniquely. If its norm exceeded $\sqrt s$,
+we could choose a point on the segment from $0$ to $b$ with norm
+just above $\sqrt s$. At norm $\sqrt s$ the factor multiplying $b$
+is strictly below $1$, so for $i>0$ the distances to $\pm Pe_i$ are
+already strictly greater than $1$. Just beyond this norm the distances
+to $\pm Pe_0$ also exceed $1$, and the other representatives are
+excluded by the preceding margin. This contradicts covering even
+when the covering radius is exactly $1$.
+
+Average \eqref{eq:C9} over independent uniform signs and use
+$\|b\|^2\ge2\langle b,a\rangle-\|a\|^2$ with
+$a=\sum_{i>0}\epsilon_i(t_i+s)Pe_i/(2(1+t_i))$.
+Together with Cauchy's inequality this gives
+\[
+(T+24s)^2/(24+T)\le\sum_i (t_i+s)^2/(1+t_i)\le4s.
+\]
+Thus $6(\mu+s)^2\le s(1+\mu)$. Since $(\mu+s)^2\ge4\mu s$,
+we obtain $J\ge23$.
+
+\appsub{C.5.4}{Three linear bounds for the largest stretch}
+
+Fix $w=t_i$ with $i>0$. In the preceding averaging argument use
+coefficient $\epsilon_i c/2$ on $Pe_i$ and $\epsilon_j d/2$ on
+the other $22$ vectors $Pe_j$ with $j>0$. Using $s\le(T-w)/21$ gives
+\[
+A w+B T\le c^2+22d^2,\qquad
+ E=4-2c-46d+d^2,\quad B=2d-d^2-E/21,\quad A=2c-c^2-B.
+\]
+For the choices in Table~\ref{tab:C4}, $E,A>0$. Comparison at the two endpoints
+of $0\le T\le24/23$ proves the indicated affine bounds.
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{6pt}
+\caption{Three affine estimates.}\label{tab:C4}
+\begin{tabular}{@{}rrl@{}}
+\toprule
+$c$ & $d$ & Bound on $w$ \\
+\midrule
+0.192 & 0.0415 & $0.216$ \\
+0.164 & 0.020 & $0.092+7T/30$ \\
+0.195 & 0.0452 & $0.247-0.045T$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Let $v$ be a top eigendirection of $D$. By \S\ref{s:C.5.2}, some axis $e$
+of such a frame satisfies $|\langle e,v\rangle|^2\ge1/2$.
+Thus $H[e]\ge\mu(1+\delta_1-h)/2$. The bounds in Table~\ref{tab:C4} hold also
+for the negative deviation. Consequently
+\[
+\delta_1\le K(J,h)=\min\{34.4,\ 0.432J+h-1,\ 0.184J+11.2+h-1,\ 0.494J-2.16+h-1\}.
+\tag{C10}\label{eq:C10}
+\]
+
+\appsection{C.6}{A directional constraint on skewness}
+
+The spherical moments are $\E Y=0$, $\E Y^2=V$ and $\E Y^3=Vg$.
+On the minimal shell, the variance of $Y$ under the nonnegative
+weight $1+Y$ is nonnegative, giving $g\ge V-1$.
+
+Choose a bottom unit eigendirection $e$, with eigenvalue
+$\delta=-1-h$. On the unit sphere put $z=\langle x,e\rangle^2$,
+$x_0=x-\langle x,e\rangle e$ and
+\[
+D_0=D|_{e^\perp}+\delta I_{23}/23,\quad Z=x_0^\top D_0 x_0,\qquad
+ a_\delta(z)=1+\delta(24z-1)/23.
+\]
+Then $1+Y=a_\delta+Z$. Write
+\[
+m=\operatorname{tr}D_0^2=312V-24\delta^2/23,\quad
+ u_3=\operatorname{tr}D_0^3=s_3-\delta^3+
+ 3\delta(312V-\delta^2)/23-2\delta^3/23^2.
+\]
+For polynomials $p,q$ of degrees at most two and one, respectively,
+nonnegativity on the minimal shell and the $11$-design property give
+\[
+0\le\mathbb E (1+Y)\big(m p(z)+q(z)Z\big)^2
+ =m^2 a + m b + u_3 c,
+\]
+where
+\[
+\begin{aligned}
+ a&=\mathbb E(a_\delta p^2)+2c_2\mathbb E(pq(1-z)^2),\\
+ b&=c_2\mathbb E(a_\delta q^2(1-z)^2),\qquad
+ c=c'_3\mathbb E(q^2(1-z)^3),\\
+ c_2&=2/(23\cdot25),\qquad c'_3=8/(23\cdot25\cdot27).
+\end{aligned}
+\]
+Indeed, transfer the integrand of degree at most ten to the sphere
+and integrate on the orthogonal complement conditional on $z$.
+The required moments are
+\[
+M_{ij}=\mathbb E z^i(1-z)^j
+ =\prod_{s=0}^{i-1}\frac{1+2s}{24+2s}
+  \prod_{s=0}^{j-1}\frac{23+2s}{24+2i+2s}.
+\]
+
+Divide the $h$-axis at $0,1,1.05,\ldots,2.10,2.30$ into $24$ intervals.
+Use only $g\ge V-1$ on the first. On each other interval $[l,r]$ set
+\[
+q(z)=1+\operatorname{round}(-50+8(l-1))z.
+\]
+Round to the nearest integer with ties to even. Choose $p$ by solving
+$\E(a_{-1-l}p z^i)=-c_2\E(q z^i(1-z)^2)$ for $i=0,1,2$.
+This choice merely constructs the test. Any rational coefficients
+would give a valid inequality.
+
+Isolate $s_3=7\cdot312 Vg$ and divide by $7\cdot312 c>0$ to get
+\[
+V g\ge b_2(h)V^2+b_1(h)V+b_0(h).
+\]
+The three coefficients are polynomials in $h$ of degree at most five.
+On each interval the verifier converts them to the Bernstein basis
+and checks $b_0\ge0$. For $b_2$ and $b_1$ round the least Bernstein
+coefficients down to multiples of $10^{-4}$, denoted by $v,w$.
+We obtain the additional bound
+\[
+g\ge vV+w,\qquad v>0.
+\tag{C11}\label{eq:C11}
+\]
+
+\appsection{C.7}{Completing the proof over the full parameter range}
+
+Partition the $J$-axis into $449$ intervals with left endpoints
+$23,23.25,\ldots,135$, the last extending to infinity.
+For a rectangle $h\in[l,r]$, $J\in[i,j]$ take $A=1+r$,
+$K=K(j,r)$, using $K=34.4$ on the last interval. The spectrum of
+$D$ lies in $[-A,K]$.
+
+\step{Bounds for three traces}
+Sum separately over the two signs in \eqref{eq:C8} to get
+$s_2\le S(K+A)$. We also have
+\[
+g\ge (312V/S-2A)/7,\qquad g\le K/7,\qquad W\le7(K-A)g+AK.
+\tag{C12}\label{eq:C12}
+\]
+The second inequality follows from $\delta_i^3\le K\delta_i^2$,
+and the third by summing $\delta_i^2(K-\delta_i)(\delta_i+A)\ge0$.
+For the first, let $x,y$ be the sums of squares over the positive and
+negative eigenvalues. Then $y\le AS$ and, by Cauchy's inequality,
+$s_3\ge x^2/S-Ay$. If $s_2\ge AS$, use $x\ge s_2-AS$.
+Otherwise $s_3\ge-As_2$ suffices.
+
+It follows that
+\[
+0<V\le U:=\min\{S(K+A)/312,\ (K/7-w)/v\}.
+\]
+On the first interval of \S\ref{s:C.6} use $(v,w)=(1,-1)$.
+Insert the bound on $W$ from \eqref{eq:C12} into \eqref{eq:C7}. Whenever
+$a_3+7a_4(K-A)<0$, we may replace $g$ by any of the three lower
+bounds $V-1$, \eqref{eq:C11} and the first inequality of \eqref{eq:C12}.
+Each gives a quadratic upper bound in $V$. Check its two endpoints
+on $[0,U]$ and any interior maximum. Let $B$ be the least of the
+three maxima. Discard certificates that fail the sign test.
+
+On each rectangle minimize, over the eight certificates still
+eligible and with positive denominator, the ratio
+\[
+\frac{B}{\min\{L,\,2(i-(n+1)r)/n\}}.
+\]
+Here $r$ is the upper endpoint for $h$. The verifier checks that
+this minimum is less than $.963601$ on all $24\cdot449=10776$
+rectangles. The expectation of the left side of \eqref{eq:C5} is therefore
+strictly below its right side. Some actual lattice automorphism
+satisfies \eqref{eq:C5}, and \S\ref{s:C.2} yields an empty ball of radius greater
+than $\sqrt2$. This contradiction proves Theorem~\ref{th:rigid}.
+\hfill$\square$
+
+\appsection{C.8}{A shorter argument with the density bound}
+
+For the application in \S\ref{s:7}, one may proceed directly from \S\ref{s:C.5} to
+this section. The stronger trace and density bounds allow us to use
+only the $3A_8$ hole and four endpoint comparisons. Retain the
+notation of \S\S\ref{s:C.1}--\ref{s:C.5}, let $T=\tr H$ and assume
+\[
+T<.735,\qquad (\det Q)^{-1/2}>.85.
+\tag{C13}\label{eq:C13}
+\]
+Indeed, the final map in \S\ref{s:7} is $PU$ and its Gram matrix is orthogonally
+similar to the matrix $Q$ of the main text. As $\Lambda$ has covolume
+one, the second quantity in \eqref{eq:C13} is precisely $\rho$.
+Except in the orthogonal case we have $\mu>0$, $J=24/T>32$ and
+$h<2.3$. Two of the bounds in \eqref{eq:C10} give
+\[
+\delta_1\le\min\{34.4,\, .184 J+12.5\}.
+\tag{C14}\label{eq:C14}
+\]
+
+\appsub{C.8.1}{Comparing determinants by partial sums}
+
+Let $S=34.6$. For $23\le K\le34.4$ define the nonincreasing vector
+of length $24$
+\[
+Y_K=(K,\ S-K,\ \underbrace{0,\ldots,0}_{4},\
+              -.1,\ \underbrace{-1.5,\ldots,-1.5}_{12},\
+                     \underbrace{-3.3,\ldots,-3.3}_{5}).
+\]
+If $\delta_1\le K$, every initial sum of $\delta=(\delta_i)$ is
+bounded by the corresponding sum of $Y_K$, with both totals zero.
+Indeed for $2\le k\le23$ repeat \S\ref{s:C.5.1} with the trial value
+\[
+S_k^*=\min\{34.6,\ 45-1.5 k,\ 3.3(24-k)\}.
+\]
+Each corresponding three-by-three determinant is strictly negative.
+Explicitly, put $m_0=1$, $m_{i+1}=m_i(k+2i)/(24+2i)$ and
+$u_i=m_i+S_k^*(24m_{i+1}-km_i)/(k(24-k))$. Then
+\[
+u_0u_2u_4+2u_1u_2u_3-u_1^2u_4-u_0u_3^2-u_2^3<0.
+\]
+
+Thus every convex function $f$ satisfies
+$\sum_i f(\delta_i)\le\sum_i f((Y_K)_i)$.
+For $f(x)=(x-t)_+$ these sums are the maxima of the initial sums
+minus their lengths times $t$, allowing the empty initial sum.
+For general $f$, interpolate linearly between the values occurring
+in the two vectors. The resulting function is affine plus a
+nonnegative combination of these positive parts.
+
+If $32\le J\le56$, then \eqref{eq:C14} permits $K=23$. Apply the comparison
+to the concave function $\log(1+\mu(1+x))$ to obtain
+\[
+\log\det Q\ge\sum_i\log(1+\mu(1+(Y_{23})_i)).
+\]
+The right side is concave in $\mu$, so it suffices to evaluate it at
+$1/32$ and $1/56$. The corresponding products exceed $1.616$ and
+$1.389$, respectively, both greater than $400/289$.
+This contradicts \eqref{eq:C13} and proves
+\[
+J>56.
+\tag{C15}\label{eq:C15}
+\]
+
+\appsub{C.8.2}{Bounding the expected displacement cost directly}
+
+Write $a,b,c,d,e$ for $a_0,a_2,a_{22},a_3,a_4$ of \eqref{eq:C7}, respectively.
+Use the two $n=9$ certificates with $L=10,18$ and put
+$M(K)=K^2+(S-K)^2$. For the negative entries of $Y_K$, the sums
+of the second, third and fourth powers of their absolute values are
+$81.46,220.186,653.7106$. Comparison for the convex functions
+$x^2,(-x)_+^j,x_+$ gives
+\[
+\begin{gathered}
+        0<V=s_2/312\le U_K=(M(K)+82)/312,\qquad
+        \sum_i(\delta_i)_+\le S,\\
+ \sum_i(-\delta_i)_+^2\le82,\qquad
+ \sum_i(-\delta_i)_+^3\le221,\qquad
+ \sum_i(-\delta_i)_+^4\le654.
+\end{gathered}
+\]
+
+The positive eigenvalues have sum of squares at least $(312V-82)_+$.
+By Cauchy's inequality their sum of cubes is at least
+$(312V-82)_+^2/S$, and their sum of fourth powers is at most $K$
+times their sum of cubes. Put $H_K=d/7+eK$. Since $d<0$, $e>0$ and
+$H_K<0$ on the intervals used below, \eqref{eq:C7} is at most
+\[
+a+bV+cV^2+
+      \frac{H_K(312V-82)_+^2/S-221d/7+654e}{312}.
+\tag{C16}\label{eq:C16}
+\]
+Here $Vg=s_3/(7\cdot312)$ and $VW=s_4/312$, so the two coefficients
+for the absolute values of the negative eigenvalues are positive.
+
+Interpolate $K$ linearly between the endpoints in each row of Table~\ref{tab:C5}.
+By \eqref{eq:C14} we have $\delta_1\le K$ throughout. For $J\ge119$ keep
+$K=34.4$ and $L=18$.
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{6pt}
+\caption{Parameter ranges for the two certificates.}\label{tab:C5}
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+$L$ & Lower $J$ & Upper $J$ & Lower $K= l$ & Upper $K=r$ \\
+\midrule
+10 & 56 & 94 & 23 & 29.8 \\
+18 & 94 & 119 & 29.8 & 34.4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Put $\eta(K)=c/312+H_K/S$ and $B=b+164c/312$.
+On each interval $[l,r]$ of $K$ the certificate gives
+\[
+\begin{aligned}
+ &b,c>0,\qquad\eta(l)<\eta(r)<0,\qquad
+ D_*=B+2\eta(l)M(r)>2,\\
+ &4D_*+2\eta(l)(4r-2S)^2>1.
+\end{aligned}
+\]
+The bound \eqref{eq:C16} increases with $V$. Its derivative for $312V\ge82$
+is $B+2\eta(K)(312V-82)\ge D_*$, and for $312V<82$ it is
+$b+2cV>0$. Set $V=U_K$ and denote the result by $\Phi(K)$.
+This function is convex since
+\[
+\begin{aligned}
+ 312\Phi''(K)
+ &=4\big(B+2\eta(K)M(K)\big)+2\eta(K)(4K-2S)^2
+       +4(e/S)M(K)(4K-2S)\\
+ &\ge 4D_*+2\eta(l)(4r-2S)^2>0.
+\end{aligned}
+\]
+On the other hand, $\min\{L,2(J-23)/9\}$ is concave in $J$ and
+bounded above by the right side of \eqref{eq:C5}. Thus the four comparisons
+in Table~\ref{tab:C6} imply the strict inequality throughout.
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{6pt}
+\caption{The four endpoint comparisons.}\label{tab:C6}
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+$L$ & $J$ & $K$ & Strict bound on $\Phi(K)$ & Target \\
+\midrule
+10 & 56 & 23 & 7.086 & $22/3$ \\
+10 & 94 & 29.8 & 9.841 & $10$ \\
+18 & 94 & 29.8 & 13.622 & $142/9$ \\
+18 & 119 & 34.4 & 16.642 & $18$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The last row also covers $J\ge119$, since the upper bound stays
+constant and the comparison value has reached $L$. Some automorphism
+therefore satisfies \eqref{eq:C5}. By \S\ref{s:C.2} this produces an empty ball of
+radius greater than $\sqrt2$, a contradiction. This proves the
+deformation assertion needed in \S\ref{s:7}.\hfill$\square$
+
+\appsub{C.8.3}{Independent checks}
+
+The program \program{crosscheck_rigidity} imports only the polynomial
+and slope data from the original certificate. It treats the face
+$p_0=0$ of the dual polyhedron as a section of a simplex.
+For $u=\one+Gp$ we have $\sum u_i=n$. At $u=ne_i$ we obtain
+$p_j=(r(i)-r(i-j))/2$, where $r(t)=t(n-t)$ uses least nonnegative
+residues. Cut successively by $p_j\ge0$, retaining the feasible
+vertices and intersections with cut edges. Two vertices form an edge
+exactly when no third vertex lies on all their common active
+constraints. Every vertex has a zero coordinate, since otherwise
+one could perturb in both constant directions. Restore all cyclic
+translates at the end.
+
+For the polynomial bounds this check expands at midpoints. When the
+derivative has a definite sign it uses the appropriate endpoint.
+Otherwise it subdivides or bounds the remainder by an absolute
+coefficient sum. It computes group averages from the pairing tensors
+of \S\ref{s:D.5}. The inner product of two pairing tensors is $24$ raised to
+the number of connected components of their union. Solve the Gram
+system for the projection of $B^{\otimes k}$ and contract with
+$D^{\otimes k}$. Each cycle of size $2j$ contributes a trace of
+degree $j$. Grouping by cycle lengths reduces the calculation to
+rational systems of order at most five. This recovers the five
+coefficients in \eqref{eq:C7} and checks the constants in \eqref{eq:C13}--\eqref{eq:C16} and
+the entries of Table~\ref{tab:C6}.
+
+A third computation, \program{review_deformation}, uses \S\ref{s:C.2.2}
+for vertices and \S\ref{s:C.4.1} for group averages. It verifies all
+rectangles of \S\ref{s:C.7} and \S\ref{s:F.3}. It writes the coefficient polynomials
+for \eqref{eq:C11} directly in $1+h$ and computes their Bernstein coefficients
+by symmetric multiaffine extension. Replace $x^m$ by the average of
+all products of $m$ distinct variables among five variables and
+evaluate these variables at the two endpoints. For the final quadratic
+bound, subtract the quadratic from the proposed upper bound,
+substitute $V=Ut/(1+t)$ and multiply by $(1+t)^2$. Positive constant
+and leading coefficients, together with a nonnegative linear
+coefficient or a negative discriminant, give strict positivity
+throughout $[0,U]$.
+
+\appsection{C.9}{Certificate format}
+
+The program \program{verify_rigidity} reconstructs the vertices,
+checks eight sets of quartics and supporting slopes, computes the
+group averages, bounds the partial sums and directional moments,
+and covers the final parameter range. In its \code{CERTS} array
+each entry begins with $L$, followed by eleven integers for the
+coefficients of $P_0$ in degrees zero through four and of $P_1,P_2$
+in degrees two through four. Each subsequent row contains $t$ and
+$u$. Divide all stored values except $L$ by $10^5$.
+The representatives are ordered by the lexicographically least vector
+in each dihedral orbit. The last row tests $z\le0$.

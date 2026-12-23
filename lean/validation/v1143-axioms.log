@@ -1,0 +1,115 @@
+Wed Dec 23 11:18:36 UTC 2026
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Lake version 5.0.0-src+797c613 (Lean version 4.24.0)
+Leech24 audit passed. Modules 1144, declarations 23722, theorem declarations 19116.
+All transitive axioms [propext, Classical.choice, Quot.sound]
+Leech24.Packing.theorem_A (L : Submodule ℤ (EuclideanSpace ℝ (Fin 24))) [DiscreteTopology ↥L] [IsZLattice ℝ L] :
+  √2 ≤ Leech24.Packing.coveringRadius L / Leech24.Packing.packingRadius L ∧
+    (Leech24.Packing.coveringRadius L / Leech24.Packing.packingRadius L = √2 ↔
+      ∃ a, 0 < a ∧ ∃ U, ∀ (x : Leech24.Frame.Space), x ∈ Leech24.Frame.Standard.Λ ↔ a • U x ∈ L)
+'Leech24.Packing.theorem_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+Leech24.Stability.theorem_B (L : Submodule ℤ (EuclideanSpace ℝ (Fin 24))) [DiscreteTopology ↥L] [IsZLattice ℝ L]
+  (hr : Leech24.Packing.packingRadius L = 1) :
+  2 + min (1 / 1000000) (Leech24.Stability.delta L / 12) ≤
+      (Leech24.Packing.coveringRadius L / Leech24.Packing.packingRadius L) ^ 2 ∧
+    ((Leech24.Packing.coveringRadius L / Leech24.Packing.packingRadius L) ^ 2 =
+          2 + min (1 / 1000000) (Leech24.Stability.delta L / 12) ↔
+        ∃ U, ∀ (x : Leech24.Frame.Space), x ∈ Leech24.Frame.Standard.Λ ↔ U x ∈ L) ∧
+      ((Leech24.Packing.coveringRadius L / Leech24.Packing.packingRadius L) ^ 2 ≤ 2 + 1 / 1000000 →
+        Leech24.Stability.Positive (Leech24.Stability.correction (Leech24.Stability.shortSet L)) ∧
+          ∃ U, ⇑(Leech24.Stability.correction (Leech24.Stability.shortSet L)) '' ↑L = ⇑U '' ↑Leech24.Frame.Standard.Λ)
+'Leech24.Stability.theorem_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+Leech24.Stability.near_gap {L : Submodule ℤ Leech24.Frame.Space} [DiscreteTopology ↥L] [IsZLattice ℝ L]
+  (hm : Leech24.MinSq (↑L) 4) (hc : Leech24.Stability.nearRange L) :
+  (Leech24.Stability.shortSet L).card = 196560 ∧
+    (∀ x ∈ Leech24.Stability.shortSet L,
+        4 ≤ Leech24.q x ∧ Leech24.q x ≤ 4 + 4 * (12 * (Leech24.Packing.coveringRadius L ^ 2 - 2))) ∧
+      ∀ x ∈ L,
+        x ≠ 0 →
+          x ∉ Leech24.Stability.shortSet L → 6 - 6 * (12 * (Leech24.Packing.coveringRadius L ^ 2 - 2)) ≤ Leech24.q x
+Leech24.Stability.near_recovery {L : Submodule ℤ Leech24.Frame.Space} [DiscreteTopology ↥L] [IsZLattice ℝ L]
+  (hm : Leech24.MinSq (↑L) 4) (hc : Leech24.Stability.nearRange L) :
+  Leech24.Stability.Recovers (Leech24.Stability.shortSet L) L ∧
+    Leech24.Stability.delta L = Leech24.Stability.recoveredDistance (Leech24.Stability.shortSet L) ∧
+      Leech24.Stability.recoveredDistance (Leech24.Stability.shortSet L) ≤
+        12 * (Leech24.Packing.coveringRadius L ^ 2 - 2)
+'Leech24.Stability.near_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+Leech24.SpectrumGrid.rigidity (T : Leech24.Frame.Space ≃L[ℝ] Leech24.Frame.Space) (hm : Leech24.Rigidity.PackingMap T)
+  (ht : ∑ i, Leech24.q (T (Leech24.Frame.basisVec i)) ≤ 126 / 5) :
+  Leech24.Rigidity.Orthogonal T ∨ √2 < Leech24.Packing.coveringRadius (Leech24.Stability.deform T)
+'Leech24.SpectrumGrid.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Leech24.SpectrumGrid.equation_F1 (T : Leech24.Frame.Space ≃L[ℝ] Leech24.Frame.Space)
+  (hm : Leech24.Rigidity.PackingMap T) :
+  have t := Leech24.Frame.traceH ↑T.toLinearEquiv;
+  have R := Leech24.Packing.coveringRadius (Leech24.Stability.deform T);
+  0 ≤ t ∧
+    (t = 0 ↔ Leech24.Rigidity.Orthogonal T) ∧
+      (0 < t → t ≤ 6 / 5 → 2 + Leech24.Stability.distortion T / 3600 ≤ 2 + t / 2400 ∧ 2 + t / 2400 < R ^ 2) ∧
+        (0 < t → t ≤ 24 / 101 → 2 + Leech24.Stability.distortion T / 720 ≤ 2 + t / 480 ∧ 2 + t / 480 < R ^ 2)
+'Leech24.SpectrumGrid.equation_F1' depends on axioms: [propext, Classical.choice, Quot.sound]
+Leech24.Stability.near_gram {L : Submodule ℤ Leech24.Frame.Space} [DiscreteTopology ↥L] [IsZLattice ℝ L]
+  (hm : Leech24.MinSq (↑L) 4) (hc : Leech24.Stability.nearRange L) :
+  Submodule.span ℤ ↑(Leech24.Stability.shortSet L) = L ∧
+    ∃ e,
+      ∀ (v w : { x // x ∈ Leech24.Rigidity.shell4 }),
+        |inner ℝ ↑(e v) ↑(e w) - inner ℝ ↑v ↑w| ≤ 48 * (Leech24.Packing.coveringRadius L ^ 2 - 2) ∧
+          ↑(round (inner ℝ ↑(e v) ↑(e w))) = inner ℝ ↑v ↑w
+Leech24.Stability.optimal_order {α ε : ℝ} (hα : 1 < α) (C : ℝ) (hε : 0 < ε) :
+  ∃ P,
+    Leech24.Packing.packingRadius (Leech24.Stability.deform P) = 1 ∧
+      0 < Leech24.Packing.coveringRadius (Leech24.Stability.deform P) ^ 2 - 2 ∧
+        Leech24.Packing.coveringRadius (Leech24.Stability.deform P) ^ 2 - 2 ≤ ε ∧
+          Leech24.Packing.coveringRadius (Leech24.Stability.deform P) ^ 2 ≤ 2 + 1 / 1000000 ∧
+            C * (Leech24.Packing.coveringRadius (Leech24.Stability.deform P) ^ 2 - 2) ^ α <
+              Leech24.Stability.delta (Leech24.Stability.deform P)
+'Leech24.Stability.optimal_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Leech24.Intrusion.eq_D5 {n r k : ℕ} [NeZero n] [NeZero r] {H : Leech24.Hole Leech24.Frame.Standard.Λ (Fin r) (Fin n)}
+  (hf : Leech24.ExteriorBounds.Family r n) (hg : Leech24.Cycles.IsGram H.y) (hk : 0 < k) :
+  Set.BijOn (Leech24.Intrusion.reconstruct H) {m | Leech24.Intrusion.Admissible H k m}
+    {x | Leech24.ExteriorBounds.Level H x k}
+Leech24.Intrusion.mark_test {n r k : ℕ} [NeZero n] [NeZero r]
+  {H : Leech24.Hole Leech24.Frame.Standard.Λ (Fin r) (Fin n)} {p : Fin r → Fin k → Fin n}
+  (hf : Leech24.ExteriorBounds.Family r n) (hp : ∀ (a : Fin r), Monotone (p a)) :
+  (Leech24.Intrusion.Admissible H k fun a => Leech24.Intrusion.hist (p a)) ↔
+    ∑ a, Leech24.Intrusion.lineCost (p a) + 2 * (n + k) = 2 * (n + 1) * k ^ 2 ∧
+      (Leech24.Intrusion.remainderSum H k fun a => Leech24.Intrusion.hist (p a)) = 0
+Leech24.Intrusion.isolate {n r k : ℕ} [NeZero n] [NeZero r] {x : Leech24.Frame.Space}
+  {H : Leech24.Hole Leech24.Frame.Standard.Λ (Fin r) (Fin n)} (hx : Leech24.ExteriorBounds.Level H x k)
+  (hu : 7 * k ≤ 2 * n) :
+  have s := Leech24.Intrusion.param n k;
+  ∃ P,
+    Leech24.Intrusion.OneAxis P x s ∧
+      Leech24.Packing.packingRadius (Leech24.Stability.deform P) = 1 ∧
+        Leech24.Frame.traceH ↑P.toLinearEquiv = Leech24.Intrusion.total s ∧
+          0 < Leech24.Intrusion.total s ∧
+            Leech24.Intrusion.total s ≤ 705 / 1024 ∧
+              Leech24.ExteriorBounds.pull P (Leech24.Intrusion.shift P x s) = Leech24.Intrusion.tilt s • x ∧
+                Leech24.ExteriorBounds.distanceSq P (Leech24.Intrusion.shift P x s) x = Leech24.Intrusion.targetSq s ∧
+                  Leech24.Intrusion.targetSq s < 2 ∧
+                    ∀ (y : Leech24.Frame.Space),
+                      H.center + y ∈ Leech24.Frame.Standard.Λ →
+                        y ≠ x →
+                          2 + 4 * s ^ 4 ≤
+                            Leech24.ExteriorBounds.distanceSq P (Leech24.Intrusion.shift P x s) y -
+                              Leech24.q (Leech24.Intrusion.shift P x s)
+Leech24.Intrusion.density_intrusion {n r : ℕ} [NeZero n] [NeZero r] {x : Leech24.Frame.Space}
+  {H : Leech24.Hole Leech24.Frame.Standard.Λ (Fin r) (Fin n)} (hc : Leech24.Intrusion.Compact r n)
+  (hg : Leech24.Cycles.IsGram H.y) (hx : Leech24.ExteriorBounds.Level H x 2) :
+  ∃ P d,
+    Leech24.Packing.packingRadius (Leech24.Stability.deform P) = 1 ∧
+      0.85 < Leech24.Extraction.rho (Leech24.Stability.deform P) ∧
+        (Leech24.Frame.traceH ↑P.toLinearEquiv = if n = 7 then 0.302 else 0.358) ∧
+          (∀ (a : Fin r) (i : Fin n), 2.001 ≤ Leech24.ExteriorBounds.distanceSq P d (H.y a i) - Leech24.q d) ∧
+            (∀ (y : Leech24.Frame.Space),
+                Leech24.ExteriorBounds.Level H y 1 →
+                  2 + Leech24.Intrusion.firstBound n ≤ Leech24.ExteriorBounds.distanceSq P d y) ∧
+              Leech24.ExteriorBounds.distanceSq P d x ≤ 2 - Leech24.Intrusion.secondBound n ∧
+                0 < Leech24.Intrusion.firstBound n ∧ 0 < Leech24.Intrusion.secondBound n
+'Leech24.Intrusion.density_intrusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Leech24.Intrusion.no_tail {n r : ℕ} [NeZero n] {y d : Leech24.Frame.Space}
+  {P : Leech24.Frame.Space ≃L[ℝ] Leech24.Frame.Space} {H : Leech24.Hole Leech24.Frame.Standard.Λ (Fin r) (Fin n)}
+  {w : Fin r → Fin n → ℝ} {μ c ε : ℝ} (hμ : 0 < μ) (hc : 0 ≤ c) (hε : 0 ≤ ε)
+  (hl : ∀ (y : Leech24.Frame.Space), (1 - c * μ) * Leech24.q y ≤ Leech24.q (P y))
+  (hw : ∀ (j : Fin r) (i : Fin n), 0 ≤ w j i) (hb : Leech24.Hole.cost w < Leech24.Hole.budget (↑n) μ c - ε)
+  (he : ∀ (y : Leech24.Frame.Space), 2 * inner ℝ (P y) d = μ * H.response w y) (hy : 8 ≤ Leech24.q y) :
+  2 + ε * μ < Leech24.ExteriorBounds.distanceSq P d y

@@ -1,0 +1,339 @@
+\section{Radial inequalities from short representatives}\label{s:2}
+
+The angle estimate of Appendix~\ref{s:A} and the preliminary upper bound in \S\ref{s:2.4} give
+\[
+.85045<\rho<1.01,\qquad
+  \sum_{0\ne v\in L} W(q(v))\ge
+           \frac{1-4.8561\log(1.282678\rho)}{\rho}.
+\tag{2}\label{eq:2}
+\]
+Here $W$ is the radial edge weight of \S\ref{s:A.5}, including the factor
+$1/24$ at $q=8$. We next develop inequalities for the distribution
+of squared lengths around $8$. Their first consequence will be the
+existence of a parity class whose shortest line has squared length
+greater than $7.92$.
+
+Map $v\in L$ to $f=v/\sqrt8\in\tfrac12 M$ and put $t(f)=q(f)-1$.
+Parity classes become cosets $C\in(\tfrac12 M)/M$. In a nonzero coset
+write $f_0$ for a shortest representative and $t(f_0)=-s_C$.
+For distinct lines in this coset, $f_i\pm f_j\in M\setminus\{0\}$,
+so
+\[
+t_i=t(f_i)\ge s_C\quad(i>0),\qquad
+ 2|\langle f_i,f_j\rangle|\le t_i+t_j\quad (i\ne j).
+\]
+If $s_C=0$, any of the unit representatives will do. Put
+$s=\min_{C\ne0}s_C$. Then $|q(v)-8|\ge8s$ for every nonzero $v\in L$.
+
+\subsection{A rank bound within a coset}\label{s:2.1}
+
+Set $h(t)=1-23t^2/(1+2t)$. For $1\le i\le20$ define
+\[
+W_i(q)=\min(1,(i-10|q-8|)_+)\,
+             (h((q-8)/8)-24 I(q))\quad (6\le q\le10),
+\]
+and set $W_i=0$ elsewhere. We claim that $\sum_{0\ne v\in L} W_i(q(v))\le0$.
+
+Fix $0\le u\le2$. Take the lines of one nonzero class with
+$|q-8|\le u$. A nonempty window contains the shortest line by
+Lemma~\ref{lem:parity}. If $s_C=0$, it contains all $24$ shortest
+lines. In either case $\sum I=1$ when counted by lines.
+Put $\tau_i=q(v_i)/8-1$, $a_i=v_i/\|v_i\|$ and
+$b_i=(1-(\tau_i/(1+\tau_i))^2)^{-1}$. For $i\ne j$,
+$q((v_i\pm v_j)/2)\ge4$ yields
+\[
+|\langle a_i,a_j\rangle|^2
+ \le\frac{(\tau_i+\tau_j)^2}{4(1+\tau_i)(1+\tau_j)}
+ \le 1-\frac1{2b_i}-\frac1{2b_j}.
+\]
+Clearing denominators in the last inequality reduces it to
+$(\tau_i-\tau_j)^2(1-\tau_i-\tau_j-\tau_i\tau_j)\ge0$.
+Let $Z$ be the Gram matrix of the $\sqrt{b_i}a_i$, $z=\sum b_i$
+and $m$ the number of lines. The rank bound and the preceding estimate
+give
+\[
+ z^2/24\le\tr(Z^2)\le z+z(z-m).
+\]
+Thus $24m-23z=\sum h(\tau_i)\le24$. Average the window inequality
+uniformly over $u\in[(i-1)/10,i/10]$ and count both orientations.
+This gives the claim, since the zero class contributes nothing.
+
+\subsection{Switching four lines}\label{s:2.2}
+
+Assume $s>0$ for this subsection and the next. Fix
+$0<g\le\min(8s,.08)$ and put $\sigma=g/8$. Every nonzero coset
+contains one line of negative deviation, and all deviations have
+absolute value at least $\sigma$.
+
+Four lines in one coset give two new quadruples. Form the half-sums
+$\tfrac12\sum_{i=1}^4\epsilon_i f_i$, separate them according to
+$\prod_i\epsilon_i=\pm1$, and identify opposite sign patterns.
+
+\begin{lemma}[Switching]\label{lem:switch}
+Suppose the four lines are distinct, with positive deviations $t_i$
+and
+\[
+T=t_1+t_2+t_3+t_4<8\sigma.
+\]
+Then exactly one of the two new quadruples contains a line of negative
+deviation. Its coset $C'$ satisfies
+\[
+2\sigma\le s_{C'}\le T/2.
+\tag{3}\label{eq:3}
+\]
+One can orient the input lines so that every pairwise inner product
+is negative. In this orientation the negative line is represented
+by the all-plus half-sum.
+\end{lemma}
+
+\begin{proof}
+We first record the symmetry of the construction. One half of the
+symmetric Hadamard matrix of order four, with first row all positive
+and each later row positive only in the first and the diagonal
+positions, gives the even quadruple. This matrix squares to the
+identity. Changing one column sign gives the odd quadruple. Taking
+odd half-sums of the even quadruple recovers the odd quadruple,
+as direct multiplication shows. Thus any of the three quadruples
+may serve as input, and all have the same total deviation.
+
+Each half-sum lies in $\tfrac12M$, since the four inputs are congruent
+modulo $M$. Two inequivalent sign patterns of the same parity differ
+in two places after a possible overall sign change. The sum and
+difference of the two half-sums are therefore nonzero elements of $M$.
+The four outputs in each quadruple are distinct lines in one coset.
+If one output were zero, the other three would have squared lengths at
+least $2$, giving total deviation at least $2$. Four nonzero outputs
+in $M$ give at least $4$. This argument only needs total deviation
+less than $2$ and thus also applies when one input is the short line.
+
+\step{A relation involving the short line}
+Write $s'=s_C$. For three of the positive lines, apply both switches
+to $f_0,f_i,f_j,f_k$, with $P=t_i+t_j+t_k-s'$. For the moment
+suppose $P<6\sigma$ and that each switch gives a negative line. Write
+$U_i=2\langle f_0,f_i\rangle$ and $V_{jk}=2\langle f_j,f_k\rangle$.
+Then
+\[
+|U_i|\le t_i-s',\qquad |V_{jk}|\le t_j+t_k.
+\]
+Choose representatives of the two negative lines with positive
+coefficient on $f_0$. Denote the other three signs by $\alpha$ and
+$\beta$, whose products have opposite signs. The deviation bound gives
+\[
+\sum_{\rm cyc}\big(\alpha_i U_i+\alpha_j\alpha_k V_{jk}\big)\le-P-4\sigma
+\]
+and the same inequality for $\beta$. If only the sign at $i$ changed,
+averaging would leave three terms with sum of absolute values at most
+$2(t_j+t_k-s')$. Thus $2(t_j+t_k-s')\ge P+4\sigma$, or
+$P\ge2t_i+4\sigma\ge6\sigma$, a contradiction. All three signs must
+change. The terms in $U_i$ cancel, and
+\[
+\sum_{\rm cyc}(-\alpha_j\alpha_k V_{jk})\ge P+4\sigma,\qquad
+-\alpha_j\alpha_k V_{jk}\ge4\sigma-s'-t_i.
+\tag{4}\label{eq:4}
+\]
+The second inequality follows by bounding the other two terms.
+In particular, the two chosen negative representatives sum to $f_0$.
+
+\step{The range $T<6\sigma$}
+We have $s'\le T/4$. Replacing any one line $f_l$ by $f_0$ gives
+$P=T-t_l-s'<4\sigma$, so both new quadruples contain a negative line.
+We may apply \eqref{eq:4} to each of the four triples.
+
+For an edge $jk$ common to two triples, the two signed versions of
+$V_{jk}$ have the same absolute value. Their lower bounds in \eqref{eq:4} sum to
+\[
+8\sigma-2s'-t_i-t_l\ \ge\ 8\sigma-T>0.
+\tag{5}\label{eq:5}
+\]
+Both signed versions are therefore positive. In every triangle the
+product of the three inner product signs is negative. Orienting all
+lines to have negative inner product with the first one makes every
+pairwise inner product negative. Summing \eqref{eq:4} over the triples gives
+\[
+\sum_{i<j}|V_{ij}|\ge\tfrac32 T-2s'+8\sigma.
+\tag{6}\label{eq:6}
+\]
+The all-plus half-sum $w$ now satisfies
+\[
+-t(w)=\frac{\sum_{i<j}|V_{ij}|-T}{4}
+\ge 2\sigma+T/8-s'/2\ge2\sigma.
+\]
+The remaining three deviations in its quadruple are at least $-t(w)$,
+so $-t(w)\le T/2$.
+
+It remains to treat the odd quadruple. Put
+$d_{ij}=t_i+t_j+V_{ij}\ge0$. By \eqref{eq:6},
+\[
+\sum_{i<j} d_{ij}\le\tfrac32 T+2s'-8\sigma\le 2T-8\sigma<8\sigma.
+\]
+Changing just the sign at $i$ gives a vector of deviation
+\[
+t_i+\frac14\left(\sum_{j<k,\ j,k\ne i} d_{jk}
+                  -\sum_{j\ne i}d_{ij}\right)>-\sigma.
+\]
+The gap $\sigma$ forces this deviation to be positive. This completes
+the first range.
+
+\step{The range $T<8\sigma$}
+Now $s'\le T/4<2\sigma$ and $P=T-t_l-s'<6\sigma$. If either
+switch of the quadruple containing $f_0$ were entirely positive, we
+could start with that quadruple and apply the first range. The unique
+quadruple containing a negative line would then have depth at least
+$2\sigma$. It contains $f_0$, of depth $s'<2\sigma$, a contradiction.
+Thus \eqref{eq:4} still holds for each triple. From \eqref{eq:5} onward the argument used
+only $T<8\sigma$, so it applies unchanged.
+\end{proof}
+
+\subsection{Counting switches across cosets}\label{s:2.3}
+
+We now measure deviations in units of $\sigma$. Write the short and
+long squared lengths in $L$ as $8-dg$ and $8+tg$, respectively, so
+$d\ge1$ and $t\ge d$. At most $24$ long lines in a class have $t<6$.
+Otherwise take $25$ of them together with the short line and apply
+the rank estimate of \S\ref{s:2.1}. Their unscaled deviations have absolute
+value below $.06$, and $25h(.06)+h(-.06)>24$.
+
+For each class with $d<2$, list the long lines with $t<5$, padding
+the list with entries $5$ to length $24$. Let $n$ entries be below $2$
+and put $z=24-n$. Let $u$ be the mean of $2-t$ in the lower group and
+$v$ the mean of $t-2$ in the upper group, with empty means equal to
+zero. Then $0\le u\le2-d$, $0\le v\le3$. Define
+\[
+\mathcal Q(n,u,v)=\binom n4+\sum_{k=1}^3
+         \binom nk\binom z{4-k}\left(u-\frac{4-k}{k}v\right)_+.
+\]
+This is a lower bound for the number of quadruples with sum strictly
+less than $8$. Four lower entries always qualify. With $k$ lower
+entries, the positive part of $(8-\sum t)/k$ is at most the indicator
+of the condition. Average and use convexity of the positive part.
+A padded entry can never occur in a qualifying quadruple.
+
+By Lemma~\ref{lem:switch}, the output containing the negative line
+has depth $2\le d'<4$. Each of its three positive entries satisfies
+$t<8-d'\le6$, since the other two are at least $d'$ each. Given
+this output, there are at most two possible input quadruples.
+A permutation preserves the two groups of half-sums and a change
+of orientation merely interchanges them. There is no extra factor
+from ordering or orientation. Hence
+\[
+\sum_{d<2}\mathcal Q(n,u,v)
+             \le 2\binom{24}3\#\{C:2\le d<4\}
+             =4048\,\#\{C:2\le d<4\}.
+\tag{7}\label{eq:7}
+\]
+Examples in \S\ref{s:H.5} show why both the strict cutoff and the factor two
+matter.
+
+Define a vector-valued radial function by
+\[
+V_g(q)=
+ \begin{cases}
+   (\mathbf1_{t<2},(2-t)_+,(5-t)_+,0,0,0), &q=8+tg,\quad t\ge1,\\
+   (0,0,0,1,2-d,0), &q=8-dg,\quad 1\le d<2,\\
+   (0,0,-24(5-d)_+,0,0,-4048\mathbf1_{d<4}),&q=8-dg,\quad d\ge2.
+ \end{cases}
+\]
+Set it equal to zero elsewhere. Suppose $c=(c_1,\ldots,c_6)$
+satisfies $c_3,c_6\le0$ and, for every allowed choice of the parameters,
+\[
+c\cdot(n,nu,72+nu-zv,1,2-d,-\mathcal Q(n,u,v))\ge0.
+\tag{8}\label{eq:8}
+\]
+Then $\sum_{v\in L\setminus\{0\}}c\cdot V_g(q(v))\ge0$. Indeed, in a
+class with $d\ge2$ the first two coordinates sum to zero and the third
+has nonpositive sum. In a class with $d<2$ the third sums to
+$72+nu-zv$. Apply \eqref{eq:7} with $c_6\le0$, then double the line counts.
+
+To verify \eqref{eq:8} it suffices to take $n=0,\ldots,24$,
+$(d,u)\in\{(1,0),(2,0),(1,1)\}$ and
+$v\in\{0,u/3,u,3u,3\}$. At fixed $d,u$ these are the endpoints
+and breakpoints in $v$. After substitution each expression is affine
+on the closed triangle of $(d,u)$. For $g=0$ set $V_0=0$ and omit
+the switching argument.
+
+\subsection{Bounding the reciprocal covolume}\label{s:2.4}
+
+Fix the rational endpoints
+$p_0=3.141592653589793<\pi<p_1=3.141592653589794$.
+For a finite sequence $a$ put
+\[
+P_a(x)=\sum a_m L_m^{11}(2p_0 x),\qquad
+ H_a(x)=\sum(-1)^m a_m L_m^{11}(2p_0 x).
+\]
+For a lattice $A$ of rank $24$ in $\rr^{24}$ and $b>0$, Poisson
+summation with kernel $e^{-2\pi i\langle x,y\rangle}$ gives
+\[
+\sum_{v\in A}P_a(x)e^{-p_0x}
+ =\frac{(b\pi/p_0)^{12}}{\operatorname{covol}(A)}
+       \sum_{y\in A^*} H_a(x') e^{-p_0x'},\qquad
+ x=q(v)/b,\quad x'=b(\pi/p_0)^2 q(y).
+\tag{9}\label{eq:9}
+\]
+Both scale factors follow from the generating function
+\[
+e^{-p_0x}\sum_{m\ge0}L_m^{11}(2p_0x)t^m
+  =(1-t)^{-12}\exp\!\left(-p_0x\,\frac{1+t}{1-t}\right).
+\]
+Indeed, with $x=q(v)/b$ the Fourier transform has prefactor
+$(b\pi/p_0)^{12}(1+t)^{-12}$ and exponent $-p_0x'(1-t)/(1+t)$.
+Thus the variables become $-t,x'$. Uniform Gaussian decay near
+$t=0$ justifies coefficient extraction and summation.
+
+\step{A preliminary bound}
+Following the prescribed-root construction of Cohn and Miller
+\cite{cm}, take
+\[
+r_i=4+2i+(i-3)_+^2/8,\qquad 0\le i\le8.
+\]
+Form $A_e,A_o$ in the Laguerre basis above, using even indices
+$0,2,\ldots,34$ and odd indices $1,3,\ldots,35$, respectively.
+Each polynomial vanishes at the nine $r_i$, has derivative $-1$ at
+$r_0$, and has derivative zero at the other eight nodes. Then
+$P=A_e+A_o$ and $H=A_e-A_o$ are paired by \eqref{eq:9}.
+The routine \code{elementary_density} in \program{verify_analytic} solves the two
+rational systems and checks the following signs.
+\begin{itemize}
+\item All coefficients of $P/((x-4)\prod_{i=1}^8(x-r_i)^2)$ in
+powers of $x-4$ are negative.
+\item All coefficients of $H/\prod_{i=0}^8(x-r_i)^2$ in powers of
+$x-2.56$ are positive.
+\item At the origin, $0<P(0)<1.005699H(0)$.
+\end{itemize}
+Consequently $P(q)\le0$ for $q\ge4$ and $H(x)\ge0$ for $x\ge2.56$.
+Apply Lemma~\ref{lem:dual} and \eqref{eq:9} with $A=L,b=1$ to get
+$\rho H(0)\le P(0)$, proving the upper bound in \eqref{eq:2}.
+
+\step{Using the switch count}
+Let
+\[
+D_g(q)=\kappa I(q)-\sum_{i=1}^{20}u_iW_i(q)+10^{-8}c\cdot V_g(q),
+              \qquad \kappa<0,\quad u_i\ge0,
+\tag{10}\label{eq:10}
+\]
+with $c$ as in \S\ref{s:2.3}. The preceding inequalities imply
+$\sum_{v\ne0}D_g(q(v))\ge\kappa C_0$. For each row of
+\code{DENS} in \program{verify_analytic}, the certificate proves
+\[
+P_a(q)e^{-p_0q}+D_g(q)\le0\quad(q\ge4,\ |q-8|\ge g),\qquad
+ H_a(x)>0\quad(x\ge2.56),\qquad H_a(0)>0.
+\]
+Equation \eqref{eq:9} with $A=L,b=1$ and Lemma~\ref{lem:dual} now give
+$\rho\le(P_a(0)-\kappa C_0)/H_a(0)$, with the strict bounds in
+Table~\ref{tab:M1}.
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{3.9pt}
+\caption{Endpoint bounds for the reciprocal covolume $\rho$ when $8s\ge g$.}\label{tab:M1}
+\begin{tabular}{@{}l*{7}{r}@{}}
+\toprule
+$g$ & .020 & .030 & .040 & .050 & .060 & .070 & .080 \\
+\midrule
+Upper bound & .957061 & .936536 & .916775 & .897740 & .879394 & .861705 & .844640 \\
+\bottomrule
+\end{tabular}
+\end{table}
+The last entry contradicts \eqref{eq:2}. We conclude that
+\[
+0\le s<.01.
+\tag{11}\label{eq:11}
+\]

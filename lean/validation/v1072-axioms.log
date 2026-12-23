@@ -1,0 +1,36 @@
+Wed Dec 23 10:10:39 UTC 2026
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Lake version 5.0.0-src+797c613 (Lean version 4.24.0)
+Leech24 audit passed. Modules 1073, declarations 22611, theorem declarations 18411.
+All transitive axioms [propext, Classical.choice, Quot.sound]
+Leech24.Packing.theorem_A (L : Submodule ℤ (EuclideanSpace ℝ (Fin 24))) [DiscreteTopology ↥L] [IsZLattice ℝ L] :
+  √2 ≤ Leech24.Packing.coveringRadius L / Leech24.Packing.packingRadius L ∧
+    (Leech24.Packing.coveringRadius L / Leech24.Packing.packingRadius L = √2 ↔
+      ∃ a, 0 < a ∧ ∃ U, ∀ (x : Leech24.Frame.Space), x ∈ Leech24.Frame.Standard.Λ ↔ a • U x ∈ L)
+'Leech24.Packing.theorem_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+Leech24.Stability.theorem_B (L : Submodule ℤ (EuclideanSpace ℝ (Fin 24))) [DiscreteTopology ↥L] [IsZLattice ℝ L]
+  (hr : Leech24.Packing.packingRadius L = 1) :
+  2 + min (1 / 1000000) (Leech24.Stability.delta L / 12) ≤
+      (Leech24.Packing.coveringRadius L / Leech24.Packing.packingRadius L) ^ 2 ∧
+    ((Leech24.Packing.coveringRadius L / Leech24.Packing.packingRadius L) ^ 2 =
+          2 + min (1 / 1000000) (Leech24.Stability.delta L / 12) ↔
+        ∃ U, ∀ (x : Leech24.Frame.Space), x ∈ Leech24.Frame.Standard.Λ ↔ U x ∈ L) ∧
+      ((Leech24.Packing.coveringRadius L / Leech24.Packing.packingRadius L) ^ 2 ≤ 2 + 1 / 1000000 →
+        Leech24.Stability.Positive (Leech24.Stability.correction (Leech24.Stability.shortSet L)) ∧
+          ∃ U, ⇑(Leech24.Stability.correction (Leech24.Stability.shortSet L)) '' ↑L = ⇑U '' ↑Leech24.Frame.Standard.Λ)
+'Leech24.Stability.theorem_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+Leech24.Stability.near_gap {L : Submodule ℤ Leech24.Frame.Space} [DiscreteTopology ↥L] [IsZLattice ℝ L]
+  (hm : Leech24.MinSq (↑L) 4) (hc : Leech24.Stability.nearRange L) :
+  (Leech24.Stability.shortSet L).card = 196560 ∧
+    (∀ x ∈ Leech24.Stability.shortSet L,
+        4 ≤ Leech24.q x ∧ Leech24.q x ≤ 4 + 4 * (12 * (Leech24.Packing.coveringRadius L ^ 2 - 2))) ∧
+      ∀ x ∈ L,
+        x ≠ 0 →
+          x ∉ Leech24.Stability.shortSet L → 6 - 6 * (12 * (Leech24.Packing.coveringRadius L ^ 2 - 2)) ≤ Leech24.q x
+Leech24.Stability.near_recovery {L : Submodule ℤ Leech24.Frame.Space} [DiscreteTopology ↥L] [IsZLattice ℝ L]
+  (hm : Leech24.MinSq (↑L) 4) (hc : Leech24.Stability.nearRange L) :
+  Leech24.Stability.Recovers (Leech24.Stability.shortSet L) L ∧
+    Leech24.Stability.delta L = Leech24.Stability.recoveredDistance (Leech24.Stability.shortSet L) ∧
+      Leech24.Stability.recoveredDistance (Leech24.Stability.shortSet L) ≤
+        12 * (Leech24.Packing.coveringRadius L ^ 2 - 2)
+'Leech24.Stability.near_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]

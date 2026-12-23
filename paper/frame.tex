@@ -1,0 +1,257 @@
+\section{Extracting a frame from one parity class}\label{s:3}
+
+\begin{lemma}[Frame lemma]\label{lem:frame}
+There are an invertible real matrix $P$ and a lattice $N$ such that
+\[
+L=\sqrt2 PN,\qquad D=D_{24}=\{x\in\mathbb Z^{24}:\sum x_i\equiv0\bmod2\}
+             \subseteq N,\qquad N\cap\mathbb Z^{24}=D.
+\]
+Index the columns from $0$ to $23$ and write
+$Q=P^\top P=I_{24}+H$, $t_i=H_{ii}$. Then
+\[
+t_0=-s,\qquad s\le t_i<.185\ \ (i>0),\qquad
+ 2|H_{ij}|\le t_i+t_j\ \ (i\ne j),\qquad Q\succeq(.5-s)I_{24}.
+\tag{12}\label{eq:12}
+\]
+For $s=0$ we may take $P$ orthogonal.
+\end{lemma}
+
+The conclusion gives us two metrics. In the original coordinates the
+minimum condition reads $Q[x]\ge2$ for $0\ne x\in N$. We shall only
+deduce $q(x)\ge2$ after analyzing $N/D$.
+
+\subsection{Independent constraints on a facet}\label{s:3.1}
+
+If $s=0$, use the $24$ orthogonal unit lines in a coset with $s_C=0$.
+For $s>0$, choose a coset with $s_C=s$ and view it as a translate of
+$M$. Write its lines as $\pm f_0,\pm f_i$ with $t_0=-s$. The common
+Voronoi facet $\mathcal P$ of $f_0,-f_0$ consists of the $p\in f_0^\perp$
+such that
+\[
+2|\langle p,f_i\rangle|\le t_i+s.
+\]
+The origin lies in its relative interior. On the facet, $q(p)\le s$
+by the covering bound for $M$. Retain an irredundant finite set of
+opposite pairs of inequalities. Each occurs in a basis of $23$
+independent active constraints at some vertex.
+
+At such a vertex $p$, orient the basis so that
+$2\langle p,f_i\rangle=t_i+s$. Set $\delta=s-q(p)\ge0$ and $y_i=f_i-p$.
+Then
+\[
+q(y_i)=1-\delta,\quad
+ \langle y_i,y_j\rangle\le-\delta\ (i\ne j),\quad
+ 2\langle p,y_i\rangle=t_i-s+2\delta.
+\]
+Expanding $q(\sum_{i>0}(t_i-s)y_i-2p)\ge0$ gives
+\[
+\sum_{i>0}(t_i-s)^2\le4s.
+\tag{13}\label{eq:13}
+\]
+Thus every irredundant constraint has deviation at most
+$s+2\sqrt{s}<.21$. Choose a basis containing a constraint with the
+largest such deviation $z$. Together with $f_0$ this gives $24$
+initial columns. Any further constraint would supply a $25$th line
+of deviation $v\le z$.
+
+\subsection{Excluding a twenty-fifth line}\label{s:3.2}
+
+Sum over the $24$ initial columns and put
+\[
+X=\sum\frac1{1+2t_i}=24-2Y,\quad Y=\sum\frac{t_i}{1+2t_i},
+ \quad Z=\sum\frac{t_i^2}{1+2t_i},\quad U=Z+2sY+s^2X.
+\]
+We have $0<Y<2$ and $2Y\ge Z$. For the upper bound use \eqref{eq:13} and
+$\sum_{i>0}t_i\le23s+2\sqrt{23s}$. For the lower bound compare the
+$22$ positive terms other than the largest with the term at $-s$.
+This also yields $Y\ge z/(1+2z)$. The same comparison with
+$(2t-t^2)/(1+2t)$, increasing on $[s,.21]$, gives $2Y\ge Z$.
+
+Suppose there is a further line. Make a $24\times25$ matrix $F$ with
+columns $f_i/\sqrt{1+2t_i}$ and $\sqrt{d/(1+v)}\,f_{\rm new}$,
+where $d=.74$. Then $H'=I_{25}-F^\top F$ has an eigenvalue $1$.
+The Rayleigh quotient in direction $p$ shows that $FF^\top$ has
+largest eigenvalue at least $U/(4s)$. Consequently
+\[
+1+\left(U/(4s)-1\right)_+^2\le\operatorname{tr}((H')^2)
+ \le\frac{XZ+Y^2}{2}
+ +\frac{d}{2(1+z)}(Xz^2+2Yz+Z)+(1-d)^2.
+\]
+For the upper bound sum $2|\langle f_i,f_k\rangle|\le t_i+t_k$
+termwise and use the monotonicity of
+$(Xv^2+2Yv+Z)/(1+v)$ for $v\ge0$.
+
+Write $D_z=d/(2(1+z))$ and $A=X/2+D_z$. For any $Z_0\le Z$,
+complete the square in $AU-(U/(4s)-1)_+^2$. A necessary condition is
+\[
+\begin{aligned}
+ 0\le {}&
+ \tfrac12(Y-sX)^2-s^2X^2+4sA(1+sA)+d(d-2)
+      +D_z(z-s)(2Y+X(z+s))\\
+ &-\left(\frac{Z_0+2sY+s^2X}{4s}-1-2sA\right)_+^2.
+\end{aligned}
+\tag{14}\label{eq:14}
+\]
+With $X,Y,z,Z_0$ fixed, the derivative of the first line with respect
+to $s$ is $(X+2D_z)(2-Y+s(X+4D_z))>0$. The argument of the positive
+part decreases with $s$. We can therefore increase $s$ to $.01$.
+
+\step{A two-endpoint test}
+Take $Z_0=Z$ and put
+\[
+w=\frac{z^2}{1+z},\qquad a=12+D_z,\qquad
+  0\le w<.0365,\qquad 12+.37/1.21\le a\le12.37.
+\]
+At $s=.01$ the first line of \eqref{eq:14} is bounded as follows, using that
+$z(1-z)/(1+z)$ increases on $[0,.21]$.
+\[
+\begin{aligned}
+ &.5202Y^2+\big(-.0206a-.0376+2D_z z(1-z)\big)Y\\
+ &\qquad +.0376a+.0004a^2+d(d-2)+8.88w\\
+ &\le G(Y,w):=.521Y^2-.189Y-.406+8.88w.
+\end{aligned}
+\]
+Put $y=Y-z/(1+2z)\ge0$. On the other $23$ terms Cauchy's inequality gives
+\[
+Z\ge\frac{z^2}{1+2z}+\frac{y^2}{23-2y}
+ \ge\frac{1+z}{1+2z}w+\frac{y}{20}-\frac{23}{1600}.
+\]
+The last step uses $y^2/23\ge y/20-23/1600$. Thus the argument of
+the positive part in \eqref{eq:14} satisfies
+\[
+25Z+.515Y-1.18-.02D_z
+ \ge P(Y,w):=1.765Y-1.732+21.3w,
+\]
+since $z/(1+2z)<.148$, $25(1+z)/(1+2z)>21.3$ and $D_z\le.37$.
+
+It suffices to show $G<P_+^2$. Put $p=1.765$ and $b=-1.732+21.3w$.
+As a quadratic in $Y$, $P^2-G$ has leading coefficient $p^2-.521>0$
+and discriminant
+\[
+(2pb+.189)^2-4(p^2-.521)(b^2+.406-8.88w).
+\]
+This is convex in $w$, with quadratic coefficient
+$4\cdot.521(21.3)^2$. At $w=0,.0365$ its values are less than
+$-.236,-.188$, respectively. Hence $P^2-G>0$ throughout.
+This settles $P\ge0$. If $P\le0$, then $0\le Y\le-b/p$. At the
+left endpoint $G<0$ by substitution. At the right endpoint $P=0$
+and again $G<0$. Convexity gives $G<0$ on the whole interval,
+contradicting \eqref{eq:14}.
+
+A second check, \code{rank_check} in \program{verify_analytic}, uses
+the sharper bound $Z\ge z^2/(1+2z)+y^2/(23-2y)$ and subdivides the
+domain into $54$ terminal rectangles. The program
+\program{crosscheck_geometry} verifies the endpoint argument and
+a subdivision in the variables $(z/(1+2z),y)$.
+
+There are therefore exactly $23$ irredundant pairs and their normals
+are independent. Every choice of signs gives a vertex. The matrix
+$P$ with columns $f_0$ and the $23$ other representatives is invertible,
+and
+\[
+\forall\epsilon\in\{\pm1\}^{23}\quad
+ \exists p\perp f_0:\quad
+ 2\langle p,f_i\rangle=\epsilon_i(t_i+s)\ (i>0),\qquad q(p)\le s.
+\tag{15}\label{eq:15}
+\]
+
+\subsection{Trace, determinant and index}\label{s:3.3}
+
+Sums and differences of distinct columns of $P$ belong to $M$, so
+$N=P^{-1}M$ contains $D$. An integral vector of odd coordinate sum
+would give all the coordinate unit vectors in $N$, contrary to
+$Q_{ii}<2$ and the minimum condition. This also proves the lattice
+assertions for $s=0$.
+
+For $s>0$ choose signs in \eqref{eq:15} matching the coordinates of
+$z\in\rr^{24}$. Put $u=\sum(t_i+s)|z_i|$ and $v=\sum|z_i|$. Then
+\[
+Q[z]\ge u^2/(4s),\qquad
+ Q[z]\ge(1-2s)q(z)-uv+sv^2\ge(1-2s)q(z)-u^2/(4s).
+\]
+The first estimate follows by projection on $p$, the second from
+the off-diagonal bounds. Their average gives the spectral bound in
+\eqref{eq:12}. Next choose the signs in \eqref{eq:15} uniformly and independently. Average
+$q(p)\ge2\langle a,p\rangle-q(a)$ with
+$a=\sum_{i>0}\epsilon_i(t_i+s)f_i/(2(1+t_i))$. We obtain
+\[
+\sum_{i>0}\frac{(t_i+s)^2}{1+t_i}\le4s.
+\tag{16}\label{eq:16}
+\]
+If $w=\max_i t_i$, the left side is at least
+$(w+s)^2/(1+w)+88s^2/(1+s)$. At $w=.185$ this expression minus
+$4s$ decreases on $[0,.01]$ and is still positive at $.01$.
+Thus $w<.185$, completing the proof of Lemma~\ref{lem:frame}.
+\hfill$\square$
+
+\begin{proposition}\label{prop:framebounds}
+Let $T=\tr H$ and $B=\tr(H^2)$. Then
+\[
+22s\le T\le2\sqrt{s(23-22s)}-22s,\qquad
+       B\le12\sum_i t_i^2+T^2/2.
+\tag{17}\label{eq:17}
+\]
+In particular, the two subdivisions in Table~\ref{tab:M2} give upper bounds
+$T_*,B_*$ for $T,B$. At $s=0$ both quantities vanish.
+\end{proposition}
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{6pt}
+\caption{Upper bounds for $T$ and $B$ on two subdivisions of the range of $8s$.}\label{tab:M2}
+\begin{tabular}{@{}crr@{\qquad\qquad}crr@{}}
+\toprule
+$8s$ & $T_*$ & $B_*$ & $8s$ & $T_*$ & $B_*$ \\
+\midrule
+$[0,.030]$ & .504 & .265 & $[0,.011]$ & .326 & .119 \\
+$[.030,.045]$ & .594 & .368 & $[.011,.019]$ & .415 & .179 \\
+$[.045,.058]$ & .655 & .446 & $[.019,.030]$ & .504 & .264 \\
+$[.058,.080]$ & .735 & .562 & $[.030,.042]$ & .578 & .347 \\
+ &  &  & $[.042,.056]$ & .646 & .433 \\
+ &  &  & $[.056,.080]$ & .735 & .562 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{proof}
+Apply Cauchy's inequality to \eqref{eq:16} to get the trace bound. Its right
+endpoint increases with $s$. Sum the squares of the entry bounds
+in \eqref{eq:12} to obtain the estimate for $B$.
+
+When $T\le.3$, use $w\le T-21s$ in \eqref{eq:16} to get
+$\sum t_i^2\le4s+2sT-108s^2$. When $T\ge.3$, expand
+$(t+s)^2/(1+t)$ to first order at $a=(T+s)/23$. The remainder is
+$(1-s)^2(t-a)^2/((1+a)^2(1+t))$. Take $b=23.75$ on intervals
+ending at $.08$ and $b=23.71$ elsewhere. Then
+\[
+\sum_i t_i^2\le s^2+(T+s)^2/23
+      +1.36\left(4s-(T+24s)^2/b\right).
+\]
+Here $b>23+T+s$ and $(1+a)^2(1+w)/(1-s)^2<1.36$. Both bounds
+increase with $s$. After substitution in \eqref{eq:17} the latter is a convex
+quadratic in $T$, so it suffices to check $.3,T_*$. Replacing
+$T^2/2$ by $11T^2/24$ yields a bound on the trace-free part.
+The routine \code{checkTH} in \program{verify_analytic} also verifies
+\[
+B-T^2/24<.546,\quad \|H\|_F<.75,\quad
+             .49\le\lambda(Q)\le1.75.
+\tag{18}\label{eq:18}
+\]
+\end{proof}
+
+The covolume identity gives $n=[N:D]=8192\rho\sqrt{\det Q}$. We require
+only the interval
+\[
+6144<n<10240.
+\tag{19}\label{eq:19}
+\]
+For the upper bound use $\sqrt{\det Q}\le(1+T/24)^{12}$, \eqref{eq:17} and
+Table~\ref{tab:M1}. Use $\rho<1.01$ up to $8s=.02$, then divide the remainder
+into intervals of length $.01$. Use the density bound at the left
+endpoint and the trace bound at the right. The routine
+\code{rho_checks} checks each interval.
+
+For the lower bound, $\log(1+x)\ge x-.8x^2$ for $x\ge-.51$
+(the negative endpoint can be checked by the logarithm series).
+If $T\ge.22$, then $\log\det Q\ge T-.8B\ge.22-.8\cdot.562>-.23$.
+Otherwise $s\le T/22$ and the small-$T$ estimate give
+$B\le2.532T$, again yielding $\log\det Q>-.23$.
+Hence $n>8192\cdot.85(1-.115)>6144$.

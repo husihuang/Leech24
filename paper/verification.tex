@@ -1,0 +1,349 @@
+\apstart{I}{Verification protocol}{Verification protocol and computational dependencies}
+
+The calculations establish specific numerical and finite assertions
+used in the proofs. The reduction of the original geometric problem
+to those assertions is a separate mathematical task. We distinguish
+the primary tests, alternative implementations, and checks that
+the expressions tested have the required form.
+
+\appsection{I.1}{Reproducing the calculations}
+
+Use the complete verification archive, preserving its directory
+structure. From the directory containing \code{main.tex}, change
+to \code{verification} and use Python 3.10 or later with assertions
+enabled. No third-party package, network connection, coefficient
+optimizer or \TeX{} installation is required for the checks.
+The first command below runs the four primary tests. The second
+runs all $26$ suites, including those four.
+\begin{verbatim}
+python -B run_all.py
+python -B run_all.py --all
+\end{verbatim}
+The driver \entry{run_all} stops if a subprocess fails. The file
+\code{verification-log.txt} records a full run. Each test begins
+with \code{Checking} and the file name, followed by a completion
+message only on successful return. The final line should start with
+\code{All 26 selected suites passed}. Timings and the Python version
+can vary. A positive intercept may be printed as zero after rounding
+down. The test uses the underlying fraction.
+
+\step{Other selections}
+Use \code{--cross-check} for the four alternative tests, or
+\code{--stability} for the two additional quantitative tests.
+The option \code{--both} combines the primary, alternative and
+quantitative tests. The options \code{--review} and \code{--audit}
+run the six and ten further tests in \S\ref{s:I.5} and \S\ref{s:I.6}, respectively.
+The programs can also be run individually.
+
+\step{Files shared by several checks}
+The data in \code{hole_witness.json} are the integer numerators
+of the $80$ marked points of \S\ref{s:D.6}. The programs check lattice
+membership, centers, cycle Gram matrices and orthogonality.
+The file \code{layer_prices.json} contains rational multipliers.
+Several programs use the numerical tables in earlier implementations,
+including \code{PRICES} and \code{SHORT} of \program{review_groups}.
+The tables are inputs to new calculations of the matrices, capacity
+bounds, admissible lift counts and inequalities for each column.
+The checks for powers of two do not use these multiplier tables.
+
+The table reader in \S\ref{s:H.6} and the coordinate readers use the English
+\LaTeX{} files in the parent directory. Their input includes the six
+tables in \S\S\ref{s:2}--\ref{s:6} and coordinates in Appendix~\ref{s:D} and Appendix~\ref{s:F}.
+Keep these source files even if reading the paper from the PDF.
+The archive contains a list of file digests in \code{SHA256SUMS}.
+
+\step{What to read first}
+One can begin with \S\S\ref{s:4}--\ref{s:6}, taking \eqref{eq:1}, \eqref{eq:2},
+Lemmas~\ref{lem:dual} and \ref{lem:frame}, and \eqref{eq:17}--\eqref{eq:18} as inputs.
+Check the derivation of those inputs separately. For $j\ge20$
+read Appendix~\ref{s:B}, Appendix~\ref{s:D} and then Appendix~\ref{s:C}. The trace and density bounds of the main
+text allow \S\ref{s:C.8} to replace \S\S\ref{s:C.6}--\ref{s:C.7}.
+The standard covering radius can be taken from \cite{cps} or
+derived from Appendix~\ref{s:E}. For the quantitative refinement, \S\ref{s:F.5} gives the
+local estimate and Appendix~\ref{s:G} places an arbitrary near minimizer within
+its domain.
+
+\appsection{I.2}{Primary and quantitative tests}
+
+\step{\entry{verify_analytic}}
+Checks the angle and covolume bounds, the degree-$35$ polynomial for
+the rough density bound, $54$ terminal rectangles for the frame,
+seven density bounds and fifteen comparisons of Gaussian sums.
+
+\step{\entry{verify_finite}}
+Checks nine full-code bounds and $140$ infeasibility tests for
+order three, $109$ block representatives for order seven, and the
+estimates for powers of two. The exhaustive admissible-lift
+computations in \S\ref{s:I.6} supplement this version.
+
+\step{\entry{verify_model}}
+Checks the $4096$ codewords, the first three shell counts, the
+degree-ten monomial tests, the sextets of tetrads, and $28,27,25$
+nearest points for the three holes.
+
+\step{\entry{verify_rigidity}}
+Finds $12$ and $31$ vertex orbits for the two cycle lengths,
+checks eight sets of quartics and verifies the comparison of
+expectations on $10776$ rectangles. See \S\ref{s:C.9} for the data format.
+
+\step{\entry{verify_margin}}
+Reserves positive margins using the original polynomials, checks
+$10800$ rectangles and four endpoints, and verifies the $1/14$ and
+$1/12$ estimates from the simplex.
+
+\step{\entry{verify_stability}}
+Checks the relaxed frame and spectral estimates of Appendix~\ref{s:G} and invokes
+the radial calculation with $\eta=10^{-6}$. The original fifteen
+upper bounds are retained and $.002$ is deducted from each lower
+bound. In the closest row the direct computation still gives a
+lower bound greater than $.147220$ and an upper bound below $.141838$.
+
+\input{phase-test}
+
+\appsection{I.4}{Alternative calculations}
+
+\step{\entry{crosscheck_geometry}}
+Integrates recursively in the last simplex coordinate and checks
+both parts of the Jensen bound. For \eqref{eq:14} it uses the endpoint
+discriminants and a separate subdivision into $96$ rectangles in
+transformed coordinates.
+
+\step{\entry{crosscheck_radial}}
+Uses Taylor expansions at interval midpoints and absolute coefficient
+sums for the edge weight, the seven density bounds and both sides of
+the fifteen comparisons. Write $x=m+ht$, $-1\le t\le1$. Store the
+coefficients and an absolute error as integers in units of $2^{-600}$.
+For a complex exponential evaluate the degree-$210$ Taylor polynomial
+at $1/64$ of the central argument, then square six times.
+Use degree $80$ for the variable part, whose increment has sum of
+absolute real and imaginary parts at most three. Bound each tail by
+twice a bound on the first omitted term. Include rounding and
+truncation in the error radius. If the constant term exceeds the
+absolute sum of the other coefficients plus this radius, positivity
+follows. Otherwise bisect exactly. On an unbounded interval split
+off the tail and test the signs of the translated coefficients.
+For $j=18$ and $8s\in[.019,.030]$ this gives a lower bound above
+$.147478$ and an upper bound below $.141838$. The main text uses
+$.14747$ and $.14184$.
+
+\step{\entry{crosscheck_finite}}
+Counts all admissible lifts by generating functions. For large
+support at order three it needs $28$ certificates. For order seven
+it rechecks the $109$ representatives.
+
+\step{\entry{crosscheck_rigidity}}
+Obtains vertices by cutting a simplex, checks the polynomials using
+derivative bounds and computes group averages by pairing tensors.
+It finishes with the four endpoint comparisons of \S\ref{s:C.8}.
+
+The radial program uses the original coefficients and parameters.
+The finite test imports the integer multipliers for order seven and
+the deformation test uses the original quartics and slopes.
+Each reconstructs the inequalities. These four calculations do not
+repeat the full Golay model or all bounds for powers of two.
+
+\appsection{I.5}{Six further checks}
+
+\step{\entry{review_angles}}
+Recomputes barycentric moments using formal power series and signed
+expansions about different centers, enclosing the absolute tails.
+Checks the numerical bounds in \eqref{eq:A3}--\eqref{eq:A7} and both sets of coefficients.
+
+\step{\entry{review_phase}}
+Tests $49$ dimension and radical models and $103766$ signed Walsh
+coefficients, as well as the complex sums of \S\ref{s:I.3}.
+For each $0\le d\le12$, $0\le\ell\le d$ with $d-\ell$ even,
+use $\ell$ disjoint words of weight two for the radical. For each
+remaining pair of basis vectors put $110,011$ on three new coordinates.
+Transform on each of the two cosets of $D^*$ to check the zeros
+and nonzero squared moduli at all frequencies. These models test
+bilinear forms and need no minimum code distance of eight.
+
+\step{\entry{review_fourier}}
+Reads the analytic tables and reconstructs the monomial Fourier
+transform, covolume and sublattice bounds, piecewise estimates
+and fifteen comparisons, including the enlargement of Appendix~\ref{s:G}.
+The continuous enclosure is described below.
+
+\step{\entry{review_groups}}
+Uses new integer multipliers, reconstructs spherical constraints
+for $77$ layer labels, and recalculates the finite bounds at
+orders three, seven and powers of two.
+
+\step{\entry{review_model}}
+Reads the coordinates in Appendix~\ref{s:D} and Appendix~\ref{s:F}. Reconstructs the five-set
+extensions, sextets of tetrads, three shell counts, and nearest
+and first exterior shells for each of the three holes.
+
+\step{\entry{review_deformation}}
+Uses the original quartics and slopes, reclassifies vertices,
+and checks lower bounds by first derivatives and second-order
+remainders. Two choices of traceless matrix give an alternative
+group average. It checks the four endpoints and both families
+of rectangles.
+
+\appsub{I.5.1}{Continuous bounds by Laurent polynomials}
+
+Put $q=m+h\cos\theta$ and $z=e^{i\theta}$. Enclose a real function
+by a symmetric Laurent polynomial
+$\sum_{k=-n}^n c_{|k|}z^k$ and an absolute error. Use integer units
+of $2^{-752}$. Add the absolute sum of the discarded coefficients to
+the error. For two polynomials with absolute coefficient sums $C,D$
+and errors $u,v$, their product has error at most $Cv+Du+uv$ before
+rounding. Add an upward bound for each integer division. For complex
+quantities use the sum of the absolute real and imaginary parts.
+
+For the constant exponential divide the argument by a power of
+two until its norm is at most one, use degree $150$ and square
+successively. For the cosine-dependent exponential write
+$e^{az}e^{a/z}$, with $a$ half the cosine coefficient.
+Use degree $94$ for each factor. Each tail is bounded by twice a
+bound on its first omitted term, since the successive ratios are
+less than $1/2$. Retain frequencies through $56$ in the product.
+For the Laguerre polynomials compute integer coefficients by binomial
+expansion and substitute the Laurent variable on each rational interval.
+
+Subtract all errors from the constant term. If the result exceeds
+the absolute sum of the other coefficients, the sign is proved.
+Otherwise put $\cos\theta=(r-1)/(r+1)$. Then
+\[
+ (1+r)^k\cos(k\theta)=\Re(\sqrt r+i)^{2k}.
+\]
+Multiplication by $(1+r)^n$ gives a polynomial in $r$. Check that
+the constant and leading coefficients are positive and the remaining
+coefficients nonnegative. If necessary substitute $2t+1$ and
+$1/(2t+1)$ and clear denominators, covering $[0,\infty]$.
+If the sign remains undecided, bisect in the original variable and
+recompute. At each step charge all frequency reductions, rounding
+and truncation against the desired bound. For the two product estimates
+in \S\ref{s:5}, enclose derivatives on rational intervals. Use endpoint
+values where monotonicity is certified, and extrema or bisection
+elsewhere.
+
+At a jump check both closed extensions. In particular, at $q=8$
+test selected and unselected values separately before taking the
+convex combination of weight $1/24$ in \S\ref{s:6} or the individual selections
+of Appendix~\ref{s:G}. For the tangents check both the three seven-place rows and
+the rational enclosures without this rounding.
+
+\appsection{I.6}{Ten targeted audits}
+
+\step{\entry{audit_geometry}}
+Expands \eqref{eq:H1} and \eqref{eq:H5} in edge variables and checks the error directions.
+Uses $32$ rational Bernstein coefficients for the signs before squaring.
+Constructs the simplex of \S\ref{s:H.1.1} and the $24$ possible counts of
+surviving length-eight lines in \S\ref{s:H.3}.
+
+\step{\entry{audit_switch}}
+Checks $1152$ ordered signed presentations, compatibility of triangle
+signs, reverse multiplicity and $3600$ coefficient inequalities.
+Constructs the two test lattices and the endpoint example at $16/3$.
+
+\step{\entry{audit_bridge}}
+Checks the targets in three implementations using an independent
+Laguerre recurrence. Reads the six tables of the main text, checks
+$14723$ initial intervals and $288$ half-lines, and detects the
+five deliberate errors of \S\ref{s:H.6}.
+
+\step{\entry{audit_lifts}}
+Counts directly by the congruence modulo four in \eqref{eq:B6}. Checks
+$77$ spherical layers, $247$ off-diagonal values and $19801$ retained
+columns in $115$ nontrivial systems.
+
+\step{\entry{audit_unreduced}}
+Reconstructs the order-seven columns by \eqref{eq:B7} for all $325$ ordered
+block lengths. Tests $35$ sets of integer multipliers for order
+three, bounds without a prescribed size and the fractional example
+with value $48/5$.
+
+\step{\entry{audit_compare}}
+Compares \eqref{eq:B6} and \eqref{eq:B7} on $359450$ inputs and the previous procedures
+on $295197$ inputs, distinguishing short lifts, strict undercounts
+and overcounts.
+
+\step{\entry{audit_dyadic}}
+Enumerates local weight distributions, quotient images of check
+columns and both sign parities. Constructs the mixed-moment
+counterexample of value $1/8$ and recomputes the second and fourth
+moments for the order-eight argument.
+
+\step{\entry{audit_exterior}}
+Computes through the sixth exterior shell both from coordinates and
+from the integral vectors on cycles. Checks the two signed displacement
+examples and the critical deformation of the $25$-vertex simplex.
+The uniform bound for infinitely many sites comes from \eqref{eq:C2a}.
+
+\step{\entry{audit_rings}}
+Solves the affine coefficient and equidistance equations in the
+original coordinates. Reconstructs all $81$ first exterior sites of
+the three holes and checks $358$ distance differences and $15$
+threshold tests. The table in \S\ref{s:F.7} gives squared norm ratios.
+
+\step{\entry{audit_intrusion}}
+Checks $422$ prescribed intrusions using $31716$ earlier-site
+inequalities. Tests the construction with the density bound on
+another $282$ second-shell targets.
+
+\appsection{I.7}{Data conventions and the scope of the checks}
+
+\step{Positivity on intervals}
+The primary implementation stores integer power coefficients in
+ascending order and a common denominator. The routine \code{pos}
+converts to the Bernstein basis and bisects by de Casteljau's
+algorithm when necessary. On $x\ge a$ translate and put
+$x-a=t/(1-t)$, multiply by $(1-t)^n$ and test the closed interval.
+
+\step{Exponentials}
+The routine \code{ex} divides the complex argument by $256$ to give
+$\ell^1$ norm at most two, uses degree $100$ and squares eight times.
+It rounds complex centers in units of $10^{-100}$, keeping an
+$\ell^1$ error radius in the same units. The routine \code{expo}
+maps the interval to $[0,1]$ and expands at the left endpoint
+through degree $48$. The argument increment has norm at most four.
+The tail is bounded by an upper bound on the initial modulus times
+$2\cdot4^{49}/49!$. All errors enter the constant term in the
+adverse direction. The endpoints for $\pi$ are checked by a Machin
+identity.
+
+\step{Tables}
+The rows \code{DENS} and \code{Y} follow \S\ref{s:H.6.1}.
+The rows of \code{G} give $(a_\nu,f_\nu,\varphi_\nu,w_\nu)$ with
+phases in radians, and \code{fits} gives $(\tau,b,c,d)$.
+On an affine piece of $V_g$, multiply the two endpoint values by
+the nonnegative linear interpolation functions. The signs of the
+endpoint values determine which exponential bounds to use.
+The routine for \eqref{eq:H8} retains a branch in which $V<0$ requires only
+$B>0$, although \eqref{eq:H3} ensures $V>.056$ on the domain in use.
+
+For $j\le8$ the common integer weight \code{BI} is in units of
+$10^{-8}$, with factor $1.16$ in \eqref{eq:25}.
+Use \code{E0} for $j=0,2,4$ and \code{E8} for $j=6,8$.
+The tables \code{EH0}, \code{EH1}, \code{EH2} and \code{auxiliary}
+give the estimates on $E$ for $j\ge10$. The shape bounds use right
+endpoints in the two subdivisions. The density and switching bounds
+use left endpoints or a smaller $g$.
+
+\step{Linear programs}
+The finite group routine \code{minimum} uses nonnegative unknowns.
+Substitute each returned solution into the original inequalities.
+For infeasibility verify a nonnegative integer combination of the
+rows with every left-hand coefficient nonpositive and a strictly
+positive right side. This test is independent of the simplex pivot
+order. For order seven, \code{CERT} stores the nonzero multipliers
+as index and positive integer pairs. The rows are ordered by block
+and total-weight polynomials, then the signed versions, then layer
+capacities for each multiple. Each certificate is tested on all
+admissible nonzero types. For the quartic data see \S\ref{s:C.9}. The programs
+reconstruct the vertices instead of importing a vertex table.
+
+\step{Scope}
+Several checks use different derivations or implementations but
+share numerical inputs. In particular, the symbolic comparison in
+\S\ref{s:H.6} calls the original assembly routines in memory and does not
+repeat the analytic enclosures. The finite examples in Appendix~\ref{s:F} test
+proposed shortcuts to the universal exterior estimate. They are
+not used to infer a universal assertion by enumeration.
+All these checks were developed as part of this manuscript.
+Their successful execution leaves the mathematical reductions
+and the correctness of the verification algorithms subject to
+independent review.

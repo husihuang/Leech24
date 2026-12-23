@@ -1,0 +1,100 @@
+\section{The remaining quotients and the equality case}\label{s:7}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Recall that we have scaled $L$ to $r(L)=1$ and assumed $R(L)\le\sqrt2$.
+By Proposition~\ref{prop:exclude}, $j=d+\ell\ge20$. Since $\ell\le d$,
+we have $d\ge10$ and $1024\mid n$. The interval \eqref{eq:19} leaves three
+possibilities.
+
+\step{Indices $7168=2^{10}\cdot7$ and $9216=2^{10}\cdot9$}
+Here $d=10$, so $\ell=d$ and $C$ is self-orthogonal. The integral
+squared distances within a layer and the character sums of the code
+exclude elements of orders $7$ and $3$, respectively, by
+\S\S\ref{s:B.2}--\ref{s:B.4} and \S\ref{s:B.9}. Cauchy's theorem excludes
+both group orders.
+
+\step{Index $8192=2^{13}$}
+If $d=10$, the code is again self-orthogonal. Otherwise $d\ge11$
+gives the dimension estimates needed in \S\S\ref{s:B.5}--\ref{s:B.7}.
+In either case those sections prove that $Q[x]\ge2$ on $N\setminus\{0\}$
+implies the ordinary minimum bound $q(x)\ge2$ there.
+
+By \S\ref{s:D.1} and \S\ref{s:D.2} we now have $\sqrt2 N=U\Lambda$ for an orthogonal $U$.
+Alternatively, $\sqrt2N$ has covolume $1$ and minimum distance at least
+$2$, so uniqueness of the densest lattice in dimension $24$
+\cite{ck,ckmrv} gives the same identification. Thus $L=PU\Lambda$.
+By Table~\ref{tab:M2},
+\[
+\operatorname{tr}((PU)^\top(PU))=24+T<24.735<25.2.
+\]
+Apply Theorem~\ref{th:rigid} of Appendix~\ref{s:C} to $PU$. The covering assumption
+forces $PU$ to be orthogonal. With $\rho>.85$ one can also use the
+shorter argument in \S\S\ref{s:C.1}--\ref{s:C.5} and \S\ref{s:C.8},
+which uses a single type of deep hole.
+
+We have shown that every normalized competitor is isometric to
+$\Lambda$. Conversely $R(\Lambda)=\sqrt2$ by \cite{cps,borcherds}
+or Appendix~\ref{s:E}. Undoing the normalization proves the claim.
+\end{proof}
+
+\clearpage
+\section{Stability and reconstruction from short vectors}\label{s:8}
+
+For the stability theorem we again scale to $r(L)=1$ and recall
+\[
+\Delta(L)=\min_{P\Lambda=L}\|P^\top P-I\|_F.
+\]
+We allow an excess of $10^{-6}$ in the squared covering radius.
+Our assertion is
+\[
+\boxed{\quad\gamma(L)^2\ge2+\min\{10^{-6},\Delta(L)/12\}.\quad}
+\tag{34}\label{eq:34}
+\]
+The inequality is strict unless $L$ is isometric to $\Lambda$.
+
+\begin{proof}[Proof of Theorem~\ref{th:stable}]
+If $\gamma(L)^2>2+10^{-6}$ there is nothing to show.
+For the remaining lattices Appendix~\ref{s:G} extends the construction of \S\S\ref{s:1}--\ref{s:7}.
+Delaunay edges may now have squared lengths slightly above $8$.
+In each nonzero parity class we select one shortest pair, giving
+priority to an edge of the triangulation whenever one occurs.
+The same choice is used in the angle sums, the lattice counts and
+the radial inequalities. The result is $L=P\Lambda$ with
+$T=\tr(P^\top P-I)<.735$.
+
+If $T=0$, the moment argument in \S\ref{s:C.2} forces $P$ to be orthogonal.
+For $0<T\le1.2$, \S\ref{s:F.1} through \S\ref{s:F.3} reserve a common positive margin
+in the displacement inequalities and give
+$R(P\Lambda)^2>2+T/2400$. Consequently $T<.0024$. More precisely,
+\eqref{eq:F1} yields $\|P^\top P-I\|_F<3600\cdot10^{-6}<1/175$.
+In this smaller range \S\ref{s:F.5} uses a deep hole with exactly $25$
+nearest points. Solving for the center of its deformed circumsphere
+and averaging over automorphisms gives
+\[
+ R(P\Lambda)^2>2+\tfrac1{12}\|P^\top P-I\|_F.
+\]
+The detailed transition between the estimates is in \S\ref{s:G.6}.
+This proves \eqref{eq:34} and, in the stated neighborhood, gives
+\[
+\|P^\top P-I\|_F\le12\left(\gamma(L)^2-2\right).
+\]
+In particular the relative error in every squared length is at most
+$12(\gamma(L)^2-2)$, by
+$|q(Px)-q(x)|\le\|P^\top P-I\|_F q(x)$.
+
+For the reconstruction, put
+\[
+\mathcal S=\{x\in L:0<q(x)<5\},\qquad
+ M_L=\frac1{32760}\sum_{x\in\mathcal S}xx^\top.
+\]
+As shown in \S\ref{s:G.7}, $\mathcal S$ consists of precisely $196560$
+vectors. Their squared lengths are at most $4.000048$, and all other
+nonzero vectors have squared length at least $5.999928$.
+The second moment of the minimal shell gives $M_L=PP^\top$,
+so $M_L^{-1/2}L$ is isometric to $\Lambda$.
+\end{proof}
+
+The remaining sections supply the geometric, arithmetic and analytic
+arguments invoked above. The sharp estimates for specified centers and
+counterexamples in \S\S\ref{s:F.6}--\ref{s:F.8} describe the limits of
+finite-shell tests. Neither theorem requires sharpness of those estimates.
