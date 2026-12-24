@@ -1,8 +1,12 @@
 # Lattice packing and covering in dimension 24
 
-**English research manuscript, 22 December 2026**
+**Revised English research manuscript, 23 December 2026**
 
-The manuscript proposes a proof of optimality, uniqueness and a quantitative stability bound for the Leech lattice. The mathematical reductions and computational checks await independent review. The numerical tests alone do not constitute a formal proof. No author names or affiliations have been assigned.
+The manuscript proposes a proof of optimality, uniqueness and a quantitative stability bound for the Leech lattice. A companion Lean 4 project includes precise statements in Euclidean coordinates and their proofs. The paper and its formal interpretation await independent review. No author names or affiliations have been assigned.
+
+## Changes since 22 December
+
+The paragraph following (14) now distinguishes the argument from its positive part for a negative auxiliary lower bound. Table 15 (source label `tab:C3`) counts vectors in sections with a prescribed signed inner product. The caption now states this convention. Both clarifications leave the bounds and numerical entries unchanged. The opening page records the companion Lean development. The verification code and the certificate data are unchanged.
 
 ## Read or compile
 
