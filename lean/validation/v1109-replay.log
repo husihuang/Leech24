@@ -1,0 +1,62 @@
+Wed Dec 23 10:53:35 UTC 2026
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Replaying Leech24 with 4764 external modules.
+20 modules, 485 declarations, 342 theorems, last Leech24.RadicalLattice.
+40 modules, 821 declarations, 598 theorems, last Leech24.FacetEntry.
+60 modules, 1141 declarations, 854 theorems, last Leech24.HalfMetric.
+80 modules, 1434 declarations, 1101 theorems, last Leech24.LeechEven.
+100 modules, 1725 declarations, 1344 theorems, last Leech24.SpinMoments.
+120 modules, 2005 declarations, 1579 theorems, last Leech24.BinaryDiameter.
+140 modules, 2320 declarations, 1845 theorems, last Leech24.ExteriorSigns.
+160 modules, 2621 declarations, 2058 theorems, last Leech24.CharacterTests.
+180 modules, 2982 declarations, 2289 theorems, last Leech24.DualBalance.
+200 modules, 3346 declarations, 2571 theorems, last Leech24.ThreePrices.
+220 modules, 6148 declarations, 5373 theorems, last Leech24.Price7_19.
+240 modules, 6435 declarations, 5607 theorems, last Leech24.LeechIdentification.
+260 modules, 6670 declarations, 5779 theorems, last Leech24.ThetaInclusion.
+280 modules, 6887 declarations, 5943 theorems, last Leech24.RadixEquality.
+300 modules, 7196 declarations, 6112 theorems, last Leech24.PairDensity6.
+320 modules, 7296 declarations, 6152 theorems, last Leech24.PairTheta2.
+340 modules, 7467 declarations, 6269 theorems, last Leech24.FlexibleFacet.
+360 modules, 7720 declarations, 6443 theorems, last Leech24.CycleDual.
+380 modules, 8113 declarations, 6679 theorems, last Leech24.ShellOuter.
+400 modules, 8353 declarations, 6887 theorems, last Leech24.NearbyEight.
+420 modules, 8631 declarations, 7113 theorems, last Leech24.ThetaFourteen.
+440 modules, 8820 declarations, 7259 theorems, last Leech24.AxisProjection.
+460 modules, 9031 declarations, 7423 theorems, last Leech24.StretchCap.
+480 modules, 9311 declarations, 7610 theorems, last Leech24.CycleCert7_6p1.
+500 modules, 9575 declarations, 7816 theorems, last Leech24.InvariantTensor.
+520 modules, 9724 declarations, 7947 theorems, last Leech24.TensorTheorem.
+540 modules, 10004 declarations, 8183 theorems, last Leech24.WeightedArrays.
+560 modules, 10528 declarations, 8526 theorems, last Leech24.VertexIdentity.
+580 modules, 10931 declarations, 8847 theorems, last Leech24.EdgeQuadratic.
+600 modules, 11178 declarations, 9041 theorems, last Leech24.OrthantSimplex.
+620 modules, 11404 declarations, 9216 theorems, last Leech24.MomentNodes.
+640 modules, 11633 declarations, 9384 theorems, last Leech24.SharedFace.
+660 modules, 11978 declarations, 9644 theorems, last Leech24.AngleCells.
+680 modules, 12280 declarations, 9855 theorems, last Leech24.Equation8.
+700 modules, 12640 declarations, 10045 theorems, last Leech24.JetNorm.
+720 modules, 12881 declarations, 10180 theorems, last Leech24.DensityScalar.
+740 modules, 13138 declarations, 10346 theorems, last Leech24.PackedSeries.
+760 modules, 13338 declarations, 10483 theorems, last Leech24.NoCompleteGrid.
+780 modules, 13509 declarations, 10594 theorems, last Leech24.ThetaPoint.
+800 modules, 13737 declarations, 10746 theorems, last Leech24.SlopeTable.
+820 modules, 15074 declarations, 11994 theorems, last Leech24.RowTheta12.
+840 modules, 15597 declarations, 12429 theorems, last Leech24.RowLower0.
+860 modules, 17208 declarations, 13858 theorems, last Leech24.RowLower4.
+880 modules, 18734 declarations, 15156 theorems, last Leech24.RowLower8.
+900 modules, 20152 declarations, 16400 theorems, last Leech24.Comparison12.
+920 modules, 20958 declarations, 17119 theorems, last Leech24.AffineWeights.
+940 modules, 21154 declarations, 17280 theorems, last Leech24.TailNorm.
+960 modules, 21355 declarations, 17444 theorems, last Leech24.NullInsertion.
+980 modules, 21890 declarations, 17696 theorems, last Leech24.StripCert4.
+1000 modules, 22130 declarations, 17863 theorems, last Leech24.RatioForms.
+1020 modules, 22259 declarations, 17977 theorems, last Leech24.NearOrbitScale.
+1040 modules, 22532 declarations, 18157 theorems, last Leech24.FlexibleFrame.
+1060 modules, 22781 declarations, 18370 theorems, last Leech24.MarkedRows12.
+1080 modules, 23019 declarations, 18582 theorems, last Leech24.SixImpossible.
+1100 modules, 23172 declarations, 18718 theorems, last Leech24.MarkedFirstColumn.
+Kernel replay passed. Modules 1110, declarations 23252, theorem declarations 18783.
+Generated recursion helpers excluded from the replay environment 53.
+Distinct new theorem names 18706. Repeated proofs rechecked under fresh names 77.
+Elapsed 11391342 ms for kernel replay.

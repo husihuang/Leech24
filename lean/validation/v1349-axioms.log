@@ -1,0 +1,1555 @@
+Wed Dec 23 15:09:25 UTC 2026
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Lake version 5.0.0-src+797c613 (Lean version 4.24.0)
+Leech24 audit passed. Modules 1350, declarations 27379, theorem declarations 22201.
+All transitive axioms [propext, Classical.choice, Quot.sound]
+def Leech24.Specification.generator : Fin 12 → Fin 24 → ZMod 2 :=
+fun i j => if ↑j = 23 ∨ ↑j ∈ {↑i, ↑i + 1, ↑i + 5, ↑i + 6, ↑i + 7, ↑i + 9, ↑i + 11} then 1 else 0
+def Leech24.Specification.code : Set Leech24.Specification.Binary :=
+↑(Submodule.span (ZMod 2) (Set.range Leech24.Specification.generator))
+def Leech24.Specification.leech : Set Leech24.Specification.E :=
+{x |
+  ∃ c b z,
+    c ∈ Leech24.Specification.code ∧
+      (b = 0 ∨ b = 1) ∧ 2 ∣ ∑ i, z i - b ∧ ∀ (i : Fin 24), x i = (4 * ↑(z i) + 2 * ↑(c i).val + ↑b) / √8}
+def Leech24.Specification.Full : Submodule ℤ Leech24.Specification.E → Prop :=
+fun L => DiscreteTopology ↥L ∧ Submodule.span ℝ ↑L = ⊤
+def Leech24.Specification.Radii : Submodule ℤ Leech24.Specification.E → ℝ → ℝ → Prop :=
+fun L r R =>
+  0 < r ∧
+    IsLeast {a | ∃ v ∈ L, v ≠ 0 ∧ ‖v‖ = a} (2 * r) ∧
+      IsLeast {a | ∀ (p : Leech24.Specification.E), ∃ v ∈ L, dist p v ≤ a} R ∧ ∃ p, ∀ v ∈ L, R ≤ dist p v
+def Leech24.Specification.error : (Leech24.Specification.E ≃L[ℝ] Leech24.Specification.E) → ℝ :=
+fun P =>
+  have e := EuclideanSpace.basisFun (Fin 24) ℝ;
+  √(∑ i, ∑ j, (inner ℝ (P (e i)) (P (e j)) - if i = j then 1 else 0) ^ 2)
+def Leech24.Specification.A : Prop :=
+(∃ L, Leech24.Specification.Full L ∧ ↑L = Leech24.Specification.leech ∧ Leech24.Specification.Radii L 1 √2) ∧
+  ∀ (L : Submodule ℤ Leech24.Specification.E),
+    Leech24.Specification.Full L →
+      ∃ r R,
+        Leech24.Specification.Radii L r R ∧
+          √2 ≤ R / r ∧ (R / r = √2 ↔ ∃ a, 0 < a ∧ ∃ U, (fun x => a • U x) '' Leech24.Specification.leech = ↑L)
+def Leech24.Specification.B : Prop :=
+∃ C,
+  ∀ (L : Submodule ℤ Leech24.Specification.E),
+    Leech24.Specification.Full L →
+      IsLeast {a | ∃ v ∈ L, v ≠ 0 ∧ ‖v‖ = a} 2 →
+        ∃ R Δ,
+          Leech24.Specification.Radii L 1 R ∧
+            IsLeast {t | ∃ P, ⇑P '' Leech24.Specification.leech = ↑L ∧ Leech24.Specification.error P = t} Δ ∧
+              2 + min (1 / 1000000) (Δ / 12) ≤ R ^ 2 ∧
+                (R ^ 2 = 2 + min (1 / 1000000) (Δ / 12) ↔ ∃ U, ⇑U '' Leech24.Specification.leech = ↑L) ∧
+                  (R ^ 2 ≤ 2 + 1 / 1000000 →
+                    ∃ S,
+                      (∀ (x : Leech24.Specification.E), x ∈ S ↔ x ∈ L ∧ x ≠ 0 ∧ ‖x‖ ^ 2 < 5) ∧
+                        (∀ (x y : Leech24.Specification.E), inner ℝ ((C S) x) y = inner ℝ x ((C S) y)) ∧
+                          (∀ (x : Leech24.Specification.E), x ≠ 0 → 0 < inner ℝ ((C S) x) x) ∧
+                            ∃ U, ⇑(C S) '' ↑L = ⇑U '' Leech24.Specification.leech)
+Leech24.Specification.theorem_A : Leech24.Specification.A
+'Leech24.Specification.theorem_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+Leech24.Packing.theorem_A (L : Submodule ℤ (EuclideanSpace ℝ (Fin 24))) [DiscreteTopology ↥L] [IsZLattice ℝ L] :
+  √2 ≤ Leech24.Packing.coveringRadius L / Leech24.Packing.packingRadius L ∧
+    (Leech24.Packing.coveringRadius L / Leech24.Packing.packingRadius L = √2 ↔
+      ∃ a, 0 < a ∧ ∃ U, ∀ (x : Leech24.Frame.Space), x ∈ Leech24.Frame.Standard.Λ ↔ a • U x ∈ L)
+'Leech24.Packing.theorem_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+Leech24.Packing.normalized (L : Submodule ℤ Leech24.Frame.Space) [DiscreteTopology ↥L] [IsZLattice ℝ L] :
+  Leech24.MinSq (↑L) 4 ∧ Leech24.CoversSq (↑L) 2 ↔
+    ∃ U, ∀ (x : Leech24.Frame.Space), x ∈ Leech24.Frame.Standard.Λ ↔ U x ∈ L
+Leech24.Packing.standard_radii :
+  Leech24.Packing.packingRadius Leech24.Frame.Standard.Λ = 1 ∧
+    Leech24.Packing.coveringRadius Leech24.Frame.Standard.Λ = √2
+Leech24.Specification.theorem_B : Leech24.Specification.B
+'Leech24.Specification.theorem_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+Leech24.Stability.theorem_B (L : Submodule ℤ (EuclideanSpace ℝ (Fin 24))) [DiscreteTopology ↥L] [IsZLattice ℝ L]
+  (hr : Leech24.Packing.packingRadius L = 1) :
+  2 + min (1 / 1000000) (Leech24.Stability.delta L / 12) ≤
+      (Leech24.Packing.coveringRadius L / Leech24.Packing.packingRadius L) ^ 2 ∧
+    ((Leech24.Packing.coveringRadius L / Leech24.Packing.packingRadius L) ^ 2 =
+          2 + min (1 / 1000000) (Leech24.Stability.delta L / 12) ↔
+        ∃ U, ∀ (x : Leech24.Frame.Space), x ∈ Leech24.Frame.Standard.Λ ↔ U x ∈ L) ∧
+      ((Leech24.Packing.coveringRadius L / Leech24.Packing.packingRadius L) ^ 2 ≤ 2 + 1 / 1000000 →
+        Leech24.Stability.Positive (Leech24.Stability.correction (Leech24.Stability.shortSet L)) ∧
+          ∃ U, ⇑(Leech24.Stability.correction (Leech24.Stability.shortSet L)) '' ↑L = ⇑U '' ↑Leech24.Frame.Standard.Λ)
+'Leech24.Stability.theorem_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+Leech24.Stability.delta_spec (L : Submodule ℤ Leech24.Frame.Space) [DiscreteTopology ↥L] [IsZLattice ℝ L] :
+  IsLeast {s | ∃ P, Leech24.Frame.Carries P L ∧ Leech24.Stability.distortion P = s} (Leech24.Stability.delta L)
+Leech24.Stability.near_gap {L : Submodule ℤ Leech24.Frame.Space} [DiscreteTopology ↥L] [IsZLattice ℝ L]
+  (hm : Leech24.MinSq (↑L) 4) (hc : Leech24.Stability.nearRange L) :
+  (Leech24.Stability.shortSet L).card = 196560 ∧
+    (∀ x ∈ Leech24.Stability.shortSet L,
+        4 ≤ Leech24.q x ∧ Leech24.q x ≤ 4 + 4 * (12 * (Leech24.Packing.coveringRadius L ^ 2 - 2))) ∧
+      ∀ x ∈ L,
+        x ≠ 0 →
+          x ∉ Leech24.Stability.shortSet L → 6 - 6 * (12 * (Leech24.Packing.coveringRadius L ^ 2 - 2)) ≤ Leech24.q x
+Leech24.Stability.near_recovery {L : Submodule ℤ Leech24.Frame.Space} [DiscreteTopology ↥L] [IsZLattice ℝ L]
+  (hm : Leech24.MinSq (↑L) 4) (hc : Leech24.Stability.nearRange L) :
+  Leech24.Stability.Recovers (Leech24.Stability.shortSet L) L ∧
+    Leech24.Stability.delta L = Leech24.Stability.recoveredDistance (Leech24.Stability.shortSet L) ∧
+      Leech24.Stability.recoveredDistance (Leech24.Stability.shortSet L) ≤
+        12 * (Leech24.Packing.coveringRadius L ^ 2 - 2)
+'Leech24.Stability.near_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+Leech24.parity_dichotomy.{u_1} {V : Type u_1} [NormedAddCommGroup V] {L : Submodule ℤ V} {v : V} [InnerProductSpace ℝ V]
+  [FiniteDimensional ℝ V] [DiscreteTopology ↥L] (hm : Leech24.MinSq (↑L) 4) (hc : Leech24.CoversSq (↑L) 2) (hv : v ∈ L)
+  (hn : ¬Leech24.SameClass L v 0) :
+  (∃ w ∈ Leech24.paritySet L v,
+      w ≠ 0 ∧
+        Leech24.q w < 8 ∧
+          Leech24.shell8 L v = Leech24.pair w ∧
+            ∀ u ∈ Leech24.paritySet L v, u ∉ Leech24.pair w → 16 - Leech24.q w ≤ Leech24.q u) ∨
+    (∀ w ∈ Leech24.paritySet L v, 8 ≤ Leech24.q w) ∧
+      (∀ w ∈ Leech24.shell8 L v, Leech24.q w = 8) ∧
+        Nat.card ↑(Leech24.lines (Leech24.shell8 L v)) = Module.finrank ℝ V ∧
+          Nat.card ↑(Leech24.shell8 L v) = Module.finrank ℝ V * 2 ∧
+            ∀ x ∈ Leech24.shell8 L v, ∀ y ∈ Leech24.shell8 L v, x ≠ y → x ≠ -y → inner ℝ x y = 0
+Leech24.dual_minimum.{u_1} {V : Type u_1} [NormedAddCommGroup V] [InnerProductSpace ℝ V] {L : Submodule ℤ V} {y : V}
+  [FiniteDimensional ℝ V] [DiscreteTopology ↥L] (hd : Module.finrank ℝ V = 24) (hm : Leech24.MinSq (↑L) 4)
+  (hc : Leech24.CoversSq (↑L) 2) (hy : Leech24.Dual L y) (hne : y ≠ 0) : 2.56 < Leech24.q y
+Leech24.Switch.Quad.switching_depth.{u_1} {V : Type u_1} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  {L : Submodule ℤ V} {g : ℝ} {x : Leech24.Switch.Quad V} (hm : Leech24.MinSq (↑L) 4) (hc : Leech24.CoversSq (↑L) 2)
+  (hg : 0 < g) (hgap : Leech24.Switch.Gap L g) (h : Leech24.Switch.Quad.Good L x)
+  (hp : Leech24.Switch.Quad.positive g x) (ht : x.total < 8 * g) :
+  ∃ y,
+    y.labels = x.labels ∧
+      y.total = x.total ∧
+        Leech24.Switch.Quad.Good L y ∧
+          Leech24.Switch.Quad.positive g y ∧
+            y.obtuse ∧
+              2 * g ≤ -Leech24.Switch.δ y.E.a ∧
+                -Leech24.Switch.δ y.E.a ≤ x.total / 2 ∧ Leech24.Switch.Quad.positive g y.O
+Leech24.Extraction.frame_lemma {s : ℝ} {L : Submodule ℤ Leech24.Frame.Space} {w : Leech24.Frame.Space}
+  [DiscreteTopology ↥L] (hm : Leech24.MinSq (↑L) 4) (hc : Leech24.CoversSq (↑L) 2) (hw : w ∈ L)
+  (he : Leech24.q w = 8 * (1 - s)) (hs : 0 ≤ s) (hu : s ≤ 1 / 100) : Nonempty (Leech24.Extraction.Decomposition L s)
+Leech24.Extraction.Decomposition.represents {s : ℝ} {L : Submodule ℤ Leech24.Frame.Space}
+  (e : Leech24.Extraction.Decomposition L s) : Leech24.Frame.Represents e.N e.P L
+Leech24.Extraction.Decomposition.exact_grid {s : ℝ} {L : Submodule ℤ Leech24.Frame.Space}
+  (e : Leech24.Extraction.Decomposition L s) : Leech24.Frame.ExactGrid e.N
+Leech24.Extraction.Decomposition.window {s : ℝ} {L : Submodule ℤ Leech24.Frame.Space}
+  (e : Leech24.Extraction.Decomposition L s) : Leech24.Frame.MetricWindow ↑e.P.toLinearEquiv
+Leech24.Extraction.Prepared.orthogonal {s : ℝ} {t : Leech24.Frame.Ax → ℝ} {f : Leech24.Frame.Ax → Leech24.Frame.Space}
+  (a : Leech24.Extraction.Prepared f t s) (h : s = 0) (x : Leech24.Frame.Space) : Leech24.q (a.map x) = Leech24.q x
+Leech24.Extraction.Prepared.trace_min {s : ℝ} {t : Leech24.Frame.Ax → ℝ} {f : Leech24.Frame.Ax → Leech24.Frame.Space}
+  (a : Leech24.Extraction.Prepared f t s) : 22 * s ≤ Leech24.Extraction.tr t
+Leech24.Extraction.Prepared.trace_max {s : ℝ} {t : Leech24.Frame.Ax → ℝ} {f : Leech24.Frame.Ax → Leech24.Frame.Space}
+  (a : Leech24.Extraction.Prepared f t s) : Leech24.Extraction.tr t ≤ 2 * √(s * (23 - 22 * s)) - 22 * s
+Leech24.Extraction.Prepared.frob {s : ℝ} {t : Leech24.Frame.Ax → ℝ} {f : Leech24.Frame.Ax → Leech24.Frame.Space}
+  (a : Leech24.Extraction.Prepared f t s) :
+  Leech24.Frame.frobSq (Leech24.Extraction.synth f) ≤ Leech24.Extraction.costBound t
+Leech24.Extraction.Prepared.cap_80 {s : ℝ} {t : Leech24.Frame.Ax → ℝ} {f : Leech24.Frame.Ax → Leech24.Frame.Space}
+  (a : Leech24.Extraction.Prepared f t s) (hs : 8 * s ≤ 80 / 1000) :
+  Leech24.Extraction.tr t < 735 / 1000 ∧ Leech24.Frame.frobSq (Leech24.Extraction.synth f) ≤ 562 / 1000
+Leech24.Representatives.equation22.{u_1, u_2, u_3} {V : Type u_1} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  {ι : Type} [Fintype ι] {C : Leech24.Coordinates V ι} {A B : Leech24.Gaussian.Change ι} {r : ι → ℝ}
+  {D N : Submodule ℤ V} {G : Type u_2} {X : Type u_3} [AddCommGroup G] [AddCommGroup X] {T : Leech24.TwoLifts D G}
+  {R : Leech24.Representatives T X} [Fintype G] [Fintype X] (p : R.Transversal N) (eD : C.Enumerates A ↑D)
+  (eΓ : C.Enumerates B T.gamma) (he : Leech24.EvenSq ↑D) (hc : Fintype.card ι = 24)
+  (hD : Leech24.Gaussian.volumeFactor A = 2) {d ℓ : ℕ} (hd : Fintype.card G = 2 ^ d) (hℓ : T.radical.card = 2 ^ ℓ)
+  (hΓ : Leech24.Gaussian.volumeFactor B = 2 / 2 ^ ℓ) (hp : (d + ℓ) % 2 = 0) {a : ℝ} (ha : 0 < a) (f : ℝ)
+  (hr : ∀ (i : ι), 0 < r i) :
+  ‖Leech24.oscillatoryTheta C r a f N‖ ≤
+    ↑(Fintype.card X) * (1 / 2 ^ ((d + ℓ) / 2)) *
+        (‖Leech24.Gaussian.rootDet (Leech24.Gaussian.spectrum a f r)‖ / (a ^ 12 * √(∏ i, r i))) *
+      Leech24.Representatives.thetaK N T C (Leech24.Gaussian.spectrum a f r)
+Leech24.lattice_torsion_bound.{u_1} {V : Type u_1} [NormedAddCommGroup V] [InnerProductSpace ℝ V] {D N : Submodule ℤ V}
+  [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] [DiscreteTopology ↥D] [IsZLattice ℝ D]
+  [DiscreteTopology ↥N] [IsZLattice ℝ N] (hsub : D ≤ N) (he : Leech24.EvenSq ↑D)
+  (hD : ZLattice.covolume D MeasureTheory.volume = 2) :
+  let X := Leech24.Projection.Quot D N;
+  have p := Leech24.Projection.canonical hsub;
+  ∃ d ℓ,
+    Fintype.card ↥(Leech24.twoPart X) = 2 ^ d ∧
+      p.lifts.radical.card = 2 ^ ℓ ∧
+        2 ^ d ∣ Fintype.card X ∧
+          ℓ ≤ d ∧
+            (d + ℓ) % 2 = 0 ∧
+              ∀ (b : OrthonormalBasis (Fin 24) ℝ V) (a f : ℝ) (r : Fin 24 → ℝ),
+                0 < a →
+                  (∀ (i : Fin 24), 0 < r i) →
+                    ‖Leech24.oscillatoryTheta (Leech24.Coordinates.ofONB b) r a f N‖ ≤
+                      ↑(Fintype.card X) * (1 / 2 ^ ((d + ℓ) / 2)) *
+                          (‖Leech24.Gaussian.rootDet (Leech24.Gaussian.spectrum a f r)‖ / (a ^ 12 * √(∏ i, r i))) *
+                        Leech24.Representatives.thetaK N p.lifts (Leech24.Coordinates.ofONB b)
+                          (Leech24.Gaussian.spectrum a f r)
+Leech24.Intermediate.choose {L : Submodule ℤ Leech24.Frame.Space} [DiscreteTopology ↥L] [IsZLattice ℝ L] {s : ℝ}
+  {e : Leech24.Extraction.Decomposition L s} {d ℓ : ℕ} (he : e.Small d ℓ) : ∃ B, Leech24.Intermediate.Choice e d ℓ B
+Leech24.Intermediate.Choice.equation27 {L : Submodule ℤ Leech24.Frame.Space} [DiscreteTopology ↥L] [IsZLattice ℝ L]
+  {s : ℝ} {e : Leech24.Extraction.Decomposition L s} {B : Leech24.Frame.BCode} {d ℓ : ℕ}
+  (c : Leech24.Intermediate.Choice e d ℓ B) (hm : Leech24.MinSq (↑L) 4) :
+  ↑(Nat.card { x // (Leech24.Intermediate.model L B hm).S x }) ≤
+      Leech24.Short.Model.alpha (d + ℓ) * 2 ^ (24 - (d + ℓ)) ∧
+    ↑(Nat.card { v // 0 < Leech24.q ↑v ∧ Leech24.q ↑v < 16 / 3 }) ≤ Leech24.Short.Model.cap (d + ℓ) ∧
+      HasSum (fun v => Leech24.Intermediate.shortWeight (Leech24.q ↑v))
+        ↑(Nat.card { v // 0 < Leech24.q ↑v ∧ Leech24.q ↑v < 16 / 3 })
+Leech24.Extraction.index_parameter {L : Submodule ℤ Leech24.Frame.Space} [DiscreteTopology ↥L] [IsZLattice ℝ L] {s : ℝ}
+  {d ℓ : ℕ} (hm : Leech24.MinSq (↑L) 4) (hc : Leech24.CoversSq (↑L) 2) (e : Leech24.Extraction.Decomposition L s)
+  (hg : Leech24.Switch.Gap L (8 * s)) (hd : Fintype.card ↥(Leech24.twoPart e.group) = 2 ^ d)
+  (hr : e.π₀.lifts.radical.card = 2 ^ ℓ) : 20 ≤ d + ℓ
+Leech24.Extraction.parameter_exists {L : Submodule ℤ Leech24.Frame.Space} [DiscreteTopology ↥L] [IsZLattice ℝ L] {s : ℝ}
+  (hm : Leech24.MinSq (↑L) 4) (hc : Leech24.CoversSq (↑L) 2) (e : Leech24.Extraction.Decomposition L s)
+  (hg : Leech24.Switch.Gap L (8 * s)) :
+  ∃ d ℓ,
+    Fintype.card ↥(Leech24.twoPart e.group) = 2 ^ d ∧ e.π₀.lifts.radical.card = 2 ^ ℓ ∧ (d + ℓ) % 2 = 0 ∧ 20 ≤ d + ℓ
+Leech24.Angle.Diagram.local_A7.{u_1, u_2} (P : Leech24.Angle.Diagram) {Ω : Type u_1} {Ψ : Type u_2} [MeasurableSpace Ω]
+  [MeasurableSpace Ψ] {ν : MeasureTheory.Measure Ω} {η : MeasureTheory.Measure Ψ} [MeasureTheory.IsProbabilityMeasure ν]
+  [MeasureTheory.IsProbabilityMeasure η] {e : Leech24.Angle.EdgeMom} {μ : ℝ} {A : Leech24.Angle.Nodes}
+  {B : Leech24.Angle.Edges} (hμ : Leech24.Angle.Vertex.Good μ) (ha : P.VertexIntegral ν μ A)
+  (hb : P.EdgeIntegral η e B) : 1 ≤ Leech24.Angle.ea B + Leech24.Angle.τ * Real.log (Leech24.Angle.av A)
+Leech24.Angle.Diagram.local_H4.{u_1, u_2} (P : Leech24.Angle.Diagram) {Ω : Type u_1} {Ψ : Type u_2} [MeasurableSpace Ω]
+  [MeasurableSpace Ψ] {ν : MeasureTheory.Measure Ω} {η : MeasureTheory.Measure Ψ} [MeasureTheory.IsProbabilityMeasure ν]
+  [MeasureTheory.IsProbabilityMeasure η] {e : Leech24.Angle.EdgeMom} {μ : ℝ} {A : Leech24.Angle.Nodes}
+  {B : Leech24.Angle.Edges} (hμ : Leech24.Angle.Vertex.Good μ) (ha : P.VertexIntegral ν μ A)
+  (hb : P.EdgeIntegral η e B) :
+  1 + 982e-5 * P.D + 1e-2 * P.Z < Leech24.Angle.τ * Real.log (Leech24.Angle.av A) + Leech24.Angle.ea B
+Leech24.Tiling.equation2 {L : Submodule ℤ Leech24.Frame.Space} [DiscreteTopology ↥L] [IsZLattice ℝ L]
+  (hm : Leech24.MinSq (↑L) 4) (hc : Leech24.CoversSq (↑L) 2) :
+  ZLattice.covolume L MeasureTheory.volume *
+      (1 - Leech24.Angle.τ * Real.log (1.282678 / ZLattice.covolume L MeasureTheory.volume)) <
+    Leech24.Radial.edgeMass L
+Leech24.Frame.equation_B1.{u_1, u_2} {V : Type u_1} {G : Type u_2} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  [AddCommGroup G] [Finite G] [Fintype ↥(Leech24.twoPart G)] {N : Submodule ℤ Leech24.Frame.Space}
+  {F : Leech24.Frame.Space →ₗ[ℝ] V} (hN : Leech24.Frame.ExactGrid N) (proj : Leech24.Projection Leech24.Frame.grid N G)
+  (hl : 6144 < Nat.card G) (hu : Nat.card G < 10240) {d ℓ : ℕ} (hd : Fintype.card ↥(Leech24.twoPart G) = 2 ^ d)
+  (hℓ : proj.lifts.radical.card = 2 ^ ℓ) (hj : 20 ≤ d + ℓ) (hF : Leech24.Frame.LargeImage N F)
+  (hw : Leech24.Frame.MetricWindow F) (ha : ∀ (i : Leech24.Frame.Ax), ¬Leech24.Dual N (2 • Leech24.Frame.basisVec i)) :
+  Nat.card G = 8192 ∧
+    Leech24.MinSq (↑N) 2 ∧
+      Leech24.Frame.GoodCode N ∧
+        ∃ a,
+          ∀ (x : Leech24.Frame.Space),
+            x ∈ N ↔ √2 • (Leech24.Frame.signIso a) x ∈ Leech24.Frame.Leech (Leech24.Frame.code N)
+Leech24.Mixed.mixed_moment {ℓ i : Leech24.Frame.Ax} {W : Leech24.Frame.Word}
+  (hw : W ∈ Leech24.Frame.Standard.polynomialCode) (ht : Leech24.Frame.wt W = 16) (hl : ℓ ∈ Leech24.Frame.supp W)
+  (hi : i ∉ Leech24.Frame.supp W) :
+  Leech24.Mixed.Conclusion Leech24.Frame.Standard.polynomialCode (Leech24.Frame.supp W)ᶜ ℓ i
+'Leech24.Mixed.mixed_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+Leech24.Mixed.witness :
+  Leech24.Mixed.Conclusion Leech24.Frame.Standard.polynomialCode Leech24.Frame.Standard.baseOctad 2 0
+Leech24.Ternary.example3 :
+  Leech24.Ternary.lifts 3 Leech24.Ternary.b3 0 46 = Set.range Leech24.Ternary.layer46 ∧
+    Leech24.Ternary.lifts 3 Leech24.Ternary.b3 0 58 = Set.range Leech24.Ternary.layer58
+Leech24.Ternary.b3_0_46 : (Leech24.Ternary.lifts 3 Leech24.Ternary.b3 0 46).ncard = 22
+Leech24.Ternary.b3_0_58 : (Leech24.Ternary.lifts 3 Leech24.Ternary.b3 0 58).ncard = 4
+Leech24.Ternary.example7 :
+  Leech24.Ternary.lifts 7 Leech24.Ternary.b7 1 276 = Set.range Leech24.Ternary.layer276 ∧
+    Leech24.Ternary.lifts 7 Leech24.Ternary.b7 1 332 = Set.range Leech24.Ternary.layer332
+Leech24.Ternary.b7_1_276 : (Leech24.Ternary.lifts 7 Leech24.Ternary.b7 1 276).ncard = 3
+Leech24.Ternary.b7_1_332 : (Leech24.Ternary.lifts 7 Leech24.Ternary.b7 1 332).ncard = 8
+Leech24.SpectrumGrid.rigidity (T : Leech24.Frame.Space ≃L[ℝ] Leech24.Frame.Space) (hm : Leech24.Rigidity.PackingMap T)
+  (ht : ∑ i, Leech24.q (T (Leech24.Frame.basisVec i)) ≤ 126 / 5) :
+  Leech24.Rigidity.Orthogonal T ∨ √2 < Leech24.Packing.coveringRadius (Leech24.Stability.deform T)
+'Leech24.SpectrumGrid.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Leech24.Rigidity.directions {v : Leech24.Frame.Space} (hv : Leech24.q v = 1) :
+  ∃ u ∈ Leech24.Frame.Standard.Λ, Leech24.q u = 8 ∧ 2 ≤ inner ℝ v u
+Leech24.Rigidity.directions_eq {v : Leech24.Frame.Space} (hv : Leech24.q v = 1) :
+  (∀ u ∈ Leech24.Frame.Standard.Λ, Leech24.q u = 8 → inner ℝ v u ≤ 2) ↔ 2 • v ∈ Leech24.Rigidity.shell4
+Leech24.Rigidity.covering_angle : IsLeast {α | Leech24.Rigidity.CoversDirections α} (Real.pi / 4)
+Leech24.Design.spherical_11_design (p : MvPolynomial (Fin 24) ℝ) (hp : p.totalDegree ≤ 11) :
+  (∑ z ∈ Leech24.Rigidity.shell4, (MvPolynomial.eval fun i => z i / 2) p) / ↑Leech24.Rigidity.shell4.card =
+    (∫ (x : ↑Leech24.Design.UnitSphere), (MvPolynomial.eval fun i => ↑x i) p ∂Leech24.Design.surface) /
+      Leech24.Design.surface.real Set.univ
+'Leech24.Design.spherical_11_design' depends on axioms: [propext, Classical.choice, Quot.sound]
+Leech24.Frame.Shell.spherical_design {C : Leech24.Frame.BCode} (h : Leech24.Frame.Golay C) (u : Leech24.Frame.Space)
+  (k : ℕ) (hk : k ≤ 11) :
+  ∑ x ∈ Leech24.Frame.Shell.sphere h 4, inner ℝ (Leech24.Frame.Shell.unitPt x) u ^ k =
+    ↑(Leech24.Frame.Shell.sphere h 4).card * Leech24.Frame.Shell.uniformMoment u k
+Leech24.Design.direction_integral {v w : Leech24.Frame.Space} (h : ‖v‖ = ‖w‖) (k : ℕ) :
+  (Leech24.Design.integrate fun x => inner ℝ x v ^ k) = Leech24.Design.integrate fun x => inner ℝ x w ^ k
+Leech24.Design.polarize {f : Leech24.Frame.Space → ℝ} {k : ℕ} (hf : Continuous f)
+  (hh : ∀ (v : Leech24.Frame.Space), (Leech24.Design.balance fun x => f x * inner ℝ x v ^ (k + 1)) = 0)
+  (w v : Leech24.Frame.Space) : (Leech24.Design.balance fun x => f x * inner ℝ x w * inner ℝ x v ^ k) = 0
+Leech24.Symmetry.tensor_invariance {I : Type} [Fintype I] {a b : I} {R : Leech24.Symmetry.Mult I} [DecidableEq I]
+  (hr : Leech24.Symmetry.Stable R) (hn : Fintype.card I ≤ 8) (hab : a ≠ b)
+  (hs : ∀ (x : I → Leech24.Frame.Space), R (x ∘ ⇑(Equiv.swap a b)) = R x) : Leech24.Symmetry.Isotropic R
+Leech24.SpectrumGrid.equation_F1 (T : Leech24.Frame.Space ≃L[ℝ] Leech24.Frame.Space)
+  (hm : Leech24.Rigidity.PackingMap T) :
+  have t := Leech24.Frame.traceH ↑T.toLinearEquiv;
+  have R := Leech24.Packing.coveringRadius (Leech24.Stability.deform T);
+  0 ≤ t ∧
+    (t = 0 ↔ Leech24.Rigidity.Orthogonal T) ∧
+      (0 < t → t ≤ 6 / 5 → 2 + Leech24.Stability.distortion T / 3600 ≤ 2 + t / 2400 ∧ 2 + t / 2400 < R ^ 2) ∧
+        (0 < t → t ≤ 24 / 101 → 2 + Leech24.Stability.distortion T / 720 ≤ 2 + t / 480 ∧ 2 + t / 480 < R ^ 2)
+'Leech24.SpectrumGrid.equation_F1' depends on axioms: [propext, Classical.choice, Quot.sound]
+Leech24.Simplex.eq_F5 {P : Leech24.Frame.Space ≃L[ℝ] Leech24.Frame.Space} {R : ℝ}
+  (hs : Leech24.ExteriorBounds.anisotropy P ≤ Leech24.ExteriorBounds.lambda P / 175)
+  (hc : Leech24.CoversSq (⇑P '' ↑Leech24.Frame.Standard.Λ) R) :
+  2 * Leech24.ExteriorBounds.lambda P + 161e-4 * Leech24.ExteriorBounds.anisotropy P ≤ R ∧
+    (0 < Leech24.ExteriorBounds.anisotropy P →
+      2 * Leech24.ExteriorBounds.lambda P + 161e-4 * Leech24.ExteriorBounds.anisotropy P < R)
+Leech24.Simplex.eq_F6 {P : Leech24.Frame.Space ≃L[ℝ] Leech24.Frame.Space} {R : ℝ} (hm : Leech24.Rigidity.PackingMap P)
+  (hn : Leech24.Stability.distortion P ≠ 0)
+  (hs : Leech24.ExteriorBounds.anisotropy P ≤ Leech24.ExteriorBounds.lambda P / 175)
+  (hc : Leech24.CoversSq (⇑P '' ↑Leech24.Frame.Standard.Λ) R) : 2 + Leech24.Stability.distortion P / 12 < R
+Leech24.SpectrumGrid.image_cover (T : Leech24.Frame.Space ≃L[ℝ] Leech24.Frame.Space) :
+  Leech24.CoversSq (⇑T '' ↑Leech24.Frame.Standard.Λ) (Leech24.Packing.coveringRadius (Leech24.Stability.deform T) ^ 2)
+Leech24.ExteriorBounds.sharp25 :
+  IsGreatest {s | Leech24.ExteriorBounds.SafeMin Leech24.Cycles.hole25.hole s} (24 / 519467) ∧
+    IsGreatest {s | Leech24.ExteriorBounds.SafeMax Leech24.Cycles.hole25.hole s} (24 / 519467)
+Leech24.ExteriorBounds.Family.tie {n r : ℕ} [NeZero n] [NeZero r] {x : Leech24.Frame.Space}
+  {H : Leech24.Hole Leech24.Frame.Standard.Λ (Fin r) (Fin n)} {θ : Fin r → ℝ} (h : Leech24.ExteriorBounds.Family r n)
+  (hg : Leech24.Cycles.IsGram H.y) (ht : Leech24.ExteriorBounds.Probability θ)
+  (hx : Leech24.ExteriorBounds.Level H x 1) :
+  ∃ P d,
+    Leech24.ExteriorBounds.Equalizes H P d ∧
+      Leech24.ExteriorBounds.Worst H x θ (Leech24.ExteriorBounds.allowance n θ) P ∧
+        Leech24.ExteriorBounds.distanceSq P d x = ∑ a, θ a * Leech24.ExteriorBounds.radius H P d a
+Leech24.ExteriorBounds.Family.enter {n r : ℕ} [NeZero n] [NeZero r] {x : Leech24.Frame.Space}
+  {H : Leech24.Hole Leech24.Frame.Standard.Λ (Fin r) (Fin n)} {θ : Fin r → ℝ} {s : ℝ}
+  (h : Leech24.ExteriorBounds.Family r n) (hg : Leech24.Cycles.IsGram H.y) (ht : Leech24.ExteriorBounds.Probability θ)
+  (hx : Leech24.ExteriorBounds.Level H x 1) (ht' : Leech24.ExteriorBounds.allowance n θ ^ 2 < s) :
+  ∃ P d u,
+    Leech24.ExteriorBounds.Equalizes H P d ∧
+      Leech24.ExteriorBounds.Worst H x θ u P ∧
+        Leech24.ExteriorBounds.relativeSize P ^ 2 < s ∧
+          Leech24.ExteriorBounds.distanceSq P d x < ∑ a, θ a * Leech24.ExteriorBounds.radius H P d a
+Leech24.ExteriorBounds.sharp7 :
+  IsGreatest {s | Leech24.ExteriorBounds.SafeMin Leech24.Cycles.hole7.hole s} (12 / 2923) ∧
+    IsGreatest {s | Leech24.ExteriorBounds.SafeMax Leech24.Cycles.hole7.hole s} (24 / 6035)
+Leech24.ExteriorBounds.sharp9 :
+  IsGreatest {s | Leech24.ExteriorBounds.SafeMin Leech24.Cycles.hole9.hole s} (24 / 12947) ∧
+    IsGreatest {s | Leech24.ExteriorBounds.SafeMax Leech24.Cycles.hole9.hole s} (24 / 13163)
+Leech24.ExteriorBounds.Family.equation_F14 {n r : ℕ} [NeZero n] [NeZero r] {x : Leech24.Frame.Space}
+  {P : Leech24.Frame.Space ≃L[ℝ] Leech24.Frame.Space} {H : Leech24.Hole Leech24.Frame.Standard.Λ (Fin r) (Fin n)}
+  {θ : Fin r → ℝ} {k : ℕ} {d : Leech24.Frame.Space} (h : Leech24.ExteriorBounds.Family r n)
+  (hg : Leech24.Cycles.IsGram H.y) (ht : Leech24.ExteriorBounds.Probability θ)
+  (hd : Leech24.ExteriorBounds.Equalizes H P d) (hx : Leech24.ExteriorBounds.Level H x k) :
+  ↑k *
+      (2 * Leech24.ExteriorBounds.lambda P / ↑n -
+        Leech24.ExteriorBounds.anisotropy P * Leech24.ExteriorBounds.firstNorm n θ) ≤
+    Leech24.ExteriorBounds.gapValue H P d x θ
+Leech24.ExteriorBounds.Family.equation_F15 {n r : ℕ} [NeZero n] [NeZero r] {x : Leech24.Frame.Space}
+  {P : Leech24.Frame.Space ≃L[ℝ] Leech24.Frame.Space} {H : Leech24.Hole Leech24.Frame.Standard.Λ (Fin r) (Fin n)}
+  {θ : Fin r → ℝ} {k : ℕ} {d : Leech24.Frame.Space} (h : Leech24.ExteriorBounds.Family r n)
+  (hg : Leech24.Cycles.IsGram H.y) (ht : Leech24.ExteriorBounds.Probability θ)
+  (hd : Leech24.ExteriorBounds.Equalizes H P d) (hx : Leech24.ExteriorBounds.Level H x k) (e : Leech24.Frame.Space) :
+  ↑k *
+      (2 * Leech24.ExteriorBounds.lambda P / ↑n -
+          Leech24.ExteriorBounds.anisotropy P * Leech24.ExteriorBounds.firstNorm n θ -
+        2 * √(Leech24.ExteriorBounds.sqRadius n 1) *
+          ‖Leech24.ExteriorBounds.pull P e - Leech24.ExteriorBounds.pull P d‖) ≤
+    Leech24.ExteriorBounds.gapValue H P e x θ
+Leech24.Specification.code_eq : Leech24.Specification.code = ↑Leech24.Frame.Standard.polynomialCode
+Leech24.Specification.leech_eq : Leech24.Specification.leech = ↑Leech24.Frame.Standard.Λ
+Leech24.Specification.radii (L : Submodule ℤ Leech24.Specification.E) [DiscreteTopology ↥L] [IsZLattice ℝ L] :
+  Leech24.Specification.Radii L (Leech24.Packing.packingRadius L) (Leech24.Packing.coveringRadius L)
+Leech24.Specification.error_eq (P : Leech24.Specification.E ≃L[ℝ] Leech24.Specification.E) :
+  Leech24.Specification.error P = Leech24.Stability.distortion P
+Leech24.Specification.errors_eq (L : Submodule ℤ Leech24.Specification.E) :
+  {t | ∃ P, ⇑P '' Leech24.Specification.leech = ↑L ∧ Leech24.Specification.error P = t} =
+    {t | ∃ P, Leech24.Frame.Carries P L ∧ Leech24.Stability.distortion P = t}
+Leech24.Packing.packing_spec (L : Submodule ℤ Leech24.Frame.Space) [DiscreteTopology ↥L] [IsZLattice ℝ L] :
+  IsLeast {r | ∃ x ∈ L, x ≠ 0 ∧ ‖x‖ = r} (2 * Leech24.Packing.packingRadius L)
+Leech24.Packing.nearest_spec (L : Submodule ℤ Leech24.Frame.Space) [DiscreteTopology ↥L] (p : Leech24.Frame.Space) :
+  IsLeast {r | ∃ x ∈ L, ‖p - x‖ = r} (Leech24.Packing.nearestDistance L p)
+Leech24.Packing.covering_spec (L : Submodule ℤ Leech24.Frame.Space) [DiscreteTopology ↥L] [IsZLattice ℝ L] :
+  IsGreatest (Set.range (Leech24.Packing.nearestDistance L)) (Leech24.Packing.coveringRadius L)
+Leech24.Packing.covering_sq_le {L : Submodule ℤ Leech24.Frame.Space} [DiscreteTopology ↥L] [IsZLattice ℝ L] {R : ℝ} :
+  Leech24.Packing.coveringRadius L ^ 2 ≤ R ↔ Leech24.CoversSq (↑L) R
+Leech24.Frame.Standard.star_golay : Leech24.Frame.Golay Leech24.Frame.Standard.starCode
+Leech24.Frame.Standard.standard_volume : ZLattice.covolume Leech24.Frame.Standard.Λ MeasureTheory.volume = 1
+Leech24.Packing.reduction {L : Submodule ℤ Leech24.Frame.Space} [DiscreteTopology ↥L] [IsZLattice ℝ L]
+  (hm : Leech24.MinSq (↑L) 4) (hc : Leech24.CoversSq (↑L) 2) :
+  ∃ T,
+    (∀ (x : Leech24.Frame.Space), x ∈ Leech24.Frame.Standard.Λ ↔ T x ∈ L) ∧
+      Leech24.Frame.traceH ↑T.toLinearEquiv < 0.735 ∧ 0.85045 < Leech24.Extraction.rho L
+Leech24.Packing.uniqueness {L : Submodule ℤ Leech24.Frame.Space} [DiscreteTopology ↥L] [IsZLattice ℝ L]
+  (hm : Leech24.MinSq (↑L) 4) (hc : Leech24.CoversSq (↑L) 2) :
+  ∃ U, ∀ (x : Leech24.Frame.Space), x ∈ Leech24.Frame.Standard.Λ ↔ U x ∈ L
+Leech24.Symmetry.equation_C7 {U : Leech24.Frame.Space ≃L[ℝ] Leech24.Frame.Space} (S : Leech24.Rigidity.Strain U)
+  (r : Leech24.Rigidity.Row9) : Leech24.Symmetry.averageCharge S r = r.mean.value S.δ
+Leech24.Extraction.Decomposition.index_range {L : Submodule ℤ Leech24.Frame.Space} {s : ℝ} [DiscreteTopology ↥L]
+  [IsZLattice ℝ L] (e : Leech24.Extraction.Decomposition L s)
+  (h : Leech24.Extraction.DensityData L (Leech24.Extraction.rho L)) (hg : Leech24.Switch.Gap L (8 * s)) :
+  6144 < e.index ∧ e.index < 10240
+Leech24.Ternary.equation_B7 {p s d : ℕ} {b : Leech24.Frame.ZVec} (hp : Leech24.Ternary.family p)
+  (hr : Leech24.Ternary.Reduced p b) (hs : s ≤ Leech24.Frame.cutoff ↑p) (hb : 2 ∣ Leech24.Frame.tot b)
+  (hsb : s = Leech24.Frame.energy b + 4 * p * d) (h : ℤ) :
+  (Leech24.Ternary.combined p b h).coeff d = 2 * ↑(Leech24.Ternary.lifts p b h s).ncard
+Leech24.Ternary.agreement {p s d : ℕ} {k : ℤ} {b r : Leech24.Frame.ZVec} {N : Submodule ℤ Leech24.Frame.Space}
+  {c : ↥(Leech24.Frame.code N)} (hN : Leech24.Frame.ExactGrid N) (hp : Leech24.Ternary.family p)
+  (hr : Leech24.Ternary.Reduced p b) (hs : s ≤ Leech24.Frame.cutoff ↑p) (hb : 2 ∣ Leech24.Frame.tot b)
+  (hsb : s = Leech24.Frame.energy b + 4 * p * d)
+  (hz : ∀ (i : Leech24.Frame.Ax), 2 * ↑p ∣ b i - Leech24.Frame.residue (↑p) k r (↑c) i) :
+  ↑((Leech24.Ternary.combined p b (Leech24.Frame.height c)).coeff d) = 2 * (Leech24.Frame.projected (↑p) k r c).coeff s
+'Leech24.Ternary.agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+Leech24.Ternary.rotation (D : Leech24.Frame.Parts) (w : Leech24.Frame.Word) (k h h' : ℤ)
+  (he : 2 ∣ h' - h - ↑(Leech24.Frame.width w D.B) - ↑(Leech24.Frame.width w D.C)) (s : ℕ) :
+  (Leech24.Ternary.lifts 7 (Leech24.Frame.residue 7 k ((Leech24.Ternary.rotate D).labels 7) w) h' s).ncard =
+    (Leech24.Ternary.lifts 7 (Leech24.Frame.residue 7 (2 * k) (D.labels 7) w) h s).ncard
+Leech24.Shortened.first_zero :
+  Leech24.Frame.zeroFail (Leech24.Shortened.problem 9 0) 1 48 = true ∧
+    Leech24.Frame.zeroFail (Leech24.Shortened.problem 10 0) 1 40 = true
+Leech24.Shortened.table_B1 {m : ℕ} (h₁ : 11 ≤ m) (h₂ : m ≤ 17) :
+  have z := Leech24.Shortened.originalRow true m 0;
+  Leech24.Shortened.Rounded z.cert ∧
+    z.cert.upper < 1024 ∧
+      ∀ (D : Leech24.Shortened.Mixture (Leech24.Shortened.problem m 0) z.cert.rows), D.total ≤ ↑z.cert.upper
+Leech24.Frame.table_B2 {N : Submodule ℤ Leech24.Frame.Space} {w : Leech24.Frame.Word} {f : Finset Leech24.Frame.Ax}
+  (hw : Leech24.Frame.BlockWord N w) (hf : Leech24.Frame.Shortest N w f) :
+  Module.finrank (ZMod 2) ↥(Leech24.Frame.block N w) ≤ Leech24.Frame.maxDimension (Leech24.Frame.supp w).card ∧
+    f.card ≤ Leech24.Frame.maxExterior (Leech24.Frame.supp w).card
+Leech24.Shortened.equation_B9.{u_1} {ι : Type u_1} (T : Finset ι) (mass weight : ι → ℝ) (s B : ℝ)
+  (he : ∑ i ∈ T, mass i * (2 * weight i - s) = s) :
+  ∑ i ∈ T, mass i * (2 * (B - 1) * weight i - B * s) = s * (B - (1 + ∑ i ∈ T, mass i))
+Leech24.Shortened.residual {m t : ℕ} {old : Bool} (hc : Leech24.Shortened.checkRow old m t)
+  (D : Leech24.Shortened.Mixture (Leech24.Shortened.problem m t) (Leech24.Shortened.originalRow old m t).cert.rows) :
+  have z := Leech24.Shortened.originalRow old m t;
+  (D.total - 1) * ↑z.cert.r ≤ ↑z.cert.b + ↑z.offset * (↑(Leech24.Shortened.required m t) - D.total)
+Leech24.Shortened.table_B3 {m t : ℕ} (h : Leech24.Shortened.Listed m t) :
+  have z := Leech24.Shortened.originalRow false m t;
+  Leech24.Shortened.Rounded z.cert ∧
+    z.cert.upper < Leech24.Shortened.required m t ∧
+      ∀ (D : Leech24.Shortened.Mixture (Leech24.Shortened.problem m t) z.cert.rows),
+        t = 0 ∨ D.total = ↑(Leech24.Shortened.required m t) → D.total ≤ ↑z.cert.upper
+'Leech24.Shortened.table_B3' depends on axioms: [propext, Classical.choice, Quot.sound]
+Leech24.Comparison.every3 (D : Leech24.Frame.Parts) (hc : D.C = ∅) (w : Leech24.Frame.Word)
+  (hw : 2 ∣ (Leech24.Frame.supp w).card) (h : ℤ) :
+  have B := Leech24.Frame.baseVec 3 1 (D.labels 3) w;
+  have x := Leech24.Comparison.sort3 (Leech24.Comparison.raw D.sizes (D.weights w));
+  Leech24.Comparison.Correct 3 B h (Leech24.Comparison.keep3 B) (Leech24.Comparison.out3 x h)
+Leech24.Comparison.every7 (D : Leech24.Frame.Parts) (w : Leech24.Frame.Word) (hw : 2 ∣ (Leech24.Frame.supp w).card)
+  (k : Fin 3) (h : ℤ) :
+  have B := Leech24.Frame.baseVec 7 (Leech24.Comparison.multiplier k) (D.labels 7) w;
+  have x := Leech24.Comparison.sort7 k (Leech24.Comparison.raw D.sizes (D.weights w));
+  Leech24.Comparison.Correct 7 B h (Leech24.Comparison.keep7 B) (Leech24.Comparison.out7 k x h)
+Leech24.Comparison.four_iff (x : Leech24.Comparison.Four) (w a b : ℕ) (hw : w ≤ 24) :
+  a ≤ 24 - w ∧ b ≤ w ∧ Leech24.Comparison.four w a b = x ↔ x.total = 24 ∧ x.odd = w ∧ x.a = a ∧ x.b = b
+Leech24.Comparison.six_iff (x : Leech24.Comparison.Six) (w a c b d : ℕ) (hw : w ≤ 24) :
+  a ≤ w ∧ c ≤ w - a ∧ b ≤ 24 - w ∧ d ≤ 24 - w - b ∧ Leech24.Comparison.six w a c b d = x ↔
+    x.total = 24 ∧ x.odd = w ∧ x.a = a ∧ x.c = c ∧ x.b = b ∧ x.d = d
+Leech24.Comparison.table_B4_inputs :
+  Leech24.Comparison.totals Leech24.Comparison.direct3 = (2280, 244, 2036, 3) ∧
+    Leech24.Comparison.totals Leech24.Comparison.direct7 = (292917, 28854, 264063, 8814)
+'Leech24.Comparison.table_B4_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Leech24.Comparison.profile_exact {p s : ℕ} {B : Leech24.Frame.ZVec} (hp : Leech24.Ternary.family p)
+  (hr : Leech24.Ternary.Reduced p B) (he : 2 ∣ Leech24.Frame.tot B) (hs : s ≤ Leech24.Frame.cutoff ↑p)
+  (hl : s < Leech24.Frame.energy B + 4 * p * p) (h : ℕ) :
+  (Leech24.Frame.overSet (↑p) B Finset.univ).count (↑p) h s = ↑(Leech24.Ternary.lifts p B (↑h) s).ncard
+Leech24.Comparison.undercount {p : ℕ} {B : Leech24.Frame.ZVec} {h : ℤ} {keep : Leech24.Counting.Choice → Prop} {out : ℕ}
+  (hp : Leech24.Ternary.family p) (hr : Leech24.Ternary.Reduced p B) (he : 2 ∣ Leech24.Frame.tot B)
+  (hc : Leech24.Comparison.Correct p B h keep out) :
+  out = 2 ↔
+    ¬Leech24.Comparison.below p B h ∧
+      ∃ s ≤ Leech24.Frame.cutoff ↑p,
+        (Leech24.Comparison.selected p B h keep ∩ Leech24.Ternary.lifts p B h s).ncard <
+          (Leech24.Ternary.lifts p B h s).ncard
+Leech24.Comparison.indicator (D : Leech24.Frame.Parts) (w : Leech24.Frame.Word) (hw : 2 ∣ (Leech24.Frame.supp w).card)
+  (j : Fin 3) (h : ℤ) :
+  Leech24.Comparison.marker j
+      (Leech24.Comparison.sort7 j
+        (Leech24.Comparison.raw (Leech24.Ternary.rotate D).sizes ((Leech24.Ternary.rotate D).weights w))) =
+    if Leech24.Comparison.incorrect D w (Leech24.Comparison.multiplier j) h then 1 else 0
+Leech24.Comparison.changed_count : Leech24.Comparison.changes = 35368
+'Leech24.Comparison.changed_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Leech24.Shortened.Example.full_columns (D : Leech24.Frame.Parts) (hD : D.sizes = (6, 18, 0)) (c : Leech24.Frame.Word)
+  {w : ℕ} (hw : D.weights c = (0, w, 0)) (hw' : w ≤ 14) (he : 2 ∣ w) (h : ℕ) (s : Fin 65) :
+  Leech24.Shortened.Example.entry w h ↑s =
+    ↑(Leech24.Ternary.lifts 3 (Leech24.Frame.baseVec 3 1 (D.labels 3) c) ↑h ↑s).ncard
+Leech24.Shortened.Example.survivors {w h : ℕ} (hw : 8 ≤ w) (ht : w ≤ 15) (he : 2 ∣ w) (hh : h ≤ 1) :
+  (∀ (s : Fin 65), Leech24.Shortened.Example.entry w h ↑s ≤ ↑(Leech24.Frame.layerLimit 3 ↑s)) ↔
+    Leech24.Shortened.Example.survivor w h
+Leech24.Shortened.table_B5 {m t : ℕ} (h : Leech24.Shortened.Listed m t) :
+  (Leech24.Shortened.record m t).upper < Leech24.Shortened.required m t ∧
+    Leech24.Shortened.Rounded (Leech24.Shortened.record m t) ∧
+      ∀ (D : Leech24.Shortened.Mixture (Leech24.Shortened.problem m t) (Leech24.Shortened.record m t).rows),
+        D.total ≤ ↑(Leech24.Shortened.record m t).upper
+'Leech24.Shortened.table_B5' depends on axioms: [propext, Classical.choice, Quot.sound]
+Leech24.Shortened.Example.columns (s : Fin 65) :
+  Leech24.Shortened.Example.entry 0 0 ↑s = 0 ∧
+    (Leech24.Shortened.Example.entry 8 0 ↑s = if ↑s = 48 then 1 else 0) ∧
+      (Leech24.Shortened.Example.entry 8 1 ↑s = if ↑s = 60 then 10 else 0) ∧
+        (Leech24.Shortened.Example.entry 10 0 ↑s = if ↑s = 54 then 8 else 0) ∧
+          Leech24.Shortened.Example.entry 10 1 ↑s = if ↑s = 42 then 1 else 0
+Leech24.Shortened.Example.discard :
+  Leech24.Shortened.Example.entry 12 0 36 > ↑(Leech24.Frame.layerLimit 3 36) ∧
+    Leech24.Shortened.Example.entry 12 1 48 > ↑(Leech24.Frame.layerLimit 3 48) ∧
+      Leech24.Shortened.Example.entry 14 0 42 > ↑(Leech24.Frame.layerLimit 3 42) ∧
+        Leech24.Shortened.Example.entry 14 1 30 > ↑(Leech24.Frame.layerLimit 3 30)
+Leech24.Shortened.Example.table_B6 :
+  IsGreatest {x | ∃ M, Leech24.Shortened.Example.Feasible M ∧ Leech24.Shortened.Example.X M = x} (48 / 5)
+'Leech24.Shortened.Example.table_B6' depends on axioms: [propext, Classical.choice, Quot.sound]
+Leech24.Shortened.Example.equation_B9 {M : Leech24.Shortened.Example.Masses} (hm : Leech24.Shortened.Example.Feasible M)
+  (B : ℝ) : Leech24.Shortened.Example.charge B M = 15 * (B - Leech24.Shortened.Example.X M)
+Leech24.Shortened.Example.conditional_row :
+  Leech24.Shortened.Example.Feasible Leech24.Shortened.Example.witness ∧
+    Leech24.Shortened.Example.X Leech24.Shortened.Example.witness = 48 / 5 ∧
+      Leech24.Shortened.Example.weight Leech24.Shortened.Example.witness = 72 ∧
+        Leech24.Shortened.Example.charge 16 Leech24.Shortened.Example.witness = 96 ∧
+          1 + 70000 / 9980 < 9 ∧ 9 < Leech24.Shortened.Example.X Leech24.Shortened.Example.witness
+Leech24.Sections.project_inj {w : Leech24.Frame.Space} {j : ℝ} (U : Leech24.Sections.Chart w)
+  (hr : 0 < Leech24.Sections.radius w j) : Set.InjOn (Leech24.Sections.project U j) ↑(Leech24.Sections.cut w j)
+Leech24.Sections.count_six {w : Leech24.Frame.Space} (hw : w ∈ Leech24.Frame.Standard.Λ) (hq : Leech24.q w = 6) :
+  (Leech24.Sections.cut w 1).card = 48600
+Leech24.Sections.count_ten {w : Leech24.Frame.Space} (hw : w ∈ Leech24.Frame.Standard.Λ) (hq : Leech24.q w = 10) :
+  (Leech24.Sections.cut w 3).card = 4050
+Leech24.Sections.table_C3 {w : Leech24.Frame.Space} (hw : w ∈ Leech24.Frame.Standard.Λ) :
+  (Leech24.q w = 4 → Leech24.Sections.Row w 0 93150 7) ∧
+    (Leech24.q w = 6 → Leech24.Sections.Row w 1 48600 5) ∧ (Leech24.q w = 10 → Leech24.Sections.Row w 3 4050 1)
+'Leech24.Sections.table_C3' depends on axioms: [propext, Classical.choice, Quot.sound]
+Leech24.SignedWeights.table_C2 :
+  ∃ P S,
+    Leech24.SignedWeights.ExampleMap P ∧
+      Leech24.Packing.packingRadius (Leech24.Stability.deform P) = 1 ∧
+        S.μ = 1 / 80 ∧
+          (∀ (y : Leech24.Frame.Space), 217 / 220 * Leech24.q y ≤ Leech24.q (P y)) ∧
+            Leech24.q (P (Leech24.Frame.basisVec 2)) = 217 / 220 ∧
+              Leech24.SignedWeights.SignedTest P S Leech24.Cycles.hole7 Leech24.ExteriorBounds.first7
+                  Leech24.SignedWeights.position7 (163 / 2156) 28 (224 / 11) (120878065593 / 61048537088) ∧
+                Leech24.SignedWeights.SignedTest P S Leech24.Cycles.hole9 Leech24.ExteriorBounds.first9
+                  Leech24.SignedWeights.position9 (113 / 1188) 35 (1520 / 99) (15407505103 / 8409747456)
+'Leech24.SignedWeights.table_C2' depends on axioms: [propext, Classical.choice, Quot.sound]
+Leech24.Counting.table_D2 :
+  Leech24.Counting.rowOf Leech24.Cycles.hole7 = Leech24.Counting.counts7 ∧
+    Leech24.Counting.rowOf Leech24.Cycles.hole9 = Leech24.Counting.counts9 ∧
+      Leech24.Counting.rowOf Leech24.Cycles.hole25 = Leech24.Counting.counts25
+'Leech24.Counting.table_D2' depends on axioms: [propext, Classical.choice, Quot.sound]
+Leech24.Counting.table_F3 :
+  {x | Leech24.ExteriorBounds.Level Leech24.Cycles.hole7.hole x 2}.ncard = 196 ∧
+    {x | Leech24.ExteriorBounds.Level Leech24.Cycles.hole9.hole x 2}.ncard = 81 ∧
+      {x | Leech24.ExteriorBounds.Level Leech24.Cycles.hole25.hole x 2}.ncard = 5 ∧
+        {x | Leech24.ExteriorBounds.Level Leech24.Cycles.hole25.hole x 7}.ncard = 55
+Leech24.Counting.totals_F8 :
+  Leech24.Counting.targets (Leech24.Counting.rowOf Leech24.Cycles.hole7) (Leech24.Counting.rowOf Leech24.Cycles.hole9)
+        (Leech24.Counting.rowOf Leech24.Cycles.hole25) =
+      422 ∧
+    Leech24.Counting.comparisons (Leech24.Counting.rowOf Leech24.Cycles.hole7)
+          (Leech24.Counting.rowOf Leech24.Cycles.hole9) (Leech24.Counting.rowOf Leech24.Cycles.hole25) =
+        31716 ∧
+      Leech24.Counting.rowOf Leech24.Cycles.hole7 2 + Leech24.Counting.rowOf Leech24.Cycles.hole9 2 +
+            Leech24.Counting.rowOf Leech24.Cycles.hole25 2 =
+          282 ∧
+        Leech24.Counting.earlier (Leech24.Counting.rowOf Leech24.Cycles.hole25) 7 = 120
+Leech24.Intrusion.eq_D5 {n r k : ℕ} [NeZero n] [NeZero r] {H : Leech24.Hole Leech24.Frame.Standard.Λ (Fin r) (Fin n)}
+  (hf : Leech24.ExteriorBounds.Family r n) (hg : Leech24.Cycles.IsGram H.y) (hk : 0 < k) :
+  Set.BijOn (Leech24.Intrusion.reconstruct H) {m | Leech24.Intrusion.Admissible H k m}
+    {x | Leech24.ExteriorBounds.Level H x k}
+Leech24.Intrusion.mark_test {n r k : ℕ} [NeZero n] [NeZero r]
+  {H : Leech24.Hole Leech24.Frame.Standard.Λ (Fin r) (Fin n)} {p : Fin r → Fin k → Fin n}
+  (hf : Leech24.ExteriorBounds.Family r n) (hp : ∀ (a : Fin r), Monotone (p a)) :
+  (Leech24.Intrusion.Admissible H k fun a => Leech24.Intrusion.hist (p a)) ↔
+    ∑ a, Leech24.Intrusion.lineCost (p a) + 2 * (n + k) = 2 * (n + 1) * k ^ 2 ∧
+      (Leech24.Intrusion.remainderSum H k fun a => Leech24.Intrusion.hist (p a)) = 0
+Leech24.Intrusion.isolate {n r k : ℕ} [NeZero n] [NeZero r] {x : Leech24.Frame.Space}
+  {H : Leech24.Hole Leech24.Frame.Standard.Λ (Fin r) (Fin n)} (hx : Leech24.ExteriorBounds.Level H x k)
+  (hu : 7 * k ≤ 2 * n) :
+  have s := Leech24.Intrusion.param n k;
+  ∃ P,
+    Leech24.Intrusion.OneAxis P x s ∧
+      Leech24.Packing.packingRadius (Leech24.Stability.deform P) = 1 ∧
+        Leech24.Frame.traceH ↑P.toLinearEquiv = Leech24.Intrusion.total s ∧
+          0 < Leech24.Intrusion.total s ∧
+            Leech24.Intrusion.total s ≤ 705 / 1024 ∧
+              Leech24.ExteriorBounds.pull P (Leech24.Intrusion.shift P x s) = Leech24.Intrusion.tilt s • x ∧
+                Leech24.ExteriorBounds.distanceSq P (Leech24.Intrusion.shift P x s) x = Leech24.Intrusion.targetSq s ∧
+                  Leech24.Intrusion.targetSq s < 2 ∧
+                    ∀ (y : Leech24.Frame.Space),
+                      H.center + y ∈ Leech24.Frame.Standard.Λ →
+                        y ≠ x →
+                          2 + 4 * s ^ 4 ≤
+                            Leech24.ExteriorBounds.distanceSq P (Leech24.Intrusion.shift P x s) y -
+                              Leech24.q (Leech24.Intrusion.shift P x s)
+Leech24.Intrusion.density_intrusion {n r : ℕ} [NeZero n] [NeZero r] {x : Leech24.Frame.Space}
+  {H : Leech24.Hole Leech24.Frame.Standard.Λ (Fin r) (Fin n)} (hc : Leech24.Intrusion.Compact r n)
+  (hg : Leech24.Cycles.IsGram H.y) (hx : Leech24.ExteriorBounds.Level H x 2) :
+  ∃ P d,
+    Leech24.Packing.packingRadius (Leech24.Stability.deform P) = 1 ∧
+      0.85 < Leech24.Extraction.rho (Leech24.Stability.deform P) ∧
+        (Leech24.Frame.traceH ↑P.toLinearEquiv = if n = 7 then 0.302 else 0.358) ∧
+          (∀ (a : Fin r) (i : Fin n), 2.001 ≤ Leech24.ExteriorBounds.distanceSq P d (H.y a i) - Leech24.q d) ∧
+            (∀ (y : Leech24.Frame.Space),
+                Leech24.ExteriorBounds.Level H y 1 →
+                  2 + Leech24.Intrusion.firstBound n ≤ Leech24.ExteriorBounds.distanceSq P d y) ∧
+              Leech24.ExteriorBounds.distanceSq P d x ≤ 2 - Leech24.Intrusion.secondBound n ∧
+                0 < Leech24.Intrusion.firstBound n ∧ 0 < Leech24.Intrusion.secondBound n
+'Leech24.Intrusion.density_intrusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Leech24.Intrusion.no_tail {n r : ℕ} [NeZero n] {y d : Leech24.Frame.Space}
+  {P : Leech24.Frame.Space ≃L[ℝ] Leech24.Frame.Space} {H : Leech24.Hole Leech24.Frame.Standard.Λ (Fin r) (Fin n)}
+  {w : Fin r → Fin n → ℝ} {μ c ε : ℝ} (hμ : 0 < μ) (hc : 0 ≤ c) (hε : 0 ≤ ε)
+  (hl : ∀ (y : Leech24.Frame.Space), (1 - c * μ) * Leech24.q y ≤ Leech24.q (P y))
+  (hw : ∀ (j : Fin r) (i : Fin n), 0 ≤ w j i) (hb : Leech24.Hole.cost w < Leech24.Hole.budget (↑n) μ c - ε)
+  (he : ∀ (y : Leech24.Frame.Space), 2 * inner ℝ (P y) d = μ * H.response w y) (hy : 8 ≤ Leech24.q y) :
+  2 + ε * μ < Leech24.ExteriorBounds.distanceSq P d y
+Leech24.ExteriorBounds.Family.center {n r : ℕ} [NeZero n] [NeZero r]
+  {H : Leech24.Hole Leech24.Frame.Standard.Λ (Fin r) (Fin n)} (h : Leech24.ExteriorBounds.Family r n)
+  (hg : Leech24.Cycles.IsGram H.y) (P : Leech24.Frame.Space ≃L[ℝ] Leech24.Frame.Space) :
+  ∃! d, Leech24.ExteriorBounds.Equalizes H P d
+Leech24.ExteriorBounds.Equalizes.unique {n r : ℕ} {P : Leech24.Frame.Space ≃L[ℝ] Leech24.Frame.Space}
+  {H : Leech24.Hole Leech24.Frame.Standard.Λ (Fin r) (Fin n)} {d e : Leech24.Frame.Space}
+  (hd : Leech24.ExteriorBounds.Equalizes H P d) (he : Leech24.ExteriorBounds.Equalizes H P e) : d = e
+Leech24.Simplex.eq_F7 {P : Leech24.Frame.Space ≃L[ℝ] Leech24.Frame.Space}
+  {H : Leech24.Hole Leech24.Frame.Standard.Λ (Fin 1) (Fin 25)} (hg : Leech24.Cycles.IsGram H.y)
+  (hs : Leech24.Simplex.LocalRange P) :
+  ∃ v,
+    Leech24.ExteriorBounds.Equalizes H P v ∧
+      Leech24.ExteriorBounds.radius H P v 0 =
+          2 * Leech24.ExteriorBounds.lambda P +
+              inner ℝ (Leech24.ExteriorBounds.traceless P) (Leech24.ExteriorBounds.cycleMoment H 0) +
+            Leech24.q v ∧
+        ∀ x ∈ Leech24.Frame.Standard.Λ, Leech24.ExteriorBounds.radius H P v 0 ≤ Leech24.q (P H.center + v - P x)
+Leech24.Tiling.Near.equation_G4 {L : Submodule ℤ Leech24.Frame.Space} [DiscreteTopology ↥L] [IsZLattice ℝ L]
+  (hm : Leech24.MinSq (↑L) 4) (hc : Leech24.CoversSq (↑L) 2.000001) :
+  ZLattice.covolume L MeasureTheory.volume *
+      (1 - Leech24.Angle.τ * Real.log (1.282678 / ZLattice.covolume L MeasureTheory.volume) -
+        12 * Leech24.Angle.τ * Real.log Leech24.Lifted.fac) <
+    1.001 * Leech24.Lifted.edgeTotal L
+Leech24.Stability.eq_G8 {L : Submodule ℤ Leech24.Frame.Space} [DiscreteTopology ↥L] [IsZLattice ℝ L] {b : ℝ}
+  (h : Leech24.Stability.delta L ≤ b) (hb : b ≤ 1 / 10) :
+  Leech24.Stability.Recovers (Leech24.Stability.shortSet L) L ∧
+    Leech24.Stability.delta L = Leech24.Stability.recoveredDistance (Leech24.Stability.shortSet L) ∧
+      Leech24.Stability.recoveredDistance (Leech24.Stability.shortSet L) ≤ b
+Leech24.Stability.near_gram {L : Submodule ℤ Leech24.Frame.Space} [DiscreteTopology ↥L] [IsZLattice ℝ L]
+  (hm : Leech24.MinSq (↑L) 4) (hc : Leech24.Stability.nearRange L) :
+  Submodule.span ℤ ↑(Leech24.Stability.shortSet L) = L ∧
+    ∃ e,
+      ∀ (v w : { x // x ∈ Leech24.Rigidity.shell4 }),
+        |inner ℝ ↑(e v) ↑(e w) - inner ℝ ↑v ↑w| ≤ 48 * (Leech24.Packing.coveringRadius L ^ 2 - 2) ∧
+          ↑(round (inner ℝ ↑(e v) ↑(e w))) = inner ℝ ↑v ↑w
+Leech24.Stability.optimal_order {α ε : ℝ} (hα : 1 < α) (C : ℝ) (hε : 0 < ε) :
+  ∃ P,
+    Leech24.Packing.packingRadius (Leech24.Stability.deform P) = 1 ∧
+      0 < Leech24.Packing.coveringRadius (Leech24.Stability.deform P) ^ 2 - 2 ∧
+        Leech24.Packing.coveringRadius (Leech24.Stability.deform P) ^ 2 - 2 ≤ ε ∧
+          Leech24.Packing.coveringRadius (Leech24.Stability.deform P) ^ 2 ≤ 2 + 1 / 1000000 ∧
+            C * (Leech24.Packing.coveringRadius (Leech24.Stability.deform P) ^ 2 - 2) ^ α <
+              Leech24.Stability.delta (Leech24.Stability.deform P)
+'Leech24.Stability.optimal_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Leech24.Cycles.Vertices.equation_C3 {n : ℕ} [NeZero n] {d : Fin n → ℝ} (hd : 0 < ∑ i, d i) :
+  ∃ τ,
+    IsLeast {t | ∃ w ∈ Leech24.Cycles.Vertices.primal d, (∑ i, w i) / ↑n = t} τ ∧
+      IsGreatest {t | ∃ p ∈ Leech24.Cycles.Vertices.poly n, (-∑ i, p i * d i) / ↑n = t} τ ∧
+        (∃ p ∈ Set.extremePoints ℝ (Leech24.Cycles.Vertices.poly n), (-∑ i, p i * d i) / ↑n = τ) ∧
+          ∀ (B : ℝ), τ < B → Leech24.Cycles.StrictSolution d B
+'Leech24.Cycles.Vertices.equation_C3' depends on axioms: [propext, Classical.choice, Quot.sound]
+Leech24.Cycles.Vertices.table_C1 :
+  (Set.extremePoints ℝ (Leech24.Cycles.Vertices.poly 7)).ncard = 92 ∧
+    (Leech24.Cycles.Vertices.orbits 7).ncard = 12 ∧
+      (Set.extremePoints ℝ (Leech24.Cycles.Vertices.poly 9)).ncard = 355 ∧ (Leech24.Cycles.Vertices.orbits 9).ncard = 31
+'Leech24.Cycles.Vertices.table_C1' depends on axioms: [propext, Classical.choice, Quot.sound]
+Leech24.StarTest.sign_test :
+  AffineIndependent ℝ Leech24.StarTest.point ∧
+    (∀ (i : Leech24.Angle.Node), Leech24.StarTest.point i ∈ Leech24.StarTest.lattice) ∧
+      Leech24.MinSq (↑Leech24.StarTest.lattice) 2 ∧
+        (∃ v ∈ Leech24.StarTest.lattice, Leech24.q v = 2) ∧
+          (∀ x ∈ Leech24.StarTest.lattice,
+              98 / 99 ≤ Leech24.q (x - Leech24.StarTest.c) ∧
+                (Leech24.q (x - Leech24.StarTest.c) = 98 / 99 ↔ x ∈ Set.range Leech24.StarTest.point)) ∧
+            (Leech24.Angle.av fun i =>
+                  Leech24.StarTest.star.weight i *
+                    (Leech24.StarTest.star.RY i - Leech24.StarTest.star.S i * Leech24.StarTest.star.h i)) =
+                80937 / 344375 ∧
+              Leech24.Angle.θ / 50 * ∑ i, ∑ j, Leech24.StarTest.gain i j = 80937 / 344375
+Leech24.StarTest.midpoint (i : Leech24.Frame.Ax) (t : Leech24.Frame.Ax → ℝ) (hi : t i = 0) (hs : ∑ j, t j = 1) :
+  have x := ∑ j, t j • Leech24.StarTest.p j;
+  IsLeast (Set.range fun a => Leech24.q (x - a • Leech24.StarTest.p i))
+    (Leech24.q (x - (1 / 2) • Leech24.StarTest.p i) - 1 / 84)
+Leech24.Selection.shared_range {L : Submodule ℤ Leech24.Frame.Space} {x : Leech24.Frame.Space} [DiscreteTopology ↥L]
+  (hx : x ∈ L) : Leech24.Selection.shared L x ∈ Set.Icc 0 1
+Leech24.Selection.equation_H6 {L E : Submodule ℤ Leech24.Frame.Space} [DiscreteTopology ↥L] [IsZLattice ℝ L]
+  (h₁ : Leech24.twice L ≤ E) (h₂ : E ≤ L) {j : ℕ} (hj : j ≤ 24)
+  (hindex : E.toAddSubgroup.relIndex L.toAddSubgroup = 2 ^ j) (F : ℝ → ℝ) :
+  ∑' (v : ↥E), Leech24.Selection.shared L ↑v * F (Leech24.q ↑v) =
+      ∑' (v : ↥E), Leech24.Selection.mark L ↑v * F (Leech24.q ↑v) ∧
+    (Summable fun v => Leech24.Selection.shared L ↑v * F (Leech24.q ↑v)) ∧
+      Summable fun v => Leech24.Selection.mark L ↑v * F (Leech24.q ↑v)
+Leech24.Selection.shared_total {L E : Submodule ℤ Leech24.Frame.Space} [DiscreteTopology ↥L] [IsZLattice ℝ L]
+  (h₁ : Leech24.twice L ≤ E) (h₂ : E ≤ L) {j : ℕ} (hj : j ≤ 24)
+  (hindex : E.toAddSubgroup.relIndex L.toAddSubgroup = 2 ^ j) :
+  HasSum (fun v => Leech24.Selection.shared L ↑v) (2 * (2 ^ (24 - j) - 1))
+Leech24.Selection.shared_original {L : Submodule ℤ Leech24.Frame.Space} {x : Leech24.Frame.Space} [DiscreteTopology ↥L]
+  (hm : Leech24.MinSq (↑L) 4) (hc : Leech24.CoversSq (↑L) 2) (hx : x ∈ L) :
+  Leech24.Selection.shared L x = Leech24.weight (Leech24.q x)
+Leech24.Ties.outside {x : Leech24.Frame.Space} (hx : x ∈ Leech24.paritySet Leech24.Frame.Standard.Λ (Leech24.Ties.v 0))
+  (h : ¬∃ i, x = Leech24.Ties.v i ∨ x = -Leech24.Ties.v i) : 10 ≤ Leech24.q x
+Leech24.Ties.examples {r : ℕ} {η : ℝ} (hr : r < 24) (hη : 0 < η) :
+  ∃ P,
+    Leech24.Ties.Stretch (Leech24.Ties.U r) η P ∧
+      Leech24.Packing.packingRadius (Leech24.Stability.deform P) = 1 ∧
+        Leech24.Packing.coveringRadius (Leech24.Stability.deform P) ^ 2 ≤ 2 + η ∧
+          IsLeast (Leech24.q '' Leech24.paritySet (Leech24.Stability.deform P) (P (Leech24.Ties.v 0)))
+              (if r = 0 then 8 + 2 * η else 8) ∧
+            Nat.card ↑(Leech24.lines (Leech24.shell8 (Leech24.Stability.deform P) (P (Leech24.Ties.v 0)))) = r ∧
+              HasSum (fun x => Leech24.weight (Leech24.q ↑x)) (2 * ↑r / 24) ∧
+                HasSum (fun x => Leech24.Selection.shared (Leech24.Stability.deform P) ↑x) 2
+'Leech24.Ties.examples' depends on axioms: [propext, Classical.choice, Quot.sound]
+Leech24.SwitchTest.dim24 : Module.finrank ℝ Leech24.SwitchTest.Ambient = 24
+Leech24.SwitchTest.rank (e : Bool) : Module.finrank ℤ ↥(Leech24.SwitchTest.M e) = 24
+Leech24.SwitchTest.counts : (Leech24.SwitchTest.window false).ncard = 398 ∧ (Leech24.SwitchTest.window true).ncard = 244
+Leech24.SwitchTest.minimum (e : Bool) : IsLeast (Leech24.SwitchTest.form e '' (↑(Leech24.SwitchTest.M e) \ {0})) 2
+Leech24.SwitchTest.gap {e : Bool} {x : Leech24.SwitchTest.Ambient} (hx : 2 • x ∈ Leech24.SwitchTest.M e) :
+  1 / 100 ≤ |Leech24.SwitchTest.form e x - 1|
+Leech24.SwitchTest.fails_cover {e : Bool} {x : Leech24.SwitchTest.Ambient} (hx : x ∈ Leech24.SwitchTest.M e) :
+  9 / 4 ≤ Leech24.SwitchTest.form e (Leech24.SwitchTest.hole - x)
+Leech24.SwitchTest.table_H2 (e : Bool) (g : Leech24.SwitchTest.GroupNo) (i : Leech24.SwitchTest.LineNo) :
+  100 * (Leech24.SwitchTest.form e (Leech24.SwitchTest.line g i) - 1) = ↑(Leech24.SwitchTest.coefficient e g i)
+Leech24.SwitchTest.first :
+  (∀ (g : Leech24.SwitchTest.GroupNo), Leech24.SwitchTest.totalDeviation false g = 8) ∧
+    (∀ (g : Leech24.SwitchTest.GroupNo) (i : Leech24.SwitchTest.LineNo),
+        Leech24.SwitchTest.form false (Leech24.SwitchTest.line g i) = 102 / 100) ∧
+      ∀ (g : Leech24.SwitchTest.GroupNo),
+        Leech24.SwitchTest.form false (Leech24.SwitchTest.short g) = 98 / 100 ∧
+          ∀ (i : Leech24.SwitchTest.LineNo),
+            Leech24.SwitchTest.line g i - Leech24.SwitchTest.short g ∈ Leech24.SwitchTest.M false
+Leech24.SwitchTest.second :
+  Leech24.SwitchTest.line 0 0 - Leech24.SwitchTest.line 2 0 ∉ Leech24.SwitchTest.M true ∧
+    Leech24.SwitchTest.form true (Leech24.SwitchTest.line 1 0) = 98 / 100 ∧
+      (∀ (i : Leech24.SwitchTest.LineNo),
+          i ≠ 0 → Leech24.SwitchTest.form true (Leech24.SwitchTest.line 1 i) = 102 / 100) ∧
+        ∀ (g : Leech24.SwitchTest.GroupNo),
+          g ≠ 1 →
+            Leech24.SwitchTest.form true (Leech24.SwitchTest.short g) = 99 / 100 ∧
+              (∀ (i : Leech24.SwitchTest.LineNo),
+                  Leech24.SwitchTest.form true (Leech24.SwitchTest.line g i) = 101 / 100 ∧
+                    Leech24.SwitchTest.line g i - Leech24.SwitchTest.short g ∈ Leech24.SwitchTest.M true) ∧
+                ∀ (i : Leech24.SwitchTest.LineNo),
+                  Leech24.SwitchTest.line 1 i =
+                    (1 / 2) • ∑ j, ↑(Leech24.SwitchTest.sign g 1 i j) • Leech24.SwitchTest.line g j
+Leech24.SwitchTest.unique_short {e : Bool} {x x' : Leech24.SwitchTest.Ambient} (hx : Leech24.SwitchTest.form e x < 1)
+  (hy : Leech24.SwitchTest.form e x' ≤ 1) (h₂ : 2 • x ∈ Leech24.SwitchTest.M e) (he : x - x' ∈ Leech24.SwitchTest.M e) :
+  x = x' ∨ x = -x'
+Leech24.TripleTest.two_cosets (x : Leech24.Frame.Space) :
+  x ∈ Leech24.TripleTest.lattice ↔
+    ∃ z,
+      Leech24.TripleTest.rectangular z ∧
+        (x = Leech24.TripleTest.place z ∨ x = Leech24.TripleTest.glue + Leech24.TripleTest.place z)
+Leech24.TripleTest.minimum : Leech24.MinSq (↑Leech24.TripleTest.lattice) 4
+Leech24.TripleTest.minimum_at_glue : Leech24.q Leech24.TripleTest.glue = 4
+Leech24.TripleTest.nonzero (i : Fin 3) : ¬Leech24.SameClass Leech24.TripleTest.lattice (Leech24.TripleTest.v i) 0
+Leech24.TripleTest.separate {i j : Fin 3} (h : i ≠ j) :
+  ¬Leech24.SameClass Leech24.TripleTest.lattice (Leech24.TripleTest.v i) (Leech24.TripleTest.v j)
+Leech24.TripleTest.sum_class :
+  Leech24.SameClass Leech24.TripleTest.lattice
+    (Leech24.TripleTest.v 0 + Leech24.TripleTest.v 1 + Leech24.TripleTest.v 2) 0
+Leech24.TripleTest.signs {a b c : ℝ} (ha : a = 1 ∨ a = -1) (hb : b = 1 ∨ b = -1) (hc : c = 1 ∨ c = -1) :
+  Leech24.q (a • Leech24.TripleTest.v 0 + b • Leech24.TripleTest.v 1 + c • Leech24.TripleTest.v 2) = 16 ∧
+    a • Leech24.TripleTest.v 0 + b • Leech24.TripleTest.v 1 + c • Leech24.TripleTest.v 2 ≠ 0
+Leech24.Cert.PairData.strict_of_test {A : Leech24.Cert.PairData} {m : ℤ} {l b : ℚ} {w : ℕ} {lp lh : List ℚ}
+  (hv : A.Valid) (hc : A.strictTest w l b m lp lh = true) : A.Strict l b m
+Leech24.Cert.Angle.strict_signs : Leech24.Cert.Angle.data.Strict 4 0 0
+Leech24.Cert.Density2.strict_signs : Leech24.Cert.Density2.data.Strict 10 (64 / 25) 0
+Leech24.Cert.Lower0.strict_signs : Leech24.Cert.Lower0.data.Strict 48 (64 / 25) 0
+Leech24.Cert.Theta0.strict_signs : Leech24.Cert.Theta0.data.Strict 38 (32 / 25) 1
+Leech24.equation1.{u_1} {V : Type u_1} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+  {L E : Submodule ℤ V} [DiscreteTopology ↥L] [IsZLattice ℝ L] (hd : Module.finrank ℝ V = 24)
+  (hm : Leech24.MinSq (↑L) 4) (hc : Leech24.CoversSq (↑L) 2) (h₁ : Leech24.twice L ≤ E) (h₂ : E ≤ L) {j : ℕ}
+  (hj : j ≤ 24) (hindex : E.toAddSubgroup.relIndex L.toAddSubgroup = 2 ^ j) :
+  HasSum (fun v => Leech24.weight (Leech24.q ↑v)) (2 * (2 ^ (24 - j) - 1))
+Leech24.Radial.density_range {L : Submodule ℤ Leech24.Frame.Space} [DiscreteTopology ↥L] [IsZLattice ℝ L]
+  (hm : Leech24.MinSq (↑L) 4) (hc : Leech24.CoversSq (↑L) 2) (ha : Leech24.Radial.AngleBound L) :
+  0.85045 < Leech24.Extraction.rho L ∧ Leech24.Extraction.rho L < 1.005699
+Leech24.Tiling.bound {L : Submodule ℤ Leech24.Frame.Space} [DiscreteTopology ↥L] [IsZLattice ℝ L]
+  (hm : Leech24.MinSq (↑L) 4) (hc : Leech24.CoversSq (↑L) 2) : Leech24.Radial.AngleBound L
+Leech24.Switch.Quad.equation4 {g s a b c X Y Z : ℝ} (ht : a + b + c - s + 4 * g ≤ X + Y + Z) (hx : X ≤ b + c)
+  (hy : Y ≤ a + c) (hz : Z ≤ a + b) : 4 * g - s - a ≤ X ∧ 4 * g - s - b ≤ Y ∧ 4 * g - s - c ≤ Z
+Leech24.Switch.Quad.Tri.match_rows {r u v w X Y Z : ℝ} (h₁ : Leech24.Switch.Quad.Tri r (X + u) (Y + v) (Z + w))
+  (h₂ : Leech24.Switch.Quad.Tri r (X - u) (Y - v) (Z - w)) (hx : r < -|X| - |v| - |w|) (hy : r < -|Y| - |u| - |w|)
+  (hz : r < -|Z| - |u| - |v|) : Leech24.Switch.Quad.Tri r X Y Z
+Leech24.Switch.Quad.triangle.{u_1} {V : Type u_1} [NormedAddCommGroup V] [InnerProductSpace ℝ V] {L : Submodule ℤ V}
+  {g : ℝ} {x : Leech24.Switch.Quad V} (hm : Leech24.MinSq (↑L) 4) (h : Leech24.Switch.Quad.Good L x)
+  (hgap : Leech24.Switch.Gap L g) (hs : Leech24.Switch.Quad.shallow g x) (ht : x.total < 6 * g)
+  (hE : ¬Leech24.Switch.Quad.positive g x.E) (hO : ¬Leech24.Switch.Quad.positive g x.O) :
+  Leech24.Switch.Quad.Tri (-x.total - 4 * g) (Leech24.Switch.cross x.c x.d) (Leech24.Switch.cross x.b x.d)
+    (Leech24.Switch.cross x.b x.c)
+Leech24.Switch.Quad.equation5 {g s a b c d : ℝ} (hs : s ≤ b) (hs' : s ≤ c) (ht : a + b + c + d < 8 * g) :
+  0 < 8 * g - (a + b + c + d) ∧ 8 * g - (a + b + c + d) ≤ 4 * g - s - a + (4 * g - s - d)
+Leech24.Switch.Quad.overlap.{u_1} {V : Type u_1} [NormedAddCommGroup V] [InnerProductSpace ℝ V] {L : Submodule ℤ V}
+  {g : ℝ} {x : Leech24.Switch.Quad V} (hm : Leech24.MinSq (↑L) 4) (h : Leech24.Switch.Quad.Good L x)
+  (ht : x.total < 8 * g) {s : ℝ} (ha : s ≤ Leech24.Switch.δ x.a) (hb : s ≤ Leech24.Switch.δ x.b)
+  (hc : s ≤ Leech24.Switch.δ x.c) (hd : s ≤ Leech24.Switch.δ x.d) (ho : x.star)
+  (habc : Leech24.Switch.Quad.aim s g x.a x.b x.c) (habd : Leech24.Switch.Quad.aim s g x.a x.b x.d)
+  (hacd : Leech24.Switch.Quad.aim s g x.a x.c x.d) (hbcd : Leech24.Switch.Quad.aim s g x.b x.c x.d) :
+  x.obtuse ∧ x.edgeSum ≤ -(3 / 2) * x.total + 2 * s - 8 * g
+Leech24.Switch.Quad.negative_and_positive.{u_1} {V : Type u_1} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  {L : Submodule ℤ V} {g : ℝ} {x : Leech24.Switch.Quad V} (hm : Leech24.MinSq (↑L) 4) (h : Leech24.Switch.Quad.Good L x)
+  (hgap : Leech24.Switch.Gap L g) (ht : x.total < 8 * g) {s : ℝ} (hs : 4 * s ≤ x.total)
+  (hp : Leech24.Switch.Quad.positive g x) (hedge : x.edgeSum ≤ -(3 / 2) * x.total + 2 * s - 8 * g) :
+  Leech24.Switch.δ x.E.a ≤ -2 * g ∧ Leech24.Switch.Quad.positive g x.O
+Leech24.Switch.Quad.reverse_multiplicity.{u_1} {V : Type u_1} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  (L : Submodule ℤ V) (Y : Set (Set V)) :
+  (Leech24.Switch.Quad.inputs L Y).Finite ∧ (Leech24.Switch.Quad.inputs L Y).ncard ≤ 2
+Leech24.Switch.equation7.{u_1} {V : Type u_1} [NormedAddCommGroup V] [InnerProductSpace ℝ V] {L : Submodule ℤ V} {g : ℝ}
+  [FiniteDimensional ℝ V] [DiscreteTopology ↥L] (hd : Module.finrank ℝ V = 24) (hm : Leech24.MinSq (↑L) 4)
+  (hc : Leech24.CoversSq (↑L) 2) (hg : 0 < g) (hg' : g ≤ 8e-2) (hgap : Leech24.Switch.Gap L g) :
+  ∑ c ∈ Leech24.Switch.sources L g, Leech24.Switch.quota L g c ≤ 4048 * ↑(Leech24.Switch.receivers L g).card
+Leech24.Radial.Transfer.at_nonneg {a : Leech24.Radial.Transfer} {n : ℕ} {d u v : ℚ} (h : 0 ≤ a.atCorner n d u v) :
+  0 ≤ a.coeff.test n ↑d ↑u ↑v
+Leech24.Switch.equation8.{u_1} {V : Type u_1} [NormedAddCommGroup V] [InnerProductSpace ℝ V] {L : Submodule ℤ V} {g : ℝ}
+  [FiniteDimensional ℝ V] [DiscreteTopology ↥L] (hd : Module.finrank ℝ V = 24) (hm : Leech24.MinSq (↑L) 4)
+  (hc : Leech24.CoversSq (↑L) 2) (hg : 0 < g) (hg' : g ≤ 8e-2) (hgap : Leech24.Switch.Gap L g)
+  {a : Leech24.Switch.Coeff} (ha : a.Valid) : ∃ b, 0 ≤ b ∧ HasSum (fun v => a.radial g (Leech24.q ↑v)) b
+Leech24.Laguerre.equation9 {b : ℝ} (L : Submodule ℤ Leech24.Frame.Space) [DiscreteTopology ↥L] [IsZLattice ℝ L]
+  (t : Finset ℕ) (a : ℕ → ℝ) (hb : 0 < b) :
+  ∑' (v : ↥L), Leech24.Laguerre.phi (Leech24.Laguerre.primal t a) (Leech24.q ↑v / b) =
+    Leech24.Extraction.rho L * (b * Real.pi / Leech24.Intermediate.p₀) ^ 12 *
+      ∑' (w : ↥(Leech24.Intermediate.recip L)),
+        Leech24.Laguerre.phi (Leech24.Laguerre.primal t (Leech24.Laguerre.oddSign a))
+          (Leech24.Laguerre.stretch b * Leech24.q ↑w)
+Leech24.Radial.Plan.cost (p : Leech24.Radial.Plan) (x : ℝ) : ℝ
+Leech24.Radial.Plan.total {p : Leech24.Radial.Plan} {L : Submodule ℤ Leech24.Frame.Space} [DiscreteTopology ↥L]
+  [IsZLattice ℝ L] (h : p.Valid) (hm : Leech24.MinSq (↑L) 4) (hc : Leech24.CoversSq (↑L) 2)
+  (hg : Leech24.Switch.Gap L ↑p.gap) : ∃ z, ↑p.k * 33554430 ≤ z ∧ HasSum (fun v => p.cost (Leech24.q ↑v)) z
+Leech24.Radial.table1 {L : Submodule ℤ Leech24.Frame.Space} [DiscreteTopology ↥L] [IsZLattice ℝ L]
+  (hm : Leech24.MinSq (↑L) 4) (hc : Leech24.CoversSq (↑L) 2) (hl : 85 / 100 < Leech24.Extraction.rho L) :
+  Leech24.Extraction.DensityData L (Leech24.Extraction.rho L)
+Leech24.Extraction.DensityData.frame {L : Submodule ℤ Leech24.Frame.Space} {ρ : ℝ} [DiscreteTopology ↥L]
+  (h : Leech24.Extraction.DensityData L ρ) (hm : Leech24.MinSq (↑L) 4) (hc : Leech24.CoversSq (↑L) 2) :
+  ∃ s, 0 ≤ s ∧ s < 1 / 100 ∧ Leech24.Switch.Gap L (8 * s) ∧ Nonempty (Leech24.Extraction.Decomposition L s)
+Leech24.Extraction.shell_gap {L : Submodule ℤ Leech24.Frame.Space} [DiscreteTopology ↥L] (hm : Leech24.MinSq (↑L) 4)
+  (hc : Leech24.CoversSq (↑L) 2) : ∃ s, 0 ≤ s ∧ Leech24.Switch.Gap L (8 * s) ∧ ∃ w ∈ L, Leech24.q w = 8 * (1 - s)
+Leech24.Extraction.Prepared.equation12 {s : ℝ} {t : Leech24.Frame.Ax → ℝ} {f : Leech24.Frame.Ax → Leech24.Frame.Space}
+  (a : Leech24.Extraction.Prepared f t s) :
+  t 0 = -s ∧
+    (∀ (i : Leech24.Frame.Ax), i ≠ 0 → s ≤ t i ∧ t i < 185 / 1000) ∧
+      (∀ (i j : Leech24.Frame.Ax), i ≠ j → 2 * |inner ℝ (f i) (f j)| ≤ t i + t j) ∧
+        ∀ (x : Leech24.Frame.Space), (1 / 2 - s) * Leech24.q x ≤ Leech24.q ((Leech24.Extraction.synth f) x)
+Leech24.Extraction.Prepared.equation13 {s : ℝ} {t : Leech24.Frame.Ax → ℝ} {f : Leech24.Frame.Ax → Leech24.Frame.Space}
+  (a : Leech24.Extraction.Prepared f t s) : ∑ i, (t i.succ - s) ^ 2 ≤ 4 * s
+Leech24.Extraction.extra_lower {s : ℝ} {t : Leech24.Frame.Ax → ℝ} {f : Leech24.Frame.Ax → Leech24.Frame.Space}
+  {p : Leech24.Frame.Space} {v : ℝ} (a : Leech24.Extraction.Columns f t s) (hv : 0 ≤ v) (hp : Leech24.q p ≤ s)
+  (hn : p ≠ 0) (he : ∀ (i : Leech24.Frame.Ax), 2 * inner ℝ p (f i) = t i + s) (u : Leech24.Frame.Space) {r : ℝ}
+  (hr : 0 ≤ r) :
+  2 * r * Leech24.Extraction.proj (Leech24.Extraction.X₀ t) (Leech24.Extraction.Y₀ t) (Leech24.Extraction.Z₀ t) s -
+      r ^ 2 ≤
+    Leech24.Extraction.defect (Leech24.Extraction.adjoin f u)
+      (Leech24.Extraction.adjoin (Leech24.Extraction.c t) (2 * Leech24.Extraction.extra v))
+Leech24.Extraction.extra_upper {s z : ℝ} {t : Leech24.Frame.Ax → ℝ} {f : Leech24.Frame.Ax → Leech24.Frame.Space}
+  {u : Leech24.Frame.Space} {v : ℝ} (a : Leech24.Extraction.Columns f t s) (hv : 0 ≤ v) (hvz : v ≤ z)
+  (hn : Leech24.q u = 1 + v) (hu : ∀ (i : Leech24.Frame.Ax), 2 * |inner ℝ u (f i)| ≤ v + t i) :
+  Leech24.Extraction.defect (Leech24.Extraction.adjoin f u)
+      (Leech24.Extraction.adjoin (Leech24.Extraction.c t) (2 * Leech24.Extraction.extra v)) ≤
+    Leech24.Extraction.energy (Leech24.Extraction.X₀ t) (Leech24.Extraction.Y₀ t) (Leech24.Extraction.Z₀ t) z
+Leech24.Extraction.Columns.no_extra {s : ℝ} {t : Leech24.Frame.Ax → ℝ} {f : Leech24.Frame.Ax → Leech24.Frame.Space}
+  {p u : Leech24.Frame.Space} {v : ℝ} (a : Leech24.Extraction.Columns f t s) (hp : Leech24.q p ≤ s)
+  (he : ∀ (i : Leech24.Frame.Ax), 2 * inner ℝ p (f i) = t i + s) (m : Leech24.Frame.Ax) (hv : 0 ≤ v) (hvz : v ≤ t m)
+  (hn : Leech24.q u = 1 + v) (hu : ∀ (i : Leech24.Frame.Ax), 2 * |inner ℝ u (f i)| ≤ v + t i) : False
+Leech24.Extraction.Prepared.equation15 {s : ℝ} {t : Leech24.Frame.Ax → ℝ} {f : Leech24.Frame.Ax → Leech24.Frame.Space}
+  (a : Leech24.Extraction.Prepared f t s) (ε : Fin 23 → ℝ) (he : ∀ (i : Fin 23), |ε i| = 1) :
+  ∃ p, inner ℝ p (f 0) = 0 ∧ (∀ (i : Fin 23), 2 * inner ℝ p (f i.succ) = ε i * (t i.succ + s)) ∧ Leech24.q p ≤ s
+Leech24.Extraction.Prepared.equation16 {s : ℝ} {t : Leech24.Frame.Ax → ℝ} {f : Leech24.Frame.Ax → Leech24.Frame.Space}
+  (a : Leech24.Extraction.Prepared f t s) : ∑ i, Leech24.Extraction.price s (t i) ≤ 4 * s
+Leech24.Extraction.Prepared.equation18 {s : ℝ} {t : Leech24.Frame.Ax → ℝ} {f : Leech24.Frame.Ax → Leech24.Frame.Space}
+  (a : Leech24.Extraction.Prepared f t s) :
+  Leech24.Frame.frobSq (Leech24.Extraction.synth f) - Leech24.Extraction.tr t ^ 2 / 24 < 546 / 1000 ∧
+    ‖Leech24.Frame.err (Leech24.Extraction.synth f)‖ < 3 / 4 ∧
+      ∀ (x : Leech24.Frame.Space),
+        49 / 100 * Leech24.q x ≤ Leech24.q ((Leech24.Extraction.synth f) x) ∧
+          Leech24.q ((Leech24.Extraction.synth f) x) ≤ 7 / 4 * Leech24.q x
+Leech24.Projection.card_data.{u_1, u_2} {V : Type u_1} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  {D N : Submodule ℤ V} {X : Type u_2} [AddCommGroup X] [Fintype X] (p : Leech24.Projection D N X)
+  (he : Leech24.EvenSq ↑D) :
+  ∃ d ℓ,
+    Fintype.card ↥(Leech24.twoPart X) = 2 ^ d ∧
+      p.lifts.radical.card = 2 ^ ℓ ∧ 2 ^ d ∣ Fintype.card X ∧ ℓ ≤ d ∧ (d + ℓ) % 2 = 0
+Leech24.Table.covers_every_parameter {j : ℕ} {t : ℝ} (he : j % 2 = 0) (hj : j ≤ 18) (hl : 0 ≤ t) (hu : t ≤ 80) :
+  ∃ b ∈ Leech24.Table.rows, Leech24.Table.Covers b j t
+Leech24.Representatives.equation21.{u_1, u_2, u_3} {V : Type u_1} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  {ι : Type} [Fintype ι] {C : Leech24.Coordinates V ι} {A : Leech24.Gaussian.Change ι} {z : ι → ℂ} {D N : Submodule ℤ V}
+  {G : Type u_2} {X : Type u_3} [AddCommGroup G] [AddCommGroup X] {T : Leech24.TwoLifts D G}
+  {R : Leech24.Representatives T X} [Fintype X] (p : R.Transversal N) (e : C.Enumerates A ↑D) (he : Leech24.EvenSq ↑D)
+  (hz : Leech24.Gaussian.good z) (hc : Fintype.card ι = 24) (hv : Leech24.Gaussian.volumeFactor A = 2) :
+  ∃ s,
+    HasSum (R.term (Leech24.dualWeight C z)) s ∧
+      Leech24.theta C z N = ↑Real.pi ^ 12 / (2 * Leech24.Gaussian.rootDet z) * s
+Leech24.Intermediate.Choice.equation23 {L : Submodule ℤ Leech24.Frame.Space} [DiscreteTopology ↥L] [IsZLattice ℝ L]
+  {s : ℝ} {e : Leech24.Extraction.Decomposition L s} {B : Leech24.Frame.BCode} {d ℓ : ℕ}
+  (a : Leech24.Intermediate.Choice e d ℓ B) (hm : Leech24.MinSq (↑L) 4) (hc : Leech24.CoversSq (↑L) 2) :
+  HasSum (fun v => Leech24.weight (Leech24.q ↑v)) (2 * (2 ^ (24 - (d + ℓ)) - 1))
+Leech24.Intermediate.Choice.equation24 {b b' : OrthonormalBasis Leech24.Frame.Ax ℝ Leech24.Frame.Space}
+  {r : Leech24.Frame.Ax → ℝ} {a : ℝ} {L : Submodule ℤ Leech24.Frame.Space} [DiscreteTopology ↥L] [IsZLattice ℝ L]
+  {s : ℝ} {e : Leech24.Extraction.Decomposition L s} {B : Leech24.Frame.BCode} {d ℓ : ℕ}
+  (c : Leech24.Intermediate.Choice e d ℓ B) (hg : Leech24.Extraction.Diagonalizes (↑e.P.toLinearEquiv) b r)
+  (hb : ⇑b' = Leech24.Intermediate.scaled e.P b r) (ha : 0 < a) (f : ℝ) :
+  Leech24.Intermediate.amplitude L a f ≤
+    (2 * Leech24.Extraction.rho L * (1 / 2 ^ ((d + ℓ) / 2)) * (a / Leech24.Intermediate.p₀) ^ 12 *
+        ∏ i, Leech24.Intermediate.fourth a f (r i)) *
+      Leech24.Intermediate.thetaForm b' (Leech24.Intermediate.profile a f r)
+        ↑(Leech24.Intermediate.recip (Leech24.Intermediate.E L B))
+Leech24.Intermediate.Choice.equation25 {b : OrthonormalBasis Leech24.Frame.Ax ℝ Leech24.Frame.Space}
+  {r : Leech24.Frame.Ax → ℝ} {a : ℝ} {L : Submodule ℤ Leech24.Frame.Space} [DiscreteTopology ↥L] [IsZLattice ℝ L]
+  {s : ℝ} {e : Leech24.Extraction.Decomposition L s} {B : Leech24.Frame.BCode} {d ℓ : ℕ}
+  (c : Leech24.Intermediate.Choice e d ℓ B) (hg : Leech24.Extraction.Diagonalizes (↑e.P.toLinearEquiv) b r) (ha : 0 < a)
+  (f : ℝ) :
+  Leech24.Intermediate.amplitude L a f ≤
+    (2 * 2 ^ ((d + ℓ) / 2) * ((a ^ 2 + f ^ 2) / (8 * Real.pi * Leech24.Intermediate.p₀)) ^ 12 *
+        ∏ i, Leech24.Intermediate.fourth a f (r i)) *
+      Leech24.Intermediate.thetaReal (↑(Leech24.Intermediate.E L B)) (Leech24.Intermediate.scalar a f)
+Leech24.Intermediate.Choice.equation26 {b : OrthonormalBasis Leech24.Frame.Ax ℝ Leech24.Frame.Space}
+  {r : Leech24.Frame.Ax → ℝ} {a τ : ℝ} {L : Submodule ℤ Leech24.Frame.Space} [DiscreteTopology ↥L] [IsZLattice ℝ L]
+  {s : ℝ} {e : Leech24.Extraction.Decomposition L s} {B : Leech24.Frame.BCode} {d ℓ : ℕ}
+  (c : Leech24.Intermediate.Choice e d ℓ B) (hg : Leech24.Extraction.Diagonalizes (↑e.P.toLinearEquiv) b r) (ha : 0 < a)
+  (f : ℝ) (ht : 0 < τ) :
+  Leech24.Intermediate.amplitude L a f ≤
+    (Real.pi / Leech24.Intermediate.p₀) ^ 12 * 2 ^ ((d + ℓ) / 2) / 2048 *
+        Leech24.Intermediate.thetaReal (↑(Leech24.Intermediate.E L B)) τ *
+      ∏ i, Leech24.Intermediate.direction a f τ (r i)
+Leech24.Radial.Spectrum.Valid.hasSum {G : List Leech24.Radial.Tone} (h : Leech24.Radial.Spectrum.Valid G)
+  (L : Submodule ℤ Leech24.Frame.Space) [DiscreteTopology ↥L] [IsZLattice ℝ L] :
+  HasSum (fun v => Leech24.Radial.gstar G (Leech24.q ↑v)) (Leech24.Radial.Spectrum.value G L)
+Leech24.Radial.Spectrum.Valid.upper {G : List Leech24.Radial.Tone} (h : Leech24.Radial.Spectrum.Valid G)
+  (L : Submodule ℤ Leech24.Frame.Space) : Leech24.Radial.Spectrum.value G L ≤ Leech24.Radial.Spectrum.bound G L
+Leech24.Auxiliary.Source.equation29 {A : Leech24.Cert.PairData} {D : Submodule ℤ Leech24.Frame.Space}
+  [DiscreteTopology ↥D] [IsZLattice ℝ D] {j : ℕ} {ρ : ℝ} {R : Leech24.Auxiliary.Recipe}
+  (h : Leech24.Auxiliary.Source D j ρ) (he : R.Verified A) (hc : Leech24.Auxiliary.ready R A j = true) :
+  Leech24.Auxiliary.mixture D R.l / ρ ≤ ↑(Leech24.Auxiliary.bound R A j)
+Leech24.Radial.tangent {r z y a b : ℝ} (hr : 0 < r) (hy : 0 < y) (hz : Real.log (1.282678 * r) ≤ z)
+  (ha : a * r ≤ 2 * (1 - Leech24.Angle.τ * z) + Leech24.Angle.τ)
+  (hb : 1 - Leech24.Angle.τ * z + Leech24.Angle.τ ≤ b * r ^ 2) (hn : 0 ≤ 1 - Leech24.Angle.τ * z + Leech24.Angle.τ) :
+  (a - b * y) * y ≤ 1 - Leech24.Angle.τ * Real.log (1.282678 * y)
+Leech24.Radial.Slope.bound {L : Submodule ℤ Leech24.Frame.Space} [DiscreteTopology ↥L] [IsZLattice ℝ L]
+  {m : Leech24.Radial.Slope} (ht : m.test = true) (ha : Leech24.Radial.AngleBound L) :
+  ↑m.alpha - ↑m.beta * Leech24.Extraction.rho L ≤ Leech24.Radial.edgeMass L
+Leech24.Radial.WindowFit.point {x : ℝ} {G : List Leech24.Radial.Tone} {p : Leech24.Radial.Plan}
+  {A : Leech24.Cert.PairData} {c : ℚ} (h : Leech24.Radial.WindowFit p A G c) (hl : 4 ≤ x) (hu : x ≤ 48)
+  (hg : x - 8 ≤ -↑p.gap ∨ ↑p.gap ≤ x - 8) :
+  Leech24.Laguerre.phi A.primal x + p.cost x + ↑c * Leech24.Angle.radialW x ≤ Leech24.Radial.gstar G x
+Leech24.Cert.PairData.Good (A : Leech24.Cert.PairData) (l b : ℚ) (m : ℤ) : Prop
+Leech24.Cert.PairData.Strict (A : Leech24.Cert.PairData) (l b : ℚ) (m : ℤ) : Prop
+Leech24.Radial.WindowFit.eq32 {G : List Leech24.Radial.Tone} {p : Leech24.Radial.Plan} {A : Leech24.Cert.PairData}
+  {c : ℚ} {L : Submodule ℤ Leech24.Frame.Space} [DiscreteTopology ↥L] [IsZLattice ℝ L]
+  (h : Leech24.Radial.WindowFit p A G c) (hv : Leech24.Radial.Spectrum.Valid G) (hm : Leech24.MinSq (↑L) 4)
+  (hc : Leech24.CoversSq (↑L) 2) (hg : Leech24.Switch.Gap L ↑p.gap) (hh : 0 ≤ A.H 0) {a b : ℝ}
+  (ht : a - b * Leech24.Extraction.rho L ≤ Leech24.Radial.edgeMass L) :
+  ↑(Leech24.Radial.Spectrum.offset G) - A.P 0 + ↑p.k * 33554430 + ↑c * a +
+      Leech24.Extraction.rho L *
+        (A.H 0 - ↑c * b - ↑(Leech24.Radial.Spectrum.tail G) * (4 * Leech24.Intermediate.p₁) ^ 12 * 2) ≤
+    Leech24.Radial.Spectrum.value G L
+Leech24.Radial.LowerData.conclusion {G : List Leech24.Radial.Tone} {p : Leech24.Radial.Plan} {A : Leech24.Cert.PairData}
+  {c : ℚ} {m : Leech24.Radial.Slope} {b : ℕ} {L : Submodule ℤ Leech24.Frame.Space} [DiscreteTopology ↥L]
+  [IsZLattice ℝ L] (h : Leech24.Radial.LowerData p A G c m b) (hf : Leech24.Radial.WindowFit p A G c)
+  (ht : m.test = true) (hm : Leech24.MinSq (↑L) 4) (hc : Leech24.CoversSq (↑L) 2) (ha : Leech24.Radial.AngleBound L)
+  (hg : Leech24.Switch.Gap L ↑p.gap) : ↑b / 100000 ≤ Leech24.Radial.Spectrum.value G L / Leech24.Extraction.rho L
+Leech24.Radial.Spectrum.Valid.tail_le {x : ℝ} {G : List Leech24.Radial.Tone} (h : Leech24.Radial.Spectrum.Valid G)
+  (hx : 48 ≤ x) : |Leech24.Radial.gstar G x| ≤ ↑(Leech24.Radial.Spectrum.tail G) * Real.exp (-(1 / 4) * x)
+Leech24.Radial.lower_data {G : List Leech24.Radial.Tone} {p : Leech24.Radial.Plan} {A : Leech24.Cert.PairData} {c : ℚ}
+  {m : Leech24.Radial.Slope} {b : ℕ} (hc : Leech24.Radial.lowerTest p A G c m b = true) :
+  Leech24.Radial.LowerData p A G c m b
+Leech24.Angle.Diagram.D_nonneg (P : Leech24.Angle.Diagram) : 0 ≤ P.D
+Leech24.Angle.Diagram.D_le (P : Leech24.Angle.Diagram) : P.D ≤ 1
+Leech24.Angle.Diagram.H₂_le (P : Leech24.Angle.Diagram) : P.H₂ ≤ 2 * P.D
+Leech24.Angle.Diagram.ea_δ (P : Leech24.Angle.Diagram) : Leech24.Angle.ea P.δ = -P.D / 24
+Leech24.Angle.Diagram.δ_H (P : Leech24.Angle.Diagram) : (Leech24.Angle.ea fun i j => P.δ i j * P.H i j) = P.H₂ / 12
+Leech24.Dirichlet.v_formula.{u_2} {V : Type u_2} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+  [MeasurableSpace V] [BorelSpace V] (F : (Fin 24 → ℝ) ≃ₗ[ℝ] V) :
+  MeasureTheory.volume.real (Leech24.Dirichlet.wedge F) =
+    MeasureTheory.volume.real (⇑F '' Leech24.Dirichlet.simplex (Fin 24)) * Leech24.Dirichlet.regularV *
+      ∫ (v : ↑(Metric.sphere 0 1)),
+        (Leech24.Angle.Vertex.C * Leech24.q (F (Leech24.Dirichlet.u v)) / Leech24.Dirichlet.den 1 1 v) ^
+          (-12) ∂Leech24.Dirichlet.refLaw (Fin 24) 12 (1 / 2)
+Leech24.Dirichlet.e_formula.{u_2} {V : Type u_2} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+  [MeasurableSpace V] [BorelSpace V] (F : (Fin 23 → ℝ) ≃ₗ[ℝ] V) :
+  MeasureTheory.volume.real (Leech24.Dirichlet.wedge F) =
+    MeasureTheory.volume.real (⇑F '' Leech24.Dirichlet.simplex (Fin 23)) * Leech24.Dirichlet.regularE *
+      ∫ (v : ↑(Metric.sphere 0 1)),
+        (Leech24.q (F (Leech24.Dirichlet.u v)) / Leech24.Dirichlet.den (24 / 25) (1 / 2) v) ^
+          (-Leech24.Angle.p) ∂Leech24.Dirichlet.refLaw (Fin 23) (23 / 2) (2 / 3)
+Leech24.Angle.Diagram.vertex_A3.{u_1} (P : Leech24.Angle.Diagram) {Ω : Type u_1} [MeasurableSpace Ω]
+  {ν : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure ν] {μ : ℝ} {i : Leech24.Angle.Node}
+  (M : Leech24.Angle.Moments ν (Leech24.Angle.others i) (μ / 24) (Leech24.Angle.Vertex.ξ μ / 24))
+  (hz : ∀ᵐ (t : Ω) ∂ν, 0 < M.ratio (P.vGram i) t)
+  (hi : MeasureTheory.Integrable (fun t => P.vProd i * M.ratio (P.vGram i) t ^ (-12)) ν) {A : ℝ} (ha : 0 < A)
+  (he : A = ∫ (t : Ω), P.vProd i * M.ratio (P.vGram i) t ^ (-12) ∂ν) : P.vertexRaw μ i ≤ Real.log A
+Leech24.Angle.Diagram.vertex_A4a (P : Leech24.Angle.Diagram) {μ : ℝ} (hμ : Leech24.Angle.Vertex.Good μ)
+  {A : Leech24.Angle.Nodes} (hA : ∀ (i : Leech24.Angle.Node), 0 < A i)
+  (ha : ∀ (i : Leech24.Angle.Node), P.vertexRaw μ i ≤ Real.log (A i)) : P.vertex₁ ≤ Real.log (Leech24.Angle.av A)
+Leech24.Angle.Diagram.vertex_A4b (P : Leech24.Angle.Diagram) {μ : ℝ} (hμ : Leech24.Angle.Vertex.Good μ)
+  {A : Leech24.Angle.Nodes} (hA : ∀ (i : Leech24.Angle.Node), 0 < A i)
+  (ha : ∀ (i : Leech24.Angle.Node), P.vertexRaw μ i ≤ Real.log (A i)) : P.vertex₂ ≤ Real.log (Leech24.Angle.av A)
+Leech24.Angle.Diagram.vertex_A5 (P : Leech24.Angle.Diagram) {μ : ℝ} (hμ : Leech24.Angle.Vertex.Good μ)
+  (i : Leech24.Angle.Node) : P.vertexLocal μ i ≤ P.vertexRaw μ i
+Leech24.Angle.Diagram.edge_A6.{u_1} (P : Leech24.Angle.Diagram) {i j : Leech24.Angle.Node} {Ω : Type u_1}
+  [MeasurableSpace Ω] {ν : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure ν] (h : i ≠ j)
+  (e : Leech24.Angle.EdgeMom) (M : Leech24.Angle.Moments ν (Leech24.Angle.rest i j) (e.α / 23) (e.β / 23)) {z : Ω → ℝ}
+  (hz : ∀ᵐ (t : Ω) ∂ν, 0 < z t) (hp : ∀ᵐ (t : Ω) ∂ν, z t ≤ M.ratio (P.eScaled i j) t)
+  (hi : MeasureTheory.Integrable (fun t => P.eValue i j (z t)) ν) :
+  P.edgeLower e.k e.c e.j₀ i j ≤ ∫ (t : Ω), P.eValue i j (z t) ∂ν
+Leech24.Frame.equation_B0.{u_1} {V : Type u_1} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  {N : Submodule ℤ Leech24.Frame.Space} {F : Leech24.Frame.Space →ₗ[ℝ] V} (hN : Leech24.Frame.ExactGrid N)
+  (hF : Leech24.Frame.LargeImage N F) (h : Leech24.Frame.MetricWindow F) (i : Leech24.Frame.Ax)
+  (s : Finset Leech24.Frame.Ax) (hs : i ∉ s) :
+  4 * ∑ j ∈ s, inner ℝ (F (Leech24.Frame.basisVec i)) (F (Leech24.Frame.basisVec j)) ^ 2 ≤
+    Leech24.Frame.rowLimit s.card (Leech24.Frame.extra F i)
+Leech24.Frame.ExactGrid.criterion {N : Submodule ℤ Leech24.Frame.Space} {p : ℤ} {g : Leech24.Frame.Space}
+  {r : Leech24.Frame.ZVec} (hN : Leech24.Frame.ExactGrid N) (hp : Odd p) (hg : g ∈ N) (hr : p • g = Leech24.Frame.iv r)
+  (he : 2 ∣ Leech24.Frame.tot r) (k : ℤ) (c : ↥(Leech24.Frame.code N)) (a : Leech24.Frame.ZVec) :
+  Leech24.Frame.fiber g k c (Leech24.Frame.divide p a) ↔ Leech24.Frame.Legal p k r c a
+Leech24.Frame.ExactGrid.onto_lifts {N : Submodule ℤ Leech24.Frame.Space} {p : ℤ} {g x : Leech24.Frame.Space}
+  {r : Leech24.Frame.ZVec} (hN : Leech24.Frame.ExactGrid N) (hp : Odd p) (hg : g ∈ N) (hr : p • g = Leech24.Frame.iv r)
+  (he : 2 ∣ Leech24.Frame.tot r) (k : ℤ) (c : ↥(Leech24.Frame.code N)) (hx : Leech24.Frame.fiber g k c x) :
+  ∃ a, Leech24.Frame.Legal p k r c a ∧ Leech24.Frame.divide p a = x
+Leech24.Frame.equation_B2 {N : Submodule ℤ Leech24.Frame.Space} {p k : ℤ} {g u v : Leech24.Frame.Space}
+  {c d : ↥(Leech24.Frame.code N)} (hN : Leech24.Frame.ExactGrid N) (hd : Leech24.Frame.DistanceEight N)
+  (hs : Leech24.Frame.SelfOrth N) (hm : Leech24.MinSq (↑N) (8 / 7)) (hp : Leech24.Frame.Small p)
+  (hg : Leech24.Frame.OrderGrid g p) (hl : 1 ≤ k) (hk : 2 * k < p) (hu : Leech24.Frame.fiber g k c u)
+  (hv : Leech24.Frame.fiber g k d v) (hne : u ≠ v) (he : Leech24.q u = Leech24.q v) :
+  Leech24.integral (Leech24.q (u - v)) ∧ 2 ≤ Leech24.q (u - v) ∧ Leech24.q (u - v) ≤ 4 * Leech24.q u - 8 / 7
+Leech24.Frame.OddData.capacity.{u_1} {V : Type u_1} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  {N : Submodule ℤ Leech24.Frame.Space} {F : Leech24.Frame.Space →ₗ[ℝ] V} {p k : ℤ} {g : Leech24.Frame.Space}
+  {r : Leech24.Frame.ZVec} {s : ℕ} (h : Leech24.Frame.OddData N F p g r) (hl : 1 ≤ k) (hk : 2 * k < p)
+  (hu : s ≤ Leech24.Frame.cutoff p) : ∑ c, (Leech24.Frame.allowed p k r c s).card ≤ Leech24.Frame.layerLimit p s
+Leech24.Frame.OddData.rate.{u_1} {V : Type u_1} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  {N : Submodule ℤ Leech24.Frame.Space} {F : Leech24.Frame.Space →ₗ[ℝ] V} {p : ℤ} {g : Leech24.Frame.Space}
+  {r : Leech24.Frame.ZVec} {D : Leech24.Frame.Parts} {σ : Finset Leech24.Frame.Ax} {C : Leech24.Frame.BCode} {t : ℕ}
+  (h : Leech24.Frame.OddData N F p g r) (he : Leech24.Frame.Oriented p r (D.labels p) σ) (hC : C ≤ Leech24.Frame.code N)
+  (ht : Leech24.Frame.ShortMode C D t) (a : Leech24.Frame.Rate) (ha : Leech24.Frame.Rate.valid p a = true) :
+  ∑ c, Leech24.Frame.Rate.tariff { p := p, n := D.sizes, t := t } (Leech24.Frame.toKind D σ hC c) a ≤
+    Leech24.Frame.Rate.ceiling p a
+Leech24.Frame.profile_count {N : Submodule ℤ Leech24.Frame.Space} {p : ℤ} {r l : Leech24.Frame.ZVec}
+  {σ : Finset Leech24.Frame.Ax} {s : ℕ} (hp : Leech24.Frame.Small p) (he : Leech24.Frame.Oriented p r l σ)
+  (hN : Leech24.Frame.ExactGrid N) (hs : s ≤ Leech24.Frame.cutoff p) (k : ℤ) (c : ↥(Leech24.Frame.code N)) :
+  (Leech24.Frame.overSet p (Leech24.Frame.baseVec p k l ↑c) Finset.univ).count p (Leech24.Frame.bitH σ c) s ≤
+    ↑(Leech24.Frame.allowed p k r c s).card
+Leech24.Frame.equation_B4.{u_1} {V : Type u_1} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  {N : Submodule ℤ Leech24.Frame.Space} {F : Leech24.Frame.Space →ₗ[ℝ] V} (hN : Leech24.Frame.ExactGrid N)
+  (hF : Leech24.Frame.LargeImage N F) (x : Leech24.Frame.Space) :
+  Leech24.Frame.dev F x ≤ (∑ i, |x i|) * ∑ i, Leech24.Frame.extra F i * |x i|
+Leech24.Frame.stripe_upper.{u_1} {V : Type u_1} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  {N : Submodule ℤ Leech24.Frame.Space} {F : Leech24.Frame.Space →ₗ[ℝ] V} (hN : Leech24.Frame.ExactGrid N)
+  (hF : Leech24.Frame.LargeImage N F) (s : Finset Leech24.Frame.Ax) (a : Leech24.Frame.Word) :
+  Leech24.q (F (Leech24.Frame.stripe s a)) ≤ ↑s.card + ↑s.card * Leech24.Frame.cost F s
+Leech24.Frame.equation_B5.{u_1} {V : Type u_1} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  {F : Leech24.Frame.Space →ₗ[ℝ] V} (hF : Leech24.Frame.MetricWindow F) (c : Leech24.Frame.Word) {j : ℝ}
+  (hj : ↑(Leech24.Frame.wt c) = j) (hp : 0 < j) :
+  (∑ i ∈ Leech24.Frame.supp c, Leech24.q (F (Leech24.Frame.eighth c + Leech24.Frame.basisVec i))) / j ≤
+    (3 + j) / 8 + 1 / 4 + Leech24.Frame.dev F (Leech24.Frame.affinePoint c (1 / 2 - j⁻¹)) + 1.255 / j
+Leech24.Frame.corrected_mean.{u_1} {V : Type u_1} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  {N : Submodule ℤ Leech24.Frame.Space} {F : Leech24.Frame.Space →ₗ[ℝ] V} {c d : Leech24.Frame.Word}
+  (hN : Leech24.Frame.ExactGrid N) (hF : Leech24.Frame.LargeImage N F) (hf : Leech24.Frame.frobSq F ≤ (3 / 4) ^ 2)
+  (hb : Leech24.Frame.budget F ≤ 3 / 4)
+  (hx : Leech24.Frame.ModIn N ((Leech24.Frame.signIso d) (Leech24.Frame.eighth c)))
+  (hn : (Leech24.Frame.signIso d) (Leech24.Frame.eighth c) ∉ N) {j : ℝ} (hj : ↑(Leech24.Frame.wt c) = j) (hp : 0 < j) :
+  j - 1 / 2 ≤ j * Leech24.q ((Leech24.Frame.orient F d) (Leech24.Frame.affinePoint c (1 / 2 - j⁻¹)))
+Leech24.Frame.ExactGrid.projected_count {N : Submodule ℤ Leech24.Frame.Space} (hN : Leech24.Frame.ExactGrid N) (p k : ℤ)
+  (r : Leech24.Frame.ZVec) (c : ↥(Leech24.Frame.code N)) (n : ℕ) :
+  (Leech24.Frame.projected p k r c).coeff n = ↑(Leech24.Frame.allowed p k r c n).card
+Leech24.Frame.ExactGrid.equation_B6 {N : Submodule ℤ Leech24.Frame.Space} {p : ℤ} {r : Leech24.Frame.ZVec}
+  {g : Leech24.Frame.Space} {n : ℕ} (hN : Leech24.Frame.ExactGrid N) (hp : Leech24.Frame.Small p) (hg : g ∈ N)
+  (hr : p • g = Leech24.Frame.iv r) (he : 2 ∣ Leech24.Frame.tot r) (k : ℤ) (c : ↥(Leech24.Frame.code N))
+  (hn : n ≤ Leech24.Frame.cutoff p) :
+  (Leech24.Frame.projected p k r c).coeff n = ↑(Nat.card ↑(Leech24.Frame.layer g p k c n))
+Leech24.Frame.effective_balance (C : Leech24.Frame.BCode) :
+  ∑ c, (2 * ↑(Leech24.Frame.supp ↑c).card - ↑(Leech24.Frame.effective C).card) = 0
+Leech24.Hole.shell.{u_1, u_2, u_3} {V : Type u_1} [NormedAddCommGroup V] [InnerProductSpace ℝ V] {L : Submodule ℤ V}
+  {J : Type u_2} {I : Type u_3} [Fintype I] (A : Leech24.Hole L J I) [Nonempty J] [Nonempty I] {x : V}
+  (hm : Leech24.MinSq (↑L) 4) (hev : Leech24.EvenSq ↑L) (hx : A.center + x ∈ L)
+  (hout : ∀ (j : J) (i : I), x ≠ A.y j i) :
+  ∃ k m,
+    1 ≤ k ∧
+      Leech24.q x = 2 + 2 * ↑k / ↑(Fintype.card I) ∧
+        (∀ (j : J), ∑ i, m j i = k) ∧ ∀ (j : J) (i : I), inner ℝ x (A.y j i) = ↑k / ↑(Fintype.card I) - ↑(m j i)
+Leech24.Cycles.cycle_shift {r n : ℕ} [NeZero n] {T : Leech24.Frame.Space ≃L[ℝ] Leech24.Frame.Space}
+  {A : Leech24.Hole Leech24.Frame.Standard.Λ (Fin r) (Fin n)} [NeZero r] (h : Leech24.Cycles.IsGram A.y)
+  (S : Leech24.Rigidity.Strain T) {w : Fin r → Fin n → ℝ} (hn : ∀ (a : Fin r) (i : Fin n), 0 ≤ w a i)
+  (hc : Leech24.Hole.cost w < 2 / ↑n * (S.J - (↑n + 1) * 2.3))
+  (hs : ∀ (a : Fin r) (i : Fin n), Leech24.Cycles.lap (w a) i < Leech24.Cycles.loss S A a i) :
+  ¬Leech24.Rigidity.DeformedCover T
+Leech24.Hole.displacement.{u_1, u_2, u_3} {V : Type u_1} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  {L : Submodule ℤ V} {J : Type u_2} {I : Type u_3} [Fintype J] [Fintype I] (A : Leech24.Hole L J I) [CompleteSpace V]
+  (P : V ≃L[ℝ] V) (μ : ℝ) (w : J → I → ℝ) : ∃ u, ∀ (x : V), 2 * inner ℝ (P x) u = μ * A.response w x
+Leech24.Hole.exterior_identity.{u_1} {V : Type u_1} [NormedAddCommGroup V] [InnerProductSpace ℝ V] {n μ h ε W R : ℝ}
+  (hn : n ≠ 0) (hμ : μ ≠ 0) (x y u : V) (k : ℕ) (hx : Leech24.q x = 2 + 2 * ↑k / n)
+  (hu : 2 * inner ℝ y u = μ * (↑k * W - R)) :
+  Leech24.q (y - u) - 2 - ε * μ =
+    Leech24.q u + (Leech24.q y - (1 - h * μ) * Leech24.q x) +
+      μ * (↑k * (Leech24.Hole.budget n μ h - W - ε) + (↑k - 1) * (2 * h + ε) + R)
+Leech24.Hole.exterior_margin.{u_1, u_2, u_3} {V : Type u_1} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  {L : Submodule ℤ V} {J : Type u_2} {I : Type u_3} [Fintype J] [Fintype I] (A : Leech24.Hole L J I) [Nonempty J]
+  [Nonempty I] (P : V ≃L[ℝ] V) {μ h ε : ℝ} {u : V} {w : J → I → ℝ} (hm : Leech24.MinSq (↑L) 4) (he : Leech24.EvenSq ↑L)
+  (hμ : 0 < μ) (hh : 0 ≤ h) (hε : 0 ≤ ε) (hP : ∀ (x : V), (1 - h * μ) * Leech24.q x ≤ Leech24.q (P x))
+  (hw : ∀ (j : J) (i : I), 0 ≤ w j i) (hc : Leech24.Hole.cost w < Leech24.Hole.budget (↑(Fintype.card I)) μ h - ε)
+  (hu : ∀ (x : V), 2 * inner ℝ (P x) u = μ * A.response w x) {x : V} (hx : A.center + x ∈ L)
+  (hout : ∀ (j : J) (i : I), x ≠ A.y j i) :
+  0 < μ * (Leech24.Hole.budget (↑(Fintype.card I)) μ h - Leech24.Hole.cost w - ε) ∧
+    μ * (Leech24.Hole.budget (↑(Fintype.card I)) μ h - Leech24.Hole.cost w - ε) ≤ Leech24.q (P x - u) - 2 - ε * μ
+Leech24.Cycles.Checked.large {n : ℕ} [NeZero n] {d : Fin n → ℝ} {F : Leech24.Cycles.Form} {X : Leech24.Cycles.Atlas n}
+  (h : Leech24.Cycles.Checked X F) (hl : ∀ (i : Fin n), -4.6 ≤ d i) (hz : Leech24.Cycles.mean d ≤ 0) :
+  F.level < F.score d
+Leech24.Cycles.Checked.solution {n : ℕ} [NeZero n] {d : Fin n → ℝ} {F : Leech24.Cycles.Form}
+  {X : Leech24.Cycles.Atlas n} (h : Leech24.Cycles.Checked X F) (hl : ∀ (i : Fin n), -4.6 ≤ d i)
+  (hz : 0 < Leech24.Cycles.mean d) : Leech24.Cycles.StrictSolution d (F.score d)
+Leech24.Cycles.Checked.positive {n : ℕ} [NeZero n] {d : Fin n → ℝ} {F : Leech24.Cycles.Form}
+  {X : Leech24.Cycles.Atlas n} (h : Leech24.Cycles.Checked X F) (hl : ∀ (i : Fin n), -4.6 ≤ d i) : 0 < F.score d
+Leech24.Cycles.Checked.no_cover {r n : ℕ} [NeZero n] {T : Leech24.Frame.Space ≃L[ℝ] Leech24.Frame.Space}
+  {S : Leech24.Rigidity.Strain T} {A : Leech24.Hole Leech24.Frame.Standard.Λ (Fin r) (Fin n)} {F : Leech24.Cycles.Form}
+  {X : Leech24.Cycles.Atlas n} [NeZero r] (h : Leech24.Cycles.Checked X F) (hg : Leech24.Cycles.IsGram A.y)
+  (hl : Leech24.Cycles.totalCharge F S A < F.level)
+  (hu : Leech24.Cycles.totalCharge F S A < 2 / ↑n * (S.J - (↑n + 1) * 2.3)) : ¬Leech24.Rigidity.DeformedCover T
+Leech24.Cycles.Checked.barrier {r n : ℕ} [NeZero n] {T : Leech24.Frame.Space ≃L[ℝ] Leech24.Frame.Space}
+  {A : Leech24.Hole Leech24.Frame.Standard.Λ (Fin r) (Fin n)} {F : Leech24.Cycles.Form} {X : Leech24.Cycles.Atlas n}
+  [NeZero r] (h : Leech24.Cycles.Checked X F) (hg : Leech24.Cycles.IsGram A.y) (hc : Leech24.Rigidity.DeformedCover T)
+  (S : Leech24.Rigidity.Strain T) : min F.level (2 / ↑n * (S.J - (↑n + 1) * 2.3)) ≤ Leech24.Cycles.totalCharge F S A
+Leech24.Symmetry.equation_C6 {d w : Leech24.Frame.Ax → ℝ} (b u : Leech24.Symmetry.OB) (hd : ∑ i, d i = 0)
+  (hw : ∑ i, w i = 0) :
+  have ξ := Leech24.Symmetry.stat (Leech24.Symmetry.diagonals (Leech24.Symmetry.bil b d) u) w;
+  Leech24.Symmetry.av ξ = 0 ∧
+    (Leech24.Symmetry.av fun g => ξ g ^ 2) = Leech24.Rigidity.specPow d 2 * Leech24.Rigidity.specPow w 2 / 299 ∧
+      (Leech24.Symmetry.av fun g => ξ g ^ 3) =
+          Leech24.Symmetry.cThree * Leech24.Rigidity.specPow d 3 * Leech24.Rigidity.specPow w 3 ∧
+        (Leech24.Symmetry.av fun g => ξ g ^ 4) =
+          3 * Leech24.Rigidity.specPow d 2 ^ 2 * Leech24.Rigidity.specPow w 2 ^ 2 / (299 * (299 + 2)) +
+            Leech24.Symmetry.cFour *
+                (Leech24.Rigidity.specPow d 4 - Leech24.Symmetry.alpha * Leech24.Rigidity.specPow d 2 ^ 2) *
+              (Leech24.Rigidity.specPow w 4 - Leech24.Symmetry.alpha * Leech24.Rigidity.specPow w 2 ^ 2)
+Leech24.SpectrumGrid.mean_p7_3 (d : Leech24.Frame.Ax → ℝ) :
+  Leech24.Symmetry.theory 4 7 Leech24.Symmetry.data7 Leech24.Cycles.Cert7_3.form d =
+    (Leech24.SpectrumGrid.price Leech24.SpectrumGrid.Choice.p7_3).real.value d
+Leech24.SpectrumGrid.mean_p9_18 (d : Leech24.Frame.Ax → ℝ) :
+  Leech24.Symmetry.theory 3 9 Leech24.Symmetry.data9 Leech24.Cycles.Cert9_18.form d =
+    (Leech24.SpectrumGrid.price Leech24.SpectrumGrid.Choice.p9_18).real.value d
+Leech24.Rigidity.caps_of {b : OrthonormalBasis Leech24.Frame.Ax ℝ Leech24.Frame.Space} {d : Leech24.Frame.Ax → ℝ}
+  (h : Leech24.Rigidity.admitted b d) (hd : ∑ i, d i = 0) : Leech24.Rigidity.caps d
+Leech24.Rigidity.caps.single {d : Leech24.Frame.Ax → ℝ} (h : Leech24.Rigidity.caps d) (i : Leech24.Frame.Ax) :
+  d i < 34.4
+Leech24.Rigidity.caps.other {d : Leech24.Frame.Ax → ℝ} (h : Leech24.Rigidity.caps d) (hd : ∑ i, d i = 0)
+  (i : Leech24.Frame.Ax) : -3.3 < d i
+Leech24.Rigidity.caps.mass {d : Leech24.Frame.Ax → ℝ} (h : Leech24.Rigidity.caps d) (hd : ∑ i, d i = 0) :
+  Leech24.Rigidity.posMass d ≤ 34.6
+Leech24.Rigidity.EightBasis.signed {w : Leech24.Frame.Space}
+  {b : OrthonormalBasis Leech24.Frame.Ax ℝ Leech24.Frame.Space} {i : Leech24.Frame.Ax}
+  {T : Leech24.Frame.Space ≃L[ℝ] Leech24.Frame.Space} {σ : ℝ} (h : Leech24.Rigidity.EightBasis w b)
+  (S : Leech24.Rigidity.Strain T) (hu : S.μ < 1 / 40) (hc : Leech24.Rigidity.DeformedCover T)
+  (hd : Leech24.Rigidity.Deficit (Leech24.Rigidity.changeQ T b) i σ) :
+  Leech24.Rigidity.SignedControl (Leech24.Rigidity.changeQ T b) σ fun j => T (b j)
+Leech24.Rigidity.Bottom.eq_C10 {T : Leech24.Frame.Space ≃L[ℝ] Leech24.Frame.Space} {S : Leech24.Rigidity.Strain T}
+  {h : ℝ} (hm : Leech24.Rigidity.Bottom S.δ h) (hu : S.μ ≤ 1 / 20) (hc : Leech24.Rigidity.Mild S 0)
+  (i : Leech24.Frame.Ax) : 23 ≤ S.J ∧ S.δ i ≤ Leech24.Rigidity.stretchBound S.J h 0
+Leech24.Rigidity.Band.positive (B : Leech24.Rigidity.Band) (hv : B.valid = true) : 0 < ↑B.v
+Leech24.Rigidity.Band.eq_C11 {b : OrthonormalBasis Leech24.Frame.Ax ℝ Leech24.Frame.Space} {d : Leech24.Frame.Ax → ℝ}
+  {h : ℝ} (B : Leech24.Rigidity.Band) (hv : B.valid = true) (hb : Leech24.Rigidity.Bottom d h) (hh : B.holds h)
+  (ha : Leech24.Rigidity.admitted b d) (hd : ∑ i, d i = 0) :
+  ↑B.v * Leech24.Rigidity.varD d ^ 2 + ↑B.w * Leech24.Rigidity.varD d ≤ Leech24.Rigidity.thirdD d
+Leech24.Rigidity.SectionBounds.cubic {d : Leech24.Frame.Ax → ℝ} {A K : ℝ} (hb : Leech24.Rigidity.SectionBounds d A K) :
+  312 / (7 * 34.6) * Leech24.Rigidity.varD d ^ 2 + -2 * A / 7 * Leech24.Rigidity.varD d ≤ Leech24.Rigidity.thirdD d
+Leech24.Rigidity.SectionBounds.upper {d : Leech24.Frame.Ax → ℝ} {A K : ℝ} (hb : Leech24.Rigidity.SectionBounds d A K) :
+  Leech24.Rigidity.thirdD d ≤ K / 7 * Leech24.Rigidity.varD d
+Leech24.Rigidity.SectionBounds.fourth {d : Leech24.Frame.Ax → ℝ} {A K : ℝ} (hb : Leech24.Rigidity.SectionBounds d A K) :
+  Leech24.Rigidity.fourthD d ≤ 7 * (K - A) * Leech24.Rigidity.thirdD d + A * K * Leech24.Rigidity.varD d
+Leech24.Rigidity.small_det {T : Leech24.Frame.Space ≃L[ℝ] Leech24.Frame.Space} {L : Submodule ℤ Leech24.Frame.Space}
+  [DiscreteTopology ↥L] [IsZLattice ℝ L] (ht : ∀ (x : Leech24.Frame.Space), x ∈ Leech24.Frame.Standard.Λ ↔ T x ∈ L)
+  (hr : 0.85 < Leech24.Extraction.rho L) : Leech24.Rigidity.detSmall T
+Leech24.Rigidity.Strain.c14 {T : Leech24.Frame.Space ≃L[ℝ] Leech24.Frame.Space} (S : Leech24.Rigidity.Strain T)
+  (hu : S.μ < 1 / 40) (hc : Leech24.Rigidity.DeformedCover T) (i : Leech24.Frame.Ax) :
+  S.δ i ≤ min 34.4 (0.184 * S.J + 12.5)
+Leech24.Rigidity.Strain.c15 {T : Leech24.Frame.Space ≃L[ℝ] Leech24.Frame.Space} (S : Leech24.Rigidity.Strain T)
+  (ht : Leech24.Frame.traceH ↑T.toLinearEquiv < 0.735) (he : Leech24.Rigidity.detSmall T)
+  (hc : Leech24.Rigidity.DeformedCover T) : 56 < S.J
+Leech24.Rigidity.Charge.c16 {d : Leech24.Frame.Ax → ℝ} {K : ℝ} (m : Leech24.Rigidity.Charge)
+  (h : Leech24.Rigidity.caps d) (hd : ∑ i, d i = 0) (hu : ∀ (i : Leech24.Frame.Ax), d i ≤ K) (hl : 0 ≤ K)
+  (hd' : m.d ≤ 0) (he : 0 ≤ m.e) (hh : m.H K ≤ 0) : m.value d ≤ m.C16 d K
+Leech24.Rigidity.Charge.lift_c16 (m : Leech24.Rigidity.Charge) (hb : 0 ≤ m.b) (hc : 0 ≤ m.c) (d : Leech24.Frame.Ax → ℝ)
+  (K : ℝ) : m.C16 d K ≤ m.envelope K (Leech24.Rigidity.excessSq d)
+Leech24.Rigidity.Strain.choice {T : Leech24.Frame.Space ≃L[ℝ] Leech24.Frame.Space} (S : Leech24.Rigidity.Strain T)
+  (ht : Leech24.Frame.traceH ↑T.toLinearEquiv < 0.735) (he : Leech24.Rigidity.detSmall T)
+  (hc : Leech24.Rigidity.DeformedCover T) : ∃ r, Leech24.Rigidity.Profitable S r
+Leech24.Frame.GoodCode.equation_D1 {N : Submodule ℤ Leech24.Frame.Space} (h : Leech24.Frame.GoodCode N) :
+  Leech24.Frame.num N 0 = 1 ∧
+    Leech24.Frame.num N 8 = 759 ∧
+      Leech24.Frame.num N 12 = 2576 ∧
+        Leech24.Frame.num N 16 = 759 ∧ Leech24.Frame.num N 24 = 1 ∧ ∀ n ∉ {0, 8, 12, 16, 24}, Leech24.Frame.num N n = 0
+Leech24.Frame.equation_D2.{u_1} {G : Type u_1} [AddCommGroup G] {N : Submodule ℤ Leech24.Frame.Space}
+  (p : Leech24.Projection Leech24.Frame.grid N G) (hn : Nat.card G = 8192) (hN : Leech24.Frame.ExactGrid N)
+  (hd : Leech24.Frame.DistanceEight N) (h₄ : Leech24.Frame.Doubles N) (h₈ : Leech24.Frame.NoEight N)
+  (h : Leech24.Frame.NoNearest N) :
+  Leech24.Frame.GoodCode N ∧
+    ∃ d,
+      ∀ (x : Leech24.Frame.Space), x ∈ N ↔ √2 • (Leech24.Frame.signIso d) x ∈ Leech24.Frame.Leech (Leech24.Frame.code N)
+Leech24.Frame.Shell.equation_D3 {C : Leech24.Frame.BCode} (h : Leech24.Frame.Golay C) :
+  (Leech24.Frame.Shell.sphere h 4).card = 196560 ∧
+    (Leech24.Frame.Shell.sphere h 6).card = 16773120 ∧ (Leech24.Frame.Shell.sphere h 8).card = 398034000
+Leech24.Design.Monomial.equation_D4 (a : List ℕ) (hp : ∀ i ∈ a, 0 < i) (hs : a.sum = 5) :
+  Leech24.Design.Monomial.totalD4 a = Leech24.Design.Monomial.uniformD4 a
+Leech24.HarmonicTheta.root_moment : Leech24.Cover.RootMomentLaw
+Leech24.Cover.Grading.height_upper {L : Submodule ℤ Leech24.Frame.Space} [DiscreteTopology ↥L]
+  {x y : Leech24.Frame.Space} {n : ℕ} (g : Leech24.Cover.Grading L x n) (hi : Leech24.Cover.Isotropic L)
+  (hy : y ∈ Leech24.Cover.positive L x) : inner ℝ y (Leech24.Cover.rho L x) ≤ Leech24.Cover.cox L - 1
+Leech24.Cover.Grading.cox_upper {L : Submodule ℤ Leech24.Frame.Space} [DiscreteTopology ↥L] {x u : Leech24.Frame.Space}
+  {n : ℕ} (g : Leech24.Cover.Grading L x n) (hi : Leech24.Cover.Isotropic L) (hu : u ∈ Leech24.Cover.roots L) :
+  Leech24.Cover.cox L ≤ ↑n
+Leech24.Cycles.Checked.eq_F2 {r n : ℕ} [NeZero n] {ε m : ℝ} {F : Leech24.Cycles.Form} {X : Leech24.Cycles.Atlas n}
+  {T : Leech24.Frame.Space ≃L[ℝ] Leech24.Frame.Space} {S : Leech24.Rigidity.Strain T}
+  {A : Leech24.Hole Leech24.Frame.Standard.Λ (Fin r) (Fin n)} [NeZero r] (h : Leech24.Cycles.Checked X F)
+  (hr : Leech24.Cycles.RayLimit r X) (hm : Leech24.Cycles.Slack n F m) (hg : Leech24.Cycles.IsGram A.y) (he : 0 ≤ ε)
+  (hu : ε ≤ 1 / 20) {c : ℝ} (hp : 0 ≤ c)
+  (hP : ∀ (x : Leech24.Frame.Space), (1 - c * S.μ) * Leech24.q x ≤ Leech24.q (T x))
+  (ht : Leech24.Cycles.totalCharge F S A < Leech24.Cycles.marginTarget n S.J c F.level m ε) :
+  ¬Leech24.Cycles.MarginCover S ε
+Leech24.Rigidity.Strain.eq_F3 {T : Leech24.Frame.Space ≃L[ℝ] Leech24.Frame.Space} (S : Leech24.Rigidity.Strain T)
+  (hu : S.μ ≤ 1 / 20) (hc : Leech24.Cycles.MarginCover S 1e-2) : 22.88 ≤ S.J
+Leech24.Rigidity.Bottom.eq_F4 {T : Leech24.Frame.Space ≃L[ℝ] Leech24.Frame.Space} {S : Leech24.Rigidity.Strain T}
+  {h : ℝ} (hm : Leech24.Rigidity.Bottom S.δ h) (hu : S.μ ≤ 1 / 20) (hc : Leech24.Cycles.MarginCover S 1e-2)
+  (i : Leech24.Frame.Ax) : S.δ i ≤ Leech24.Rigidity.stretchBound S.J h 0.12
+Leech24.Simplex.eq_F8 :
+  Leech24.Simplex.marked ∈ Leech24.Frame.Standard.Λ ∧
+    Leech24.q Leech24.Simplex.marked = 8 ∧
+      (Leech24.Cycles.mean fun i => inner ℝ (Leech24.Simplex.Y i) ((√8)⁻¹ • Leech24.Simplex.marked) ^ 2) = 92 / 625
+Leech24.ExteriorBounds.Family.equation_F10 {n r : ℕ} [NeZero n] [NeZero r] {x : Leech24.Frame.Space}
+  {P : Leech24.Frame.Space ≃L[ℝ] Leech24.Frame.Space} {H : Leech24.Hole Leech24.Frame.Standard.Λ (Fin r) (Fin n)}
+  {θ : Fin r → ℝ} {k : ℕ} {d : Leech24.Frame.Space} (h : Leech24.ExteriorBounds.Family r n)
+  (hg : Leech24.Cycles.IsGram H.y) (ht : Leech24.ExteriorBounds.Probability θ)
+  (hd : Leech24.ExteriorBounds.Equalizes H P d) (hx : Leech24.ExteriorBounds.Level H x k) :
+  Leech24.ExteriorBounds.gapValue H P d x θ =
+      2 * ↑k / ↑n * Leech24.ExteriorBounds.lambda P +
+        inner ℝ (Leech24.ExteriorBounds.traceless P) (Leech24.ExteriorBounds.gapTensor H x θ) ∧
+    2 * ↑k / ↑n * Leech24.ExteriorBounds.lambda P -
+        Leech24.ExteriorBounds.anisotropy P * ‖Leech24.ExteriorBounds.gapTensor H x θ‖ ≤
+      Leech24.ExteriorBounds.gapValue H P d x θ
+Leech24.ExteriorBounds.equation_F11 {n r : ℕ} [NeZero n] (H : Leech24.Hole Leech24.Frame.Standard.Λ (Fin r) (Fin n))
+  (P : Leech24.Frame.Space ≃L[ℝ] Leech24.Frame.Space) (d : Leech24.Frame.Space) (a : Fin r) :
+  Leech24.ExteriorBounds.radius H P d a =
+    2 * Leech24.ExteriorBounds.lambda P +
+        inner ℝ (Leech24.ExteriorBounds.traceless P) (Leech24.ExteriorBounds.cycleMoment H a) +
+      Leech24.q d
+Leech24.ExteriorBounds.Family.equation_F12 {n r : ℕ} [NeZero n] [NeZero r]
+  {P : Leech24.Frame.Space ≃L[ℝ] Leech24.Frame.Space} {H : Leech24.Hole Leech24.Frame.Standard.Λ (Fin r) (Fin n)}
+  {θ : Fin r → ℝ} {d : Leech24.Frame.Space} (h : Leech24.ExteriorBounds.Family r n) (hg : Leech24.Cycles.IsGram H.y)
+  (ht : Leech24.ExteriorBounds.Probability θ) (hd : Leech24.ExteriorBounds.Equalizes H P d) (x : Leech24.Frame.Space) :
+  Leech24.ExteriorBounds.gapValue H P d x θ =
+    (Leech24.q x - 2) * Leech24.ExteriorBounds.lambda P +
+      inner ℝ (Leech24.ExteriorBounds.traceless P) (Leech24.ExteriorBounds.gapTensor H x θ)
+Leech24.ExteriorBounds.Family.equation_F13 {n r : ℕ} [NeZero n] [NeZero r] (h : Leech24.ExteriorBounds.Family r n)
+  (w : ℝ) :
+  Leech24.ExteriorBounds.firstSq r n w =
+    Leech24.ExteriorBounds.sqRadius n 1 ^ 2 + ↑r * Leech24.ExteriorBounds.greenEnergy n + 6 / ↑n * w +
+          2 * Leech24.ExteriorBounds.sqRadius n 1 * (1 - 2 / ↑n) -
+        2 * (↑n - 1) / ↑n ^ 2 -
+      (2 / ↑n) ^ 2 / 24
+Leech24.Intrusion.one_axis {x : Leech24.Frame.Space} {s : ℝ} (hs : Leech24.Intrusion.Small s)
+  (hx : Leech24.q x = Leech24.Intrusion.lengthSq s) : ∃ P, Leech24.Intrusion.OneAxis P x s
+Leech24.Intrusion.OneAxis.eval {x : Leech24.Frame.Space} {P : Leech24.Frame.Space ≃L[ℝ] Leech24.Frame.Space} {s : ℝ}
+  (h : Leech24.Intrusion.OneAxis P x s) (y : Leech24.Frame.Space) :
+  Leech24.q (P y) = (1 + Leech24.Intrusion.delta s) * Leech24.q y - Leech24.Intrusion.lossQ s * inner ℝ x y ^ 2
+Leech24.Intrusion.OneAxis.self {x : Leech24.Frame.Space} {P : Leech24.Frame.Space ≃L[ℝ] Leech24.Frame.Space} {s : ℝ}
+  (h : Leech24.Intrusion.OneAxis P x s) : Leech24.q (P x) = Leech24.Intrusion.axial s * Leech24.Intrusion.lengthSq s
+Leech24.Intrusion.OneAxis.eq_F17 {n r : ℕ} [NeZero n] [NeZero r] {x : Leech24.Frame.Space}
+  {P : Leech24.Frame.Space ≃L[ℝ] Leech24.Frame.Space} {H : Leech24.Hole Leech24.Frame.Standard.Λ (Fin r) (Fin n)}
+  {s : ℝ} (h : Leech24.Intrusion.OneAxis P x s) (hx : H.center + x ∈ Leech24.Frame.Standard.Λ) :
+  Leech24.ExteriorBounds.distanceSq P (Leech24.Intrusion.shift P x s) x < 2 ∧
+    ∀ (y : Leech24.Frame.Space),
+      H.center + y ∈ Leech24.Frame.Standard.Λ →
+        y ≠ x →
+          2 + 4 * s ^ 4 ≤
+            Leech24.ExteriorBounds.distanceSq P (Leech24.Intrusion.shift P x s) y -
+              Leech24.q (Leech24.Intrusion.shift P x s)
+Leech24.Stability.eq_G1 {L : Submodule ℤ Leech24.Frame.Space} [DiscreteTopology ↥L] [IsZLattice ℝ L]
+  (hm : Leech24.MinSq (↑L) 4) :
+  Leech24.Stability.target L ≤ Leech24.Packing.coveringRadius L ^ 2 ∧
+    (Leech24.Packing.coveringRadius L ^ 2 = Leech24.Stability.target L ↔ Leech24.Stability.Isometric L)
+Leech24.Extraction.Flexible.eq_G2 {L : Submodule ℤ Leech24.Frame.Space} {x w : Leech24.Frame.Space} {s : ℝ}
+  [DiscreteTopology ↥L] (hm : Leech24.MinSq (↑L) 4) (hc : Leech24.CoversSq (↑L) 2.000001) (hw : w ∈ L)
+  (hi : Leech24.Relaxed.High L w) (hx : x ∈ Leech24.paritySet L w)
+  (hmin : ∀ v ∈ Leech24.paritySet L w, Leech24.q x ≤ Leech24.q v) (he : Leech24.q x = 8 * (1 - s)) :
+  ∃ P,
+    Leech24.Frame.devDiag (↑P.toLinearEquiv) 0 = -s ∧
+      (∀ (i : Leech24.Frame.Ax), ∃ u ∈ Leech24.paritySet L w, P (Leech24.Frame.basisVec i) = (√2)⁻¹ • (1 / 2) • u) ∧
+        (∀ (i : Leech24.Frame.Ax), |Leech24.Frame.devDiag (↑P.toLinearEquiv) i| ≤ 68e-4) ∧
+          (∀ (i j : Leech24.Frame.Ax),
+              i ≠ j →
+                2 * |Leech24.Frame.err ↑P.toLinearEquiv (i, j)| ≤
+                  Leech24.Frame.devDiag (↑P.toLinearEquiv) i + Leech24.Frame.devDiag (↑P.toLinearEquiv) j) ∧
+            ‖Leech24.Frame.err ↑P.toLinearEquiv‖ ≤ 0.1632 ∧
+              0 ≤ Leech24.Frame.traceH ↑P.toLinearEquiv ∧ Leech24.Frame.traceH ↑P.toLinearEquiv ≤ 0.1632
+Leech24.Relaxed.eq_G3.{u_1} {V : Type u_1} [NormedAddCommGroup V] [InnerProductSpace ℝ V] {L : Submodule ℤ V} {p : V}
+  {s : Finset V} {c B : ℝ} (hm : Leech24.MinSq (↑L) 4)
+  (hd : ∀ x ∈ s, x ∈ L ∧ Leech24.q (x - p) ≤ B ∧ Leech24.q (x - p) ≤ 2 + c) (hb : 0 ≤ B) (hc : 0 ≤ c) (y : V) :
+  ((∀ x ∈ s, 0 ≤ inner ℝ y (x - p)) → ∑ x ∈ s, inner ℝ y (x - p) ^ 2 ≤ (B + ↑s.card * c) * Leech24.q y) ∧
+    ∑ x ∈ s, inner ℝ y (x - p) ^ 2 ≤ (2 * B + ↑s.card * c) * Leech24.q y
+Leech24.Lifted.weighted (s z : ℝ) : ℝ
+Leech24.Lifted.edgeFactor (s : ℝ) : ℝ
+Leech24.Extraction.Flexible.Prepared.eq_G5 {s : ℝ} {t : Leech24.Frame.Ax → ℝ}
+  {f : Leech24.Frame.Ax → Leech24.Frame.Space} (a : Leech24.Extraction.Flexible.Prepared f t s) :
+  ∑ i, (Leech24.Extraction.tail t i - s) ^ 2 ≤ (4 * s + 8 / 2000000) / (1 - 46 / 2000000) ∧
+    (4 * s + 8 / 2000000) / (1 - 46 / 2000000) ≤ 4 * s + 11 / 2000000
+Leech24.Extraction.Flexible.Prepared.eq_G6 {s : ℝ} {t : Leech24.Frame.Ax → ℝ}
+  {f : Leech24.Frame.Ax → Leech24.Frame.Space} (a : Leech24.Extraction.Flexible.Prepared f t s) :
+  (Leech24.Extraction.tr t + 24 * s) ^ 2 ≤ 4 * (s + 1 / 2000000) * (23 + Leech24.Extraction.tr t + s) ∧
+    22 * s ≤ Leech24.Extraction.tr t ∧
+      Leech24.Extraction.tr t ≤ 2 * √((s + 1 / 2000000) * (23 - 22 * s + 1 / 2000000)) - 22 * s + 2 / 2000000 ∧
+        Leech24.Extraction.sqs t < min (5 * s) 48e-3
+Leech24.Extraction.Flexible.Prepared.squares_le {s : ℝ} {t : Leech24.Frame.Ax → ℝ}
+  {f : Leech24.Frame.Ax → Leech24.Frame.Space} (a : Leech24.Extraction.Flexible.Prepared f t s) {w : ℝ}
+  (hw : ∀ (i : Fin 23), Leech24.Extraction.tail t i ≤ w) :
+  Leech24.Extraction.sqs t ≤ 4 * (s + 1 / 2000000) * (1 + w) - 2 * s * Leech24.Extraction.tr t - 24 * s ^ 2
+Leech24.Stability.eq_G7 {L : Submodule ℤ Leech24.Frame.Space} [DiscreteTopology ↥L] [IsZLattice ℝ L] {b : ℝ}
+  (hm : Leech24.MinSq (↑L) 4) (h : Leech24.Stability.delta L ≤ b) (hb : b ≤ 1 / 10) :
+  (Leech24.Stability.shortSet L).card = 196560 ∧
+    (∀ x ∈ Leech24.Stability.shortSet L, 4 ≤ Leech24.q x ∧ Leech24.q x ≤ 4 + 4 * b) ∧
+      ∀ x ∈ L, x ≠ 0 → x ∉ Leech24.Stability.shortSet L → 6 - 6 * b ≤ Leech24.q x
+Leech24.Angle.Diagram.identity_H1 (P : Leech24.Angle.Diagram) (μ : ℝ) (i : Leech24.Angle.Node) :
+  P.vertexRaw μ i =
+    -(Leech24.Angle.Vertex.C * (1 - μ + Leech24.Angle.Vertex.ξ μ)) * P.h i -
+            25 / 2 * Leech24.Angle.Vertex.C * Leech24.Angle.Vertex.ξ μ * P.D +
+          ∑ j ∈ Leech24.Angle.others i, Leech24.Angle.Vertex.Φ μ (P.x i j) +
+        Leech24.Angle.Vertex.ξ μ * ((Leech24.Angle.Vertex.Λ - 13 / 25) * P.S i ^ 2 - Leech24.Angle.Vertex.C * P.RY i) +
+      Leech24.Angle.Vertex.ξ μ * Leech24.Angle.Vertex.C / 2 *
+        (Leech24.Angle.sqSum (P.Y i) + Leech24.Angle.form P.x (P.Y i) (P.Y i))
+Leech24.Angle.Diagram.identity_H2 (P : Leech24.Angle.Diagram) :
+  (Leech24.Angle.av fun i => P.weight i * (P.RY i - P.S i * P.h i)) =
+    Leech24.Angle.θ / 50 * ∑ i, ∑ j, P.Y i j * (P.h i - P.h j) ^ 2
+Leech24.Angle.Bernstein.signs_H3 {x : ℝ} (hx : 0 ≤ x) (hu : x ≤ 1) :
+  56e-3 ≤ Leech24.Angle.edgeU x ∧ 56e-3 < Leech24.Angle.edgeV x ∧ Leech24.Angle.edgeV x < 1.06 * Leech24.Angle.edgeU x
+Leech24.Angle.Diagram.identity_H5 (P : Leech24.Angle.Diagram) (k c j : ℝ) (he : k - 48 * c + 24 * j = -24 / 25) :
+  P.combined k c j =
+    (1 + Leech24.Angle.Cd * P.D + Leech24.Angle.Ch * P.H₂ + Leech24.Angle.C2 * P.D ^ 2 +
+              Leech24.Angle.p * Leech24.Angle.a *
+                ((k - 0.9787) * P.Z + (781e-4 - c) / 12 * P.H₂ + (j - 753e-4) / 24 * P.D ^ 2) +
+            Leech24.Angle.ζ * Leech24.Angle.ea fun i l => P.U i l * P.M i l) +
+          Leech24.Angle.ζ / 23 * P.R₁ +
+        P.R₂ +
+      P.R₃
+Leech24.Switch.Quad.equation_H7.{u_1} {V : Type u_1} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  (x : Leech24.Switch.Quad V) (ho : x.obtuse) (s g : ℝ) :
+  have r := -Leech24.Switch.δ x.E.a;
+  8 * (r - 2 * g) =
+      Leech24.Switch.Quad.remainder g s x.a x.b x.c + Leech24.Switch.Quad.remainder g s x.a x.b x.d +
+            Leech24.Switch.Quad.remainder g s x.a x.c x.d +
+          Leech24.Switch.Quad.remainder g s x.b x.c x.d +
+        (x.total - 4 * s) ∧
+    4 * (Leech24.Switch.δ x.O.a + g) =
+        4 * (Leech24.Switch.δ x.a - g) + 2 * (8 * g - x.total) + 4 * (r - 2 * g) +
+          2 * Leech24.Switch.Quad.otherThree x.b x.c x.d ∧
+      4 * (Leech24.Switch.δ x.O.b + g) =
+          4 * (Leech24.Switch.δ x.b - g) + 2 * (8 * g - x.total) + 4 * (r - 2 * g) +
+            2 * Leech24.Switch.Quad.otherThree x.a x.c x.d ∧
+        4 * (Leech24.Switch.δ x.O.c + g) =
+            4 * (Leech24.Switch.δ x.c - g) + 2 * (8 * g - x.total) + 4 * (r - 2 * g) +
+              2 * Leech24.Switch.Quad.otherThree x.a x.b x.d ∧
+          4 * (Leech24.Switch.δ x.O.d + g) =
+            4 * (Leech24.Switch.δ x.d - g) + 2 * (8 * g - x.total) + 4 * (r - 2 * g) +
+              2 * Leech24.Switch.Quad.otherThree x.a x.b x.c
+Leech24.Radial.Edge.equation_H8 {s x M z D β : ℝ} (hs : 0 ≤ s) (hx : 0 ≤ x) (hu : x ≤ 1) (hM : 0 < M) (hz : 0 < z)
+  (hD : 0 ≤ D) (hβ : 0 ≤ β) (a : ℝ) :
+  s / 2 * D ^ 2 * β ^ 2 * (z * Leech24.Angle.edgeV x) ^ 25 * Real.exp (2 * a * s) <
+      M ^ 2 * Leech24.Angle.edgeU x ^ 23 * z ^ 25 ↔
+    D * β * Leech24.Radial.Edge.original s x * Real.exp (a * s) < M
+Leech24.Radial.Edge.old {s : ℝ} (hs : 4 ≤ s ∧ s ≤ 8) :
+  Leech24.Radial.Edge.original s (s / 4 - 1) = Leech24.Angle.edgeCost s
+Leech24.Radial.Edge.enlarged {s : ℝ} (hs : 4 ≤ s ∧ s ≤ 8.000004) :
+  Leech24.Radial.Edge.original s ((s / 4 - 1) / Leech24.Lifted.fac) = Leech24.Lifted.edgeFactor s
+Leech24.Radial.Edge.edge_square {q : ℝ} (hl : 4 ≤ q) (hu : q ≤ 8) (c D t z : ℝ) :
+  (D * (c * Leech24.Angle.rate * Leech24.Angle.edgeCost q) * Real.exp t) ^ 2 * Leech24.Angle.edgeU (q / 4 - 1) ^ 23 *
+      z ^ 25 =
+    (c * Leech24.Angle.rate) ^ 2 * (q / 2) * D ^ 2 * (z * Leech24.Angle.edgeV (q / 4 - 1)) ^ 25 * Real.exp (2 * t)
+Leech24.Radial.Edge.edge_limit {q t M D c e z u v : ℝ} (hl : 4 ≤ q) (hu : q ≤ 8) (hz : 0 < z)
+  (he : Real.exp (2 * t) ≤ e) (hv : v = z * Leech24.Angle.edgeV (q / 4 - 1)) (hu' : u = Leech24.Angle.edgeU (q / 4 - 1))
+  (hm : 0 ≤ M) (hd : 0 ≤ Leech24.Radial.Edge.difference q u z v M D c e) :
+  D * (c * Leech24.Angle.rate * Leech24.Angle.edgeCost q) * Real.exp t ≤ M
+Leech24.Cert.Density8.strict_signs : Leech24.Cert.Density8.data.Strict 10 (64 / 25) 0
+Leech24.Extraction.Prepared.cap_30_coarse {s : ℝ} {t : Leech24.Frame.Ax → ℝ}
+  {f : Leech24.Frame.Ax → Leech24.Frame.Space} (a : Leech24.Extraction.Prepared f t s) (hs : 8 * s ≤ 30 / 1000) :
+  Leech24.Extraction.tr t < 504 / 1000 ∧ Leech24.Frame.frobSq (Leech24.Extraction.synth f) ≤ 265 / 1000
+Leech24.Extraction.Prepared.cap_45 {s : ℝ} {t : Leech24.Frame.Ax → ℝ} {f : Leech24.Frame.Ax → Leech24.Frame.Space}
+  (a : Leech24.Extraction.Prepared f t s) (hs : 8 * s ≤ 45 / 1000) :
+  Leech24.Extraction.tr t < 594 / 1000 ∧ Leech24.Frame.frobSq (Leech24.Extraction.synth f) ≤ 368 / 1000
+Leech24.Extraction.Prepared.cap_58 {s : ℝ} {t : Leech24.Frame.Ax → ℝ} {f : Leech24.Frame.Ax → Leech24.Frame.Space}
+  (a : Leech24.Extraction.Prepared f t s) (hs : 8 * s ≤ 58 / 1000) :
+  Leech24.Extraction.tr t < 655 / 1000 ∧ Leech24.Frame.frobSq (Leech24.Extraction.synth f) ≤ 446 / 1000
+Leech24.Extraction.Prepared.cap_11 {s : ℝ} {t : Leech24.Frame.Ax → ℝ} {f : Leech24.Frame.Ax → Leech24.Frame.Space}
+  (a : Leech24.Extraction.Prepared f t s) (hs : 8 * s ≤ 11 / 1000) :
+  Leech24.Extraction.tr t < 326 / 1000 ∧ Leech24.Frame.frobSq (Leech24.Extraction.synth f) ≤ 119 / 1000
+Leech24.Extraction.Prepared.cap_19 {s : ℝ} {t : Leech24.Frame.Ax → ℝ} {f : Leech24.Frame.Ax → Leech24.Frame.Space}
+  (a : Leech24.Extraction.Prepared f t s) (hs : 8 * s ≤ 19 / 1000) :
+  Leech24.Extraction.tr t < 415 / 1000 ∧ Leech24.Frame.frobSq (Leech24.Extraction.synth f) ≤ 179 / 1000
+Leech24.Extraction.Prepared.cap_30 {s : ℝ} {t : Leech24.Frame.Ax → ℝ} {f : Leech24.Frame.Ax → Leech24.Frame.Space}
+  (a : Leech24.Extraction.Prepared f t s) (hs : 8 * s ≤ 30 / 1000) :
+  Leech24.Extraction.tr t < 504 / 1000 ∧ Leech24.Frame.frobSq (Leech24.Extraction.synth f) ≤ 264 / 1000
+Leech24.Extraction.Prepared.cap_42 {s : ℝ} {t : Leech24.Frame.Ax → ℝ} {f : Leech24.Frame.Ax → Leech24.Frame.Space}
+  (a : Leech24.Extraction.Prepared f t s) (hs : 8 * s ≤ 42 / 1000) :
+  Leech24.Extraction.tr t < 578 / 1000 ∧ Leech24.Frame.frobSq (Leech24.Extraction.synth f) ≤ 347 / 1000
+Leech24.Extraction.Prepared.cap_56 {s : ℝ} {t : Leech24.Frame.Ax → ℝ} {f : Leech24.Frame.Ax → Leech24.Frame.Space}
+  (a : Leech24.Extraction.Prepared f t s) (hs : 8 * s ≤ 56 / 1000) :
+  Leech24.Extraction.tr t < 646 / 1000 ∧ Leech24.Frame.frobSq (Leech24.Extraction.synth f) ≤ 433 / 1000
+Leech24.Auxiliary.tab0 : Leech24.Auxiliary.Seed.Valid 10 { r := 183 / 100, u := 1580 / 10000 }
+Leech24.Auxiliary.tab1 : Leech24.Auxiliary.Seed.Valid 10 { r := 211 / 100, u := 620 / 10000 }
+Leech24.Auxiliary.tab2 : Leech24.Auxiliary.Seed.Valid 12 { r := 160 / 100, u := 4340 / 10000 }
+Leech24.Auxiliary.tab3 : Leech24.Auxiliary.Seed.Valid 14 { r := 160 / 100, u := 2750 / 10000 }
+Leech24.Auxiliary.tab4 : Leech24.Auxiliary.Seed.Valid 16 { r := 160 / 100, u := 2540 / 10000 }
+Leech24.Auxiliary.tab5 : Leech24.Auxiliary.Seed.Valid 18 { r := 127 / 100, u := 6379 / 10000 }
+Leech24.Auxiliary.tab6 : Leech24.Auxiliary.Seed.Valid 18 { r := 133 / 100, u := 5327 / 10000 }
+Leech24.Auxiliary.tab7 : Leech24.Auxiliary.Seed.Valid 18 { r := 138 / 100, u := 4722 / 10000 }
+Leech24.Auxiliary.tab8 : Leech24.Auxiliary.Seed.Valid 18 { r := 142 / 100, u := 4362 / 10000 }
+Leech24.Auxiliary.tab9 : Leech24.Auxiliary.Seed.Valid 18 { r := 146 / 100, u := 4081 / 10000 }
+Leech24.Auxiliary.tab10 : Leech24.Auxiliary.Seed.Valid 18 { r := 150 / 100, u := 3862 / 10000 }
+Leech24.Auxiliary.tab11 : Leech24.Auxiliary.Seed.Valid 18 { r := 154 / 100, u := 3688 / 10000 }
+Leech24.Auxiliary.tab12 : Leech24.Auxiliary.Seed.Valid 18 { r := 158 / 100, u := 3551 / 10000 }
+Leech24.Radial.Slope.first : Leech24.Radial.Slope
+Leech24.Radial.Slope.second : Leech24.Radial.Slope
+Leech24.Radial.Slope.third : Leech24.Radial.Slope
+Leech24.Radial.Slope.verified :
+  Leech24.Radial.Slope.first.test = true ∧
+    Leech24.Radial.Slope.second.test = true ∧ Leech24.Radial.Slope.third.test = true
+Leech24.Table.rows : List Leech24.Table.Row
+Leech24.Rows.Situation.rows {L : Submodule ℤ Leech24.Frame.Space} [DiscreteTopology ↥L] [IsZLattice ℝ L] {s : ℝ}
+  {e : Leech24.Extraction.Decomposition L s} {C : Leech24.Frame.BCode} {n ℓ : ℕ} (a : Leech24.Rows.Situation e n ℓ C)
+  (b : Leech24.Table.Row) : b ∈ Leech24.Table.rows → Leech24.Rows.Solved L (n + ℓ) s b
+Leech24.Rows.comparison {L : Submodule ℤ Leech24.Frame.Space} [DiscreteTopology ↥L] [IsZLattice ℝ L]
+  (hm : Leech24.MinSq (↑L) 4) (hc : Leech24.CoversSq (↑L) 2) (ha : Leech24.Radial.AngleBound L) :
+  Leech24.Extraction.Comparison L
+Leech24.Table.all_gaps (b : Leech24.Table.Row) : b ∈ Leech24.Table.rows → b.upper + 563 ≤ b.lower
+Leech24.Table.least_gap_attained : ∃ b ∈ Leech24.Table.rows, b.upper + 563 = b.lower
+Leech24.Table.gap_after_loss {b : Leech24.Table.Row} (hb : b ∈ Leech24.Table.rows) {loss : ℝ}
+  (hloss : loss ≤ 2 / 1000) : 363 / 100000 ≤ ↑b.lower / 100000 - loss - ↑b.upper / 100000
+Leech24.Shortened.originalRow : Bool → ℕ → ℕ → Leech24.Shortened.DualRow
+Leech24.Frame.maxDimension (k : ℕ) : ℕ
+Leech24.Frame.maxExterior (k : ℕ) : ℕ
+Leech24.Sections.cut (w : Leech24.Frame.Space) (j : ℝ) : Finset Leech24.Frame.Space
+Leech24.Sections.Row (w : Leech24.Frame.Space) (j : ℝ) (n t : ℕ) : Prop
+Leech24.Sections.IsDesign (S : Finset Leech24.Sections.E) (t : ℕ) : Prop
+Leech24.Sections.project {w : Leech24.Frame.Space} (U : Leech24.Sections.Chart w) (j : ℝ) (z : Leech24.Frame.Space) :
+  Leech24.Sections.E
+Leech24.Rigidity.Budget.table {i : Leech24.Frame.Ax} {μ : ℝ} {t : Leech24.Frame.Ax → ℝ} {σ : ℝ}
+  (h : Leech24.Rigidity.Budget t σ) (hd : Leech24.Rigidity.Deficit t i σ) (he : ∑ k, t k = 24 * μ) (hp : 0 < μ)
+  (j : Leech24.Frame.Ax) : t j ≤ 0.216 ∧ t j ≤ 92e-3 + 5.6 * μ ∧ t j ≤ 0.247 - 1.08 * μ
+Leech24.Rigidity.Mild.exact_table {w : Leech24.Frame.Space}
+  {b : OrthonormalBasis Leech24.Frame.Ax ℝ Leech24.Frame.Space} {T : Leech24.Frame.Space ≃L[ℝ] Leech24.Frame.Space}
+  {S : Leech24.Rigidity.Strain T} (hc : Leech24.Rigidity.Mild S 0) (hu : S.μ ≤ 1 / 20)
+  (hb : Leech24.Rigidity.EightBasis w b) (j : Leech24.Frame.Ax) :
+  23 ≤ S.J ∧
+    Leech24.Rigidity.changeQ T b j ≤ 0.216 ∧
+      Leech24.Rigidity.changeQ T b j ≤ 92e-3 + 5.6 * S.μ ∧ Leech24.Rigidity.changeQ T b j ≤ 0.247 - 1.08 * S.μ
+Leech24.Rigidity.range10 {d : Leech24.Frame.Ax → ℝ} {J : ℝ} (hl : 56 ≤ J) (hu : J ≤ 94) (h : Leech24.Rigidity.caps d)
+  (hd : ∑ i, d i = 0) (hb : ∀ (i : Leech24.Frame.Ax), d i ≤ 0.184 * J + 12.5) :
+  Leech24.Rigidity.charge10.value d < Leech24.Rigidity.target9 J 10
+Leech24.Rigidity.range18 {d : Leech24.Frame.Ax → ℝ} {J : ℝ} (hl : 94 ≤ J) (hu : J ≤ 119) (h : Leech24.Rigidity.caps d)
+  (hd : ∑ i, d i = 0) (hb : ∀ (i : Leech24.Frame.Ax), d i ≤ 0.184 * J + 12.5) :
+  Leech24.Rigidity.charge18.value d < Leech24.Rigidity.target9 J 18
+Leech24.Rigidity.range_top {d : Leech24.Frame.Ax → ℝ} {J : ℝ} (hl : 119 ≤ J) (h : Leech24.Rigidity.caps d)
+  (hd : ∑ i, d i = 0) : Leech24.Rigidity.charge18.value d < Leech24.Rigidity.target9 J 18
+Leech24.Rigidity.charge10_ends :
+  Leech24.Rigidity.charge10.endpoint 23 < 7.086 ∧ Leech24.Rigidity.charge10.endpoint 29.8 < 9.841
+Leech24.Rigidity.charge18_ends :
+  Leech24.Rigidity.charge18.endpoint 29.8 < 13.622 ∧ Leech24.Rigidity.charge18.endpoint 34.4 < 16.642
+Leech24.Rigidity.Charge.Window.band {d : Leech24.Frame.Ax → ℝ} {l u p : ℝ} {m : Leech24.Rigidity.Charge} {a b : ℝ}
+  (h : m.Window l u) (hp : 0 ≤ p) (hp' : p ≤ 1) (ha : m.endpoint l < a) (hb : m.endpoint u < b)
+  (hh : Leech24.Rigidity.caps d) (hd : ∑ i, d i = 0) (hu : ∀ (i : Leech24.Frame.Ax), d i ≤ l + p * (u - l)) :
+  m.value d ≤ (1 - p) * a + p * b
+Leech24.Cycles.table_D1 :
+  Leech24.Cycles.hole7.siteList.card = 28 ∧
+    Leech24.Cycles.hole9.siteList.card = 27 ∧ Leech24.Cycles.hole25.siteList.card = 25
+Leech24.ExteriorBounds.constants7 (a : Fin 4) :
+  Leech24.ExteriorBounds.rowBound 7 = 12 / 7 ∧
+    Leech24.ExteriorBounds.greenEnergy 7 = 20 / 7 ∧
+      Leech24.ExteriorBounds.firstNorm 7 (Leech24.ExteriorBounds.uniform 4) ^ 2 = 2923 / 147 ∧
+        Leech24.ExteriorBounds.firstNorm 7 (Leech24.ExteriorBounds.atom a) ^ 2 = 6035 / 294 ∧
+          Leech24.ExteriorBounds.allowance 7 (Leech24.ExteriorBounds.uniform 4) ^ 2 = 12 / 2923 ∧
+            Leech24.ExteriorBounds.allowance 7 (Leech24.ExteriorBounds.atom a) ^ 2 = 24 / 6035
+Leech24.ExteriorBounds.constants9 (a : Fin 3) :
+  Leech24.ExteriorBounds.rowBound 9 = 8 / 3 ∧
+    Leech24.ExteriorBounds.greenEnergy 9 = 164 / 27 ∧
+      Leech24.ExteriorBounds.firstNorm 9 (Leech24.ExteriorBounds.uniform 3) ^ 2 = 12947 / 486 ∧
+        Leech24.ExteriorBounds.firstNorm 9 (Leech24.ExteriorBounds.atom a) ^ 2 = 13163 / 486 ∧
+          Leech24.ExteriorBounds.allowance 9 (Leech24.ExteriorBounds.uniform 3) ^ 2 = 24 / 12947 ∧
+            Leech24.ExteriorBounds.allowance 9 (Leech24.ExteriorBounds.atom a) ^ 2 = 24 / 13163
+Leech24.ExteriorBounds.constants25 (a : Fin 1) :
+  Leech24.ExteriorBounds.rowBound 25 = 504 / 25 ∧
+    Leech24.ExteriorBounds.greenEnergy 25 = 16276 / 125 ∧
+      Leech24.ExteriorBounds.firstNorm 25 (Leech24.ExteriorBounds.uniform 1) ^ 2 = 519467 / 3750 ∧
+        Leech24.ExteriorBounds.firstNorm 25 (Leech24.ExteriorBounds.atom a) ^ 2 = 519467 / 3750 ∧
+          Leech24.ExteriorBounds.allowance 25 (Leech24.ExteriorBounds.uniform 1) ^ 2 = 24 / 519467 ∧
+            Leech24.ExteriorBounds.allowance 25 (Leech24.ExteriorBounds.atom a) ^ 2 = 24 / 519467
+Leech24.Intrusion.table7 :
+  4 * Leech24.Intrusion.param 7 2 ^ 2 = 1 / 16 ∧
+    Leech24.Intrusion.total (Leech24.Intrusion.param 7 2) = 705 / 1024 ∧
+      2 - Leech24.Intrusion.targetSq (Leech24.Intrusion.param 7 2) = 260653 / 18980864
+Leech24.Intrusion.table9 :
+  4 * Leech24.Intrusion.param 9 2 ^ 2 = 1 / 25 ∧
+    Leech24.Intrusion.total (Leech24.Intrusion.param 9 2) = 1101 / 2500 ∧
+      2 - Leech24.Intrusion.targetSq (Leech24.Intrusion.param 9 2) = 552181 / 49020000
+Leech24.Intrusion.table25 :
+  4 * Leech24.Intrusion.param 25 2 ^ 2 = 1 / 169 ∧
+    Leech24.Intrusion.total (Leech24.Intrusion.param 25 2) = 7437 / 114244 ∧
+      2 - Leech24.Intrusion.targetSq (Leech24.Intrusion.param 25 2) = 2159519119 / 867546087200
+Leech24.Angle.Bernstein.Plo_rounding :
+  (2 ≤ 10 ^ 7 * (474078196758827 / 2031360000000000000000) ∧ 10 ^ 7 * (474078196758827 / 2031360000000000000000) < 3) ∧
+    (148007 ≤ 10 ^ 7 * (631378229805327539519 / 42658560000000000000000) ∧
+        10 ^ 7 * (631378229805327539519 / 42658560000000000000000) < 148008) ∧
+      (296409 ≤ 10 ^ 7 * (11379975433494981351671 / 383927040000000000000000) ∧
+          10 ^ 7 * (11379975433494981351671 / 383927040000000000000000) < 296410) ∧
+        (459741 ≤ 10 ^ 7 * (9805957293460879925443 / 213292800000000000000000) ∧
+            10 ^ 7 * (9805957293460879925443 / 213292800000000000000000) < 459742) ∧
+          (652667 ≤ 10 ^ 7 * (125288433280647172328987 / 1919635200000000000000000) ∧
+              10 ^ 7 * (125288433280647172328987 / 1919635200000000000000000) < 652668) ∧
+            (889858 ≤ 10 ^ 7 * (34164057178768268223671 / 383927040000000000000000) ∧
+                10 ^ 7 * (34164057178768268223671 / 383927040000000000000000) < 889859) ∧
+              (1185844 ≤ 10 ^ 7 * (15175927394803036242557 / 127975680000000000000000) ∧
+                  10 ^ 7 * (15175927394803036242557 / 127975680000000000000000) < 1185845) ∧
+                1554872 ≤ 10 ^ 7 * (8527963414367417744329 / 54846720000000000000000) ∧
+                  10 ^ 7 * (8527963414367417744329 / 54846720000000000000000) < 1554873
+Leech24.Angle.Bernstein.Qlo_rounding :
+  (2349 ≤ 10 ^ 7 * (477301793803241173 / 2031360000000000000000) ∧
+      10 ^ 7 * (477301793803241173 / 2031360000000000000000) < 2350) ∧
+    (125 ≤ 10 ^ 7 * (537352750832460481 / 42658560000000000000000) ∧
+        10 ^ 7 * (537352750832460481 / 42658560000000000000000) < 126) ∧
+      (2095 ≤ 10 ^ 7 * (80454351898989848329 / 383927040000000000000000) ∧
+          10 ^ 7 * (80454351898989848329 / 383927040000000000000000) < 2096) ∧
+        (8368 ≤ 10 ^ 7 * (178486918461552074557 / 213292800000000000000000) ∧
+            10 ^ 7 * (178486918461552074557 / 213292800000000000000000) < 8369) ∧
+          (20280 ≤ 10 ^ 7 * (3893119869460680471013 / 1919635200000000000000000) ∧
+              10 ^ 7 * (3893119869460680471013 / 1919635200000000000000000) < 20281) ∧
+            (40578 ≤ 10 ^ 7 * (1557927480595520576329 / 383927040000000000000000) ∧
+                10 ^ 7 * (1557927480595520576329 / 383927040000000000000000) < 40579) ∧
+              (73611 ≤ 10 ^ 7 * (942050995990896557443 / 127975680000000000000000) ∧
+                  10 ^ 7 * (942050995990896557443 / 127975680000000000000000) < 73612) ∧
+                125535 ≤ 10 ^ 7 * (688522084449452655671 / 54846720000000000000000) ∧
+                  10 ^ 7 * (688522084449452655671 / 54846720000000000000000) < 125536
+Leech24.Angle.Bernstein.Phi_rounding :
+  (1554872 ≤ 10 ^ 7 * (8527963414367417744329 / 54846720000000000000000) ∧
+      10 ^ 7 * (8527963414367417744329 / 54846720000000000000000) < 1554873) ∧
+    (5614174 ≤ 10 ^ 7 * (1596617205765651070513 / 2843904000000000000000) ∧
+        10 ^ 7 * (1596617205765651070513 / 2843904000000000000000) < 5614175) ∧
+      (18485892 ≤ 10 ^ 7 * (304167177696547922506291 / 164540160000000000000000) ∧
+          10 ^ 7 * (304167177696547922506291 / 164540160000000000000000) < 18485893) ∧
+        (58905450 ≤ 10 ^ 7 * (11307697719144318451611643 / 1919635200000000000000000) ∧
+            10 ^ 7 * (11307697719144318451611643 / 1919635200000000000000000) < 58905451) ∧
+          (139948226 ≤ 10 ^ 7 * (1168041486311766549668957 / 83462400000000000000000) ∧
+              10 ^ 7 * (1168041486311766549668957 / 83462400000000000000000) < 139948227) ∧
+            (244556783 ≤ 10 ^ 7 * (1224677765758758777926723 / 50077440000000000000000) ∧
+                10 ^ 7 * (1224677765758758777926723 / 50077440000000000000000) < 244556784) ∧
+              (284050825 ≤ 10 ^ 7 * (2290585853555446835599 / 80640000000000000000) ∧
+                  10 ^ 7 * (2290585853555446835599 / 80640000000000000000) < 284050826) ∧
+                43813128 ≤ 10 ^ 7 * (5608080397447433161 / 1280000000000000000) ∧
+                  10 ^ 7 * (5608080397447433161 / 1280000000000000000) < 43813129
+Leech24.Angle.Bernstein.Qhi_rounding :
+  (125535 ≤ 10 ^ 7 * (688522084449452655671 / 54846720000000000000000) ∧
+      10 ^ 7 * (688522084449452655671 / 54846720000000000000000) < 125536) ∧
+    (696699 ≤ 10 ^ 7 * (594403827245654148461 / 8531712000000000000000) ∧
+        10 ^ 7 * (594403827245654148461 / 8531712000000000000000) < 696700) ∧
+      (3579201 ≤ 10 ^ 7 * (58892239909864519093709 / 164540160000000000000000) ∧
+          10 ^ 7 * (58892239909864519093709 / 164540160000000000000000) < 3579202) ∧
+        (17190892 ≤ 10 ^ 7 * (3300024191658241343588357 / 1919635200000000000000000) ∧
+            10 ^ 7 * (3300024191658241343588357 / 1919635200000000000000000) < 17190893) ∧
+          (77850985 ≤ 10 ^ 7 * (649763006645777181531043 / 83462400000000000000000) ∧
+              10 ^ 7 * (649763006645777181531043 / 83462400000000000000000) < 77850986) ∧
+            (282772724 ≤ 10 ^ 7 * (1416053412687016070073277 / 50077440000000000000000) ∧
+                10 ^ 7 * (1416053412687016070073277 / 50077440000000000000000) < 282772725) ∧
+              (840073326 ≤ 10 ^ 7 * (6774351301024623564401 / 80640000000000000000) ∧
+                  10 ^ 7 * (6774351301024623564401 / 80640000000000000000) < 840073327) ∧
+                2131607941 ≤ 10 ^ 7 * (272845816535109366839 / 1280000000000000000) ∧
+                  10 ^ 7 * (272845816535109366839 / 1280000000000000000) < 2131607942
+Leech24.Cert.Density3.strict_signs : Leech24.Cert.Density3.data.Strict 10 (64 / 25) 0
+Leech24.Cert.Density4.strict_signs : Leech24.Cert.Density4.data.Strict 10 (64 / 25) 0
+Leech24.Cert.Density5.strict_signs : Leech24.Cert.Density5.data.Strict 10 (64 / 25) 0
+Leech24.Cert.Density6.strict_signs : Leech24.Cert.Density6.data.Strict 10 (64 / 25) 0
+Leech24.Cert.Density7.strict_signs : Leech24.Cert.Density7.data.Strict 10 (64 / 25) 0
+Leech24.Cert.Theta1.strict_signs : Leech24.Cert.Theta1.data.Strict 38 (32 / 25) 1
+Leech24.Cert.Theta2.strict_signs : Leech24.Cert.Theta2.data.Strict 38 (32 / 25) 1
+Leech24.Cert.Theta3.strict_signs : Leech24.Cert.Theta3.data.Strict 38 (32 / 25) 1
+Leech24.Cert.Theta4.strict_signs : Leech24.Cert.Theta4.data.Strict 38 (32 / 25) 1
+Leech24.Cert.Theta5.strict_signs : Leech24.Cert.Theta5.data.Strict 38 (8 / 5) 1
+Leech24.Cert.Theta6.strict_signs : Leech24.Cert.Theta6.data.Strict 38 (8 / 5) 1
+Leech24.Cert.Theta7.strict_signs : Leech24.Cert.Theta7.data.Strict 38 (8 / 5) 1
+Leech24.Cert.Theta8.strict_signs : Leech24.Cert.Theta8.data.Strict 38 (8 / 5) 1
+Leech24.Cert.Theta9.strict_signs : Leech24.Cert.Theta9.data.Strict 38 (8 / 5) 1
+Leech24.Cert.Theta10.strict_signs : Leech24.Cert.Theta10.data.Strict 38 (8 / 5) 1
+Leech24.Cert.Theta11.strict_signs : Leech24.Cert.Theta11.data.Strict 38 (8 / 5) 1
+Leech24.Cert.Theta12.strict_signs : Leech24.Cert.Theta12.data.Strict 38 (8 / 5) 1
+Leech24.Cert.Lower1.strict_signs : Leech24.Cert.Lower1.data.Strict 48 (64 / 25) 0
+Leech24.Cert.Lower2.strict_signs : Leech24.Cert.Lower2.data.Strict 48 (64 / 25) 0
+Leech24.Cert.Lower3.strict_signs : Leech24.Cert.Lower3.data.Strict 48 (64 / 25) 0
+Leech24.Cert.Lower4.strict_signs : Leech24.Cert.Lower4.data.Strict 48 (64 / 25) 0
+Leech24.Cert.Lower5.strict_signs : Leech24.Cert.Lower5.data.Strict 48 (64 / 25) 0
+Leech24.Cert.Lower6.strict_signs : Leech24.Cert.Lower6.data.Strict 48 (64 / 25) 0
+Leech24.Cert.Lower7.strict_signs : Leech24.Cert.Lower7.data.Strict 48 (64 / 25) 0
+Leech24.Cert.Lower8.strict_signs : Leech24.Cert.Lower8.data.Strict 48 (64 / 25) 0
+Leech24.Cert.Lower9.strict_signs : Leech24.Cert.Lower9.data.Strict 48 (64 / 25) 0
+Leech24.Cert.Lower10.strict_signs : Leech24.Cert.Lower10.data.Strict 48 (64 / 25) 0
+Leech24.Cert.Lower11.strict_signs : Leech24.Cert.Lower11.data.Strict 48 (64 / 25) 0
+Leech24.Cert.Lower12.strict_signs : Leech24.Cert.Lower12.data.Strict 48 (64 / 25) 0
+Leech24.Cert.Lower13.strict_signs : Leech24.Cert.Lower13.data.Strict 48 (64 / 25) 0
+Leech24.Cert.Lower14.strict_signs : Leech24.Cert.Lower14.data.Strict 48 (64 / 25) 0
