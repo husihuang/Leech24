@@ -276,7 +276,7 @@ The bound for each of the 35 entries uses a unit mass at zero and arbitrary nonn
 
 ### Appendix C. The three projected sections
 
-The sections have 93,150, 48,600 and 4,050 vectors, respectively. Their normalized images integrate every real polynomial through degrees 7, 5 and 1, in any orthonormal coordinates on the complement. In the 22 December version the caption of Table 15 (C3) incorrectly refers to antipodal pairs. See [DISPLAYS.md](DISPLAYS.md) for the correction.
+The sections have 93,150, 48,600 and 4,050 vectors, respectively. Their normalized images integrate every real polynomial through degrees 7, 5 and 1, in any orthonormal coordinates on the complement. The revised caption of Table 15 (C3) counts vectors in signed sections, correcting the reference to antipodal pairs in the 22 December version. See [DISPLAYS.md](DISPLAYS.md) for the correction.
 
 - [`Sections.project_inj`](Leech24/SectionProject.lean#L38)
 - [`Sections.count_six`](Leech24/PositiveSections.lean#L38)

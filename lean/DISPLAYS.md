@@ -4,7 +4,7 @@ This index follows the 104-page English manuscript. It links the 110 formula tag
 
 A link points to a result, an ingredient or the data to which a check applies. In several cases Lean proves the needed conclusion by a different argument. The audit prints the type of every linked declaration. Correspondence with the prose still requires reading the statements, especially the hypotheses.
 
-## Clarifications to the 22 December manuscript
+## Clarifications incorporated in the 23 December manuscript
 
 ### The positive part following (14), p. 10
 
@@ -12,7 +12,7 @@ The argument of the positive part is Z₀/(4s) + Y/2 − 1 − s(3X/4 + 2D_z). I
 
 ### Table 15 (C3), p. 54
 
-The caption should read “Minimal vectors at a prescribed inner product and design strengths of the projected sections.” The count refers to vectors in a signed section. With inner product zero there are 93,150 vectors, hence 46,575 antipodal pairs. With inner product 1 or 3 the opposite vector lies in the section with the negative inner product. The positive sections contain 48,600 and 4,050 vectors. The numerical entries and the proof are unchanged.
+The revised caption reads “Minimal vectors at a prescribed inner product and design strengths of the projected sections.” The count refers to vectors in a signed section. With inner product zero there are 93,150 vectors, hence 46,575 antipodal pairs. With inner product 1 or 3 the opposite vector lies in the section with the negative inner product. The positive sections contain 48,600 and 4,050 vectors. The numerical entries and the proof are unchanged.
 
 In [TableC3.lean](Leech24/TableC3.lean), the count is taken before projection and again after projection and normalization. In every orthonormal coordinate system on the complement, integration of a real polynomial on the unit sphere agrees with the finite average through the stated degree.
 
