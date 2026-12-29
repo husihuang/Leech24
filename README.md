@@ -41,7 +41,7 @@ GPT Astra found the computer-assisted proof presented here and helped draft the 
 
 ## Reproduce the checks
 
-Run each block from the repository root. The [paper checks](paper/README.md) and the [Lean project](lean/README.md) can be run separately.
+Run the following commands from the repository root in a POSIX shell. Each block leaves the working directory unchanged. The [paper checks](paper/README.md) and the [Lean project](lean/README.md) can be run separately.
 
 **File integrity.** Use GNU coreutils to verify the manuscript, proof sources and recorded logs before editing.
 
@@ -53,16 +53,13 @@ Run each block from the repository root. The [paper checks](paper/README.md) and
 **Manuscript computations.** The 26 suites require Python 3.10 or later with assertions enabled and use only the standard library.
 
 ```sh
-cd paper/verification
-python3 -B run_all.py --all
+(cd paper/verification && python3 -B run_all.py --all)
 ```
 
-**Lean verification.** Use Linux with Git, elan, Lake and Python 3.10 or later. The project pins Lean 4.24.0 and its dependencies. The initial build and replay can take several hours.
+**Lean verification.** Use Linux with Git, elan, Lake and Python 3.10 or later. The project pins Lean 4.24.0 and its dependencies. The recorded clean build, axiom audit and kernel replay took about eight hours with prebuilt dependencies. Timings depend on hardware and cache availability.
 
 ```sh
-cd lean
-lake exe cache get
-python3 -B verify.py --replay
+(cd lean && lake exe cache get && python3 -B verify.py --replay)
 ```
 
 The [recorded kernel replay](lean/validation/v1392-clean-replay.log) covers 1,392 project modules plus the root. The [axiom audit](lean/validation/v1392-axioms.log) reports only `propext`, `Classical.choice` and `Quot.sound`. The [computational log](paper/verification/verification-log.txt) records a separate run of the manuscript checks. Some of the numerical checks share inputs, as described in Appendix I. The Lean proofs do not call these Python tests.

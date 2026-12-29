@@ -1,0 +1,20 @@
+# Local LaTeX build files
+*.aux
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+/paper/main.log
+/paper/main.pdf
+
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+.venv/
+
+# Editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

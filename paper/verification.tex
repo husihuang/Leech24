@@ -16,16 +16,16 @@ optimizer or \TeX{} installation is required for the checks.
 The first command below runs the four primary tests. The second
 runs all $26$ suites, including those four.
 \begin{verbatim}
-python -B run_all.py
-python -B run_all.py --all
+python3 -B run_all.py
+python3 -B run_all.py --all
 \end{verbatim}
-The driver \entry{run_all} stops if a subprocess fails. The file
-\code{verification-log.txt} records a full run. Each test begins
-with \code{Checking} and the file name, followed by a completion
-message only on successful return. The final line should start with
-\code{All 26 selected suites passed}. Timings and the Python version
-can vary. A positive intercept may be printed as zero after rounding
-down. The test uses the underlying fraction.
+The driver \entry{run_all} prints \code{Checking} and the file name
+before each test and stops on failure. On success, the final line
+begins with \code{All 4 selected suites passed} for the first command
+or \code{All 26 selected suites passed} for the second.
+The file \code{verification-log.txt} records a full run. Timings and
+the Python version can vary. A positive intercept may be printed as
+zero after rounding down. The test uses the underlying fraction.
 
 \step{Other selections}
 Use \code{--cross-check} for the four alternative tests, or

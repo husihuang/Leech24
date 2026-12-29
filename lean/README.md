@@ -60,7 +60,7 @@ lake exe cache get
 python3 -B verify.py
 ```
 
-The checksum command applies to the distributed files before editing. Lake retrieves compiled mathlib dependencies. The Python driver checks reachability from the root, runs the build and invokes the dependency audit. For a cold project cache, the exact integer certificates can take several hours. The driver defaults to one Lean worker to limit memory usage. If interrupted, run the Python command again. Lake reuses completed work.
+The checksum command applies to the distributed files before editing. Lake retrieves compiled mathlib dependencies. The Python driver checks reachability from the root, runs the build and invokes the dependency audit. The [recorded clean build, axiom audit and kernel replay](validation/v1392-clean-replay.log) took about eight hours on Linux with an empty project cache and prebuilt dependencies. Runtime depends on hardware and cache availability. The driver defaults to one Lean worker to limit memory usage. If interrupted, run the Python command again. Lake reuses completed work.
 
 Equivalently, after fetching the dependencies the Lean commands are
 

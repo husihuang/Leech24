@@ -4,7 +4,7 @@ The 104-page version of *Lattice packing and covering in dimension 24* has 23 nu
 
 After `lake build Leech24`, run `lake env lean Audit.lean`. The audit checks the axiom dependencies of every project declaration and then prints the types indexed below. These are also in the latest axiom log in [validation](validation/). See [DISPLAYS.md](DISPLAYS.md) for the 110 tagged formulas, 25 tables and the clarifications to (14) and Table 15 (C3). See [COVERAGE.md](COVERAGE.md) for the notation and proof methods.
 
-The correspondence between the English statement and its formal interpretation is a mathematical judgment. Lean checks the formal statements. A proof may take a different route from the manuscript, and several entries use more general statements or combine a construction with its consequences. The separate Python programs in Appendix I are independent checks.
+The correspondence between the English statement and its formal interpretation is a mathematical judgment. Lean checks the formal statements. A proof may take a different route from the manuscript, and several entries use more general statements or combine a construction with its consequences. The Python checks in Appendix I run independently of the Lean proofs. Some of these checks share inputs.
 
 ## Main results
 

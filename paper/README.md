@@ -25,12 +25,11 @@ Page 2 gives a reading guide. The main argument ends on page 21. Appendices A th
 Keep the source files and the verification directory together. From the directory containing `main.tex`, use Python 3.10 or newer without optimization flags. No external packages are required by the 26 verification suites.
 
 ```sh
-cd verification
-python3 -B run_all.py --all
+(cd verification && python3 -B run_all.py --all)
 ```
 
-The driver launches each test in isolation and stops on failure. Expect the final line to begin with `All 26 selected suites passed`. The full reference run is recorded in `verification/verification-log.txt`. Execution times can vary. To check only the four primary suites omit `--all`. The separate selections are explained in Appendix I.
+The driver launches each test in isolation and stops on failure. The final line of a successful full run begins with `All 26 selected suites passed`. Omit `--all` to run only the four primary suites. In that case the final line begins with `All 4 selected suites passed`. See the [recorded full run](verification/verification-log.txt) for sample output and Appendix I for other selections.
 
 The English edition adapts the manuscript readers in `audit_bridge.py`, `audit_exterior.py`, `audit_intrusion.py`, `audit_rings.py` and `review_model.py` to extract tables or coordinates from the accompanying LaTeX. The comparison routines and numerical inputs are unchanged. In particular, do not separate the verification directory from the source files. Several checks share coefficients or other data, as documented in the paper.
 
-The local SHA-256 manifest covers all files in this directory tree except the manifest itself. The current directory is the base for the relative paths. With GNU coreutils, use `sha256sum -c SHA256SUMS` before editing the source files.
+The local SHA-256 manifest covers all files in this directory tree except the manifest itself. Before editing, run `sha256sum -c SHA256SUMS` with GNU coreutils in `paper/`, the directory containing `main.tex`.
