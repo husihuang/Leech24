@@ -39,8 +39,6 @@ We asked GPT Astra whether the Leech lattice is, up to similarity, the unique mi
 
 GPT Astra found the computer-assisted proof presented here and helped draft the manuscript, develop the computational checks, and formalize the results in Lean 4. We used Lean 4 to verify the formal proofs of Theorems A and B. Codex later helped organize the repository and rerun the computational checks.
 
-The manuscript omits author names and affiliations.
-
 ## Reproduce the checks
 
 Run each block from the repository root. The [paper checks](paper/README.md) and the [Lean project](lean/README.md) can be run separately.
