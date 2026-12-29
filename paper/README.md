@@ -2,7 +2,7 @@
 
 **Revised English research manuscript, 23 December 2026**
 
-The manuscript proposes a proof of optimality, uniqueness and a quantitative stability bound for the Leech lattice. A companion Lean 4 project includes precise statements in Euclidean coordinates and their proofs. This version omits names and affiliations. The [contribution statement](../README.md#research-contributions-and-ai-use) describes our role and the contributions of GPT Astra and Codex.
+The manuscript proposes a proof of optimality, uniqueness and a quantitative stability bound for the Leech lattice. A companion Lean 4 project includes precise statements in Euclidean coordinates and their proofs. The [contribution statement](../README.md#research-contributions-and-ai-use) describes our role and the contributions of GPT Astra and Codex.
 
 ## Changes since 22 December
 
